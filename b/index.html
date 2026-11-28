@@ -182,7 +182,7 @@ body{min-height:100vh;font-family:'Nunito',system-ui,sans-serif;color:#4A3128;ba
         <p id="chao" class="hien"></p>
         <p id="loi"></p>
         <figure id="xua" class="hien"><figcaption id="xuaNhan"></figcaption><blockquote id="xuaCau"></blockquote></figure>
-        <div id="ky" class="hien"><span id="kyTen"></span><span id="kyNgay"></span></div>
+        <div id="ky" class="hien"><span id="kyNgay"></span></div>
       </div>
       <p id="mai" class="hien"></p>
     </div>
@@ -193,13 +193,10 @@ body{min-height:100vh;font-family:'Nunito',system-ui,sans-serif;color:#4A3128;ba
 /* ================= CHỮ HIỂN THỊ — sửa ở đây ================= */
 const GOI_CHAM   = 'chạm để mở thư';
 const GUI_CAU    = 'Gửi cậu';
-const KY_TEN     = '— Tớ ♡';
 const MAI_MO     = 'Mỗi ngày một lá thư khác. Mai chạm lại nha.';
-const ONG_BA     = 'Ông bà mình nói:';
-const ND_VIET    = 'Nguyễn Du viết:';
 const NHAC_THUONG = '../nhac/vui-tuoi.mp3', NHAC_NOEL = '../nhac/giang-sinh.mp3';
 
-/* 12 thẻ: lời chào · 5 lá thư (đổi theo ngày) · câu xưa — chép nguyên văn loi-thu.md */
+/* 12 thẻ: lời chào · 5 lá thư (đổi theo ngày) · câu hài trong sách — chép nguyên văn loi-thu.md */
 const THU=[
  {chao:'Gửi cậu, người sắp đi thi,',thu:[
   'Cậu không cần giỏi hơn ai. Chỉ cần hơn cậu của tuần trước một chút thôi.',
@@ -207,84 +204,84 @@ const THU=[
   'Đêm trước thi: ăn no, ngủ đủ, mang dư một cây bút. Ba việc này cậu làm được 100 %.',
   'Ôn không hết cũng không sao. Đầu tỉnh táo làm bài tốt hơn đầu đầy mà buồn ngủ.',
   'Mấy đêm cậu thức, mấy trang cậu gạch… không phí đâu. Tớ thấy hết rồi.'],
-  cau:'Có công mài sắt, có ngày nên kim.',nguon:'tục ngữ'},
+  cau:'Tôi thích làm việc lắm. Việc làm tôi mê mẩn. Tôi có thể ngồi nhìn nó hàng giờ liền.',nhan:'Jerome K. Jerome viết:',nguon:'Ba người trên thuyền, 1889'},
  {chao:'Gửi cậu, người đang thích một người,',thu:[
   'Tim đập nhanh không phải bệnh đâu. Chỉ là cậu đang thích một người thôi.',
   'Hôm nay thử cười với người ta một cái. Cười thôi. Chưa cần nói gì.',
   'Người ta có đổ hay chưa, cậu vẫn đáng thích y như hôm qua.',
   'Đừng đổi mình cho vừa ý ai. Người hợp sẽ thích đúng phiên bản này của cậu.',
   'Chuyện tim cứ để nó đi chậm. Cậu còn cả thanh xuân mà.'],
-  cau:'Thương nhau củ ấu cũng tròn.',nguon:'ca dao'},
+  cau:'Tình yêu giống như bệnh sởi: ai rồi cũng phải trải qua.',nhan:'Jerome K. Jerome viết:',nguon:'Ý nghĩ vẩn vơ của một kẻ lười, 1886'},
  {chao:'Gửi cậu, người muốn giàu sớm,',thu:[
   'Giàu sớm không có đường tắt. Nhưng có đường đều: mỗi ngày học thêm một thứ.',
   'Tiền thường đến sau kỹ năng. Cậu cứ giỏi thật một việc trước đã.',
   'Hôm nay cho heo ăn một tờ nhỏ thôi. Heo không chê ít đâu.',
   'Đừng nhìn người đã tới đích. Cậu đang đi đúng đường của cậu.',
   'Khoản đầu tư lời nhất tuổi này: một cuốn sách, một giấc ngủ đủ, một người bạn tốt.'],
-  cau:'Kiến tha lâu cũng đầy tổ.',nguon:'tục ngữ'},
+  cau:'Tháng Mười là tháng rất nguy hiểm để chơi chứng khoán. Các tháng nguy hiểm khác: mười một tháng còn lại.',nhan:'Mark Twain viết:',nguon:'Pudd’nhead Wilson, 1894'},
  {chao:'Gửi cậu, người hôm nay cần chút may,',thu:[
   'Xui thì cũng chỉ xui một chút thôi. Cậu lì hơn nó nhiều.',
   'Gặp chuyện xui, cho phép mình than đúng 5 phút. Xong rồi đi tiếp.',
   'Chuẩn bị kỹ thêm một việc. May mắn hay ghé chỗ người đã sẵn sàng.',
   'Hôm nay có thể không may lắm. Nhưng mai là một ngày mới tinh.',
   'Tớ không hứa hôm nay may. Tớ chỉ chắc một điều: cậu không đi một mình.'],
-  cau:'Sau cơn mưa trời lại sáng.',nguon:'tục ngữ'},
+  cau:'Có hôm, chưa ăn sáng ta đã kịp tin tới sáu điều không thể.',nhan:'Lewis Carroll viết:',nguon:'Nữ hoàng Trắng, Alice ở xứ sở trong gương'},
  {chao:'Gửi cậu, người có aura mà chưa biết,',thu:[
   'Aura không nằm trong gương. Nó nằm ở lúc cậu bước vào lớp mà không cúi đầu.',
   'Tự tin không phải là không run. Là run mà vẫn bước tới.',
   'Đứng thẳng lưng. Hít một hơi. +1000 aura đã được cộng.',
   'Cậu không cần giống ai. Bản gốc lúc nào cũng giá trị hơn bản sao.',
   'Aura thật là khi cậu tử tế, kể cả lúc không ai nhìn.'],
-  cau:'Cây ngay không sợ chết đứng.',nguon:'tục ngữ'},
+  cau:'Hãy luôn làm điều đúng. Vài người sẽ hài lòng, số còn lại sẽ kinh ngạc.',nhan:'Mark Twain viết:',nguon:'thư gửi một hội thanh niên, 1901'},
  {chao:'Gửi cậu, người sợ bị gọi lên bảng,',thu:[
   'Bị gọi thì cứ hít vào, nói chậm. Nói chậm thôi là đã đúng được một nửa.',
   '"Em chưa chắc ạ" cũng là một câu trả lời dũng cảm.',
   'Cả lớp ai cũng đang sợ bị gọi. Cậu không phải người duy nhất đâu.',
   'Tàng hình thì tớ chịu. Nhưng 30 giây trên bảng thì cậu chịu được.',
   'Sai trên bảng, cả lớp quên sau một tiết. Dám đứng lên, người ta nhớ lâu.'],
-  cau:'Biết thì thưa thốt, không biết thì dựa cột mà nghe.',nguon:'tục ngữ'},
+  cau:'Em e là em không tự giải thích được, thưa ngài, vì em đang không phải là em.',nhan:'Lewis Carroll viết:',nguon:'Alice, Alice ở xứ sở thần tiên'},
  {chao:'Gửi cậu, Noel này,',thu:[
   'Noel này có đôi hay chưa, cậu vẫn xứng được một cốc ca cao thật nóng.',
   'Có đôi thì đi dạo. Chưa có đôi thì đi ăn. Noel nào cũng vui.',
   'Đôi bạn cũng là đôi. Rủ đứa thân nhất đi chơi đi.',
   'Nhắn cho một người cậu nhớ. Một câu "Noel vui nha" thôi cũng được.',
   'Chúc cậu có người quàng chung khăn. Chưa có thì tớ cho mượn nửa cái.'],
-  cau:'Một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao.',nguon:'ca dao'},
+  cau:'Ai cũng công nhận một chân lý: chàng trai độc thân có của ăn của để thì ắt đang cần một người vợ.',nhan:'Jane Austen viết:',nguon:'câu mở đầu Kiêu hãnh và định kiến, 1813'},
  {chao:'Gửi cậu, (cái này tiện tay thôi),',thu:[
   'Tiện tay mua thôi. Chỉ là… hơi nhiều lần tiện.',
   'Đi ngang qua, thấy hợp với cậu. Thế là tay tự cầm lên.',
   'Đừng hỏi sao biết cậu thích cái này. Tiện để ý thôi.',
   'Không có gì đâu. Chỉ là hôm nay muốn cậu cười một cái.',
   'Hôm nay tiện tay. Mai không biết có tiện nữa không… chắc là có.'],
-  cau:'Tình trong như đã, mặt ngoài còn e.',nguon:'Truyện Kiều',nd:true},
+  cau:'Tôi cưỡng lại được mọi thứ. Trừ cám dỗ.',nhan:'Oscar Wilde viết:',nguon:'Chiếc quạt của phu nhân Windermere, 1892'},
  {chao:'Gửi đứa bạn phiền nhất của tớ,',thu:[
   'Phiền ghê. Mà vắng cậu một hôm là lớp yên tới mức khó chịu.',
   'Tớ chê cậu cả ngày. Đứa nào khác chê cậu là tớ cãi liền.',
   'Cậu làm tớ bực mỗi ngày. Tớ vẫn chọn cậu mỗi ngày.',
   'Cảm ơn vì vẫn ở đây, kể cả hôm tớ khó ở nhất.',
   'Cứ phiền tiếp nha. Hết phiền là tớ lo đó.'],
-  cau:'Học thầy không tày học bạn.',nguon:'tục ngữ'},
+  cau:'Ở đây ai cũng điên hết. Tớ điên. Cậu cũng điên.',nhan:'Lewis Carroll viết:',nguon:'con Mèo Cheshire, Alice ở xứ sở thần tiên'},
  {chao:'Gửi cậu, người còn thức giờ này,',thu:[
   'Ngủ đi. Não cất bài vào lúc cậu ngủ, chứ không phải lúc cậu cố thức.',
   'Hôm nay cậu làm đủ rồi. Phần còn lại, mai tính.',
   'Bài vở không chạy mất đâu. Mai nó vẫn nằm đó chờ cậu.',
   'Cậu mệt vì cậu đã cố. Tớ thấy hết rồi. Tắt đèn đi.',
   'Pin còn 1 % thì phải sạc, ai lại chạy tiếp. Cậu cũng vậy. Ngủ đi, mai giỏi tiếp.'],
-  cau:'Ăn được ngủ được là tiên.',nguon:'ca dao'},
+  cau:'Đừng bao giờ để tới ngày mai việc mà ngày kia làm cũng được.',nhan:'Mark Twain viết:',nguon:'đùa lại lời khuyên của Benjamin Franklin, 1870'},
  {chao:'Gửi cậu, trời trở lạnh rồi,',thu:[
   'Lạnh thì nhắn. Tớ không có lò sưởi, nhưng tớ có thời gian.',
   'Buồn thì nhắn một chữ thôi cũng được. Tớ đọc.',
   'Mặc thêm áo vào. Đó là câu quan tâm duy nhất tớ dám nói to.',
   'Tớ không giỏi nói mấy câu ấm áp. Nhưng tớ luôn bắt máy.',
   'Ngoài kia gió to lắm. Đóng cửa sổ lại, rồi nhắn tớ nghe.'],
-  cau:'Thương người như thể thương thân.',nguon:'tục ngữ'},
+  cau:'Thư này tôi viết dài, chỉ vì không có thời gian viết cho ngắn.',nhan:'Nhà toán học Pascal viết:',nguon:'một lá thư năm 1657'},
  {chao:'Gửi cậu, chúc mừng tuổi mới,',thu:[
   'Tuổi mới. Quà ở trong: một cậu khoẻ hơn, vui hơn, nhẹ lòng hơn năm ngoái.',
   'Thêm một tuổi là thêm một năm cậu đã vượt qua. Giỏi lắm đó.',
   'Ước gì cũng được. Nhưng nhớ ước thêm khoản ăn ngon ngủ kỹ.',
   'Không cần hơn ai. Chỉ cần cậu năm nay thương chính mình nhiều hơn một chút.',
   'Thổi nến đi. Điều ước giữ kín nha, tớ đoán được rồi.'],
-  cau:'Của ít lòng nhiều.',nguon:'tục ngữ'},
+  cau:'Quay lại hôm qua chẳng ích gì, vì hôm qua tôi là một người khác rồi.',nhan:'Lewis Carroll viết:',nguon:'Alice, Alice ở xứ sở thần tiên'},
 ];
 /* mô tả hình (đọc màn hình) */
 const TA_HINH=['bé Cam ôm cuốn vở to, giơ bút chì như cầm kiếm','bé Cam ngã ngửa, mắt hai trái tim, tay giơ bông hoa','bé Cam nhón chân bỏ đồng xu vào heo đất',
@@ -593,9 +590,9 @@ function veThu(){
   $('hinh').innerHTML=veCanh();$('hinh').setAttribute('aria-label',TA_HINH[so-1]);
   $('chao').textContent=T.chao;
   $('loi').innerHTML=T.thu[qi].replace(/ %/g,' %').split(' ').map(w=>`<span>${w}</span>`).join(' ');   // "100 %" không bị ngắt dòng
-  $('xuaNhan').textContent=T.nd?ND_VIET:ONG_BA;
+  $('xuaNhan').textContent=T.nhan;
   $('xuaCau').innerHTML=`“${T.cau}” <small>— ${T.nguon}</small>`;
-  $('kyTen').textContent=KY_TEN;$('kyNgay').textContent=NGAY;
+  $('kyNgay').textContent=NGAY;
   $('mai').textContent=MAI_MO;
   if(reduce){const sv=$('hinh').querySelector('svg');sv&&sv.pauseAnimations&&sv.pauseAnimations()}
 }

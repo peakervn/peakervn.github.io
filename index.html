@@ -158,8 +158,7 @@ body.loading .zone{opacity:0;pointer-events:none}
 @keyframes beat{0%,100%{transform:scale(.93);opacity:.7}14%{transform:scale(1.09);opacity:1}28%{transform:scale(.97);opacity:.8}42%{transform:scale(1.05);opacity:.95}70%{transform:scale(.93);opacity:.7}}
 .tag{animation:sway 3s ease-in-out infinite}
 @keyframes sway{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(-3deg)}}
-#bloom{position:fixed;inset:0;z-index:15;pointer-events:none;opacity:0;
-  background:radial-gradient(circle at var(--bx,50%) var(--by,45%),rgba(255,247,226,1) 0,rgba(255,216,146,.85) 18%,rgba(255,172,76,.35) 42%,rgba(255,150,60,0) 72%)}
+#bloom{position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none;opacity:0}   /* 29/11: canvas nhỏ kéo giãn — lớp phóng 2,6× không bắt máy vẽ tấm hình khổng lồ lúc mở hộp */
 .deck,.card,.photo{touch-action:manipulation}
 #foil{pointer-events:none!important}
 .photo img.kb{animation:kb 18s ease-in-out infinite alternate}
@@ -361,7 +360,7 @@ html[data-cd="noel"] .card.more.txt::before,html[data-cd="noel"] .card.more.txt:
 </head>
 <body data-box="cam">
 <canvas id="fx" aria-hidden="true"></canvas>
-<div id="bloom" aria-hidden="true"></div>
+<canvas id="bloom" width="96" height="208" aria-hidden="true"></canvas>
 <div class="wrap">
   <header>
     <div class="brand">PEAKER<span>.</span> TAP</div>
@@ -642,7 +641,7 @@ function openGift(inGesture){
   }
   confetti(p.x,p.y);
   /* luồng sáng vàng bùng lên từ khe hộp, phủ màn hình rồi tan → thiệp bước ra từ ánh sáng */
-  const bl=$('bloom');if(bl.animate){bl.style.setProperty('--bx',p.x+'px');bl.style.setProperty('--by',p.y+'px');bl.style.transformOrigin=p.x+'px '+p.y+'px';
+  const bl=$('bloom');if(bl.animate){paintBloom(bl,p.x,p.y);bl.style.transformOrigin=p.x+'px '+p.y+'px';
     bl.animate([{opacity:0,transform:'scale(.35)'},{opacity:.92,transform:'scale(1.25)',offset:.42},{opacity:.96,transform:'scale(2.4)',offset:.62},{opacity:0,transform:'scale(2.6)'}],{duration:1750,easing:'cubic-bezier(.3,.1,.3,1)'})}
   later(()=>{if(gift.animate)$('scene').animate([{opacity:1},{opacity:0,transform:'translateY(30px)'}],{duration:300,fill:'forwards'})},650);
   later(showCard,900);
@@ -659,7 +658,8 @@ function showCard(){
   const sg=$('song');sg.hidden=!data.song;sg.href=data.song||'#';
   ['react','after','cta','ytWrap'].forEach(id=>$(id).classList.remove('show'));
   $('ytWrap').hidden=!data.yt;
-  buildMore();depth();
+  [...$('deck').querySelectorAll('.card.more')].forEach(n=>n.remove());$('pager').textContent='';$('pager').hidden=true;depth();
+  later(()=>{buildMore();depth();fitMore()},reduce?0:1000);   // 29/11: trang ảnh / video sau dựng khi thiệp đã bay vào (trước: dựng cùng lúc → khựng)
   fitAll();     // chừa sẵn chỗ cho lời nhắn (đủ cả câu) + tự co chữ nếu dài → thiệp không cao lên khi chữ gõ ra
   initFoil();   // sau fitAll: kích thước ảnh đã chốt
   const card=$('card');
@@ -781,6 +781,12 @@ function fitAll(){
   document.querySelectorAll('#deck .card.more').forEach(c=>{const m=c.querySelector(':scope>.msg');fitCard(c,m?(m.dataset.full||(m.dataset.full=m.textContent)):'')});
   fitPhotos();
 }
+function fitMore(){document.querySelectorAll('#deck .card.more').forEach(c=>{if(data.cd==='noel'&&!c.querySelector(':scope>.pine')){const q=document.createElement('i');q.className='pine';q.setAttribute('aria-hidden','true');c.appendChild(q)}
+  const m=c.querySelector(':scope>.msg');fitCard(c,m?(m.dataset.full||(m.dataset.full=m.textContent)):'')});document.querySelectorAll('#deck .card.more .photo').forEach(fitPhoto)}
+function paintBloom(c,X,Y){const w=96,h=Math.max(96,Math.round(96*innerHeight/Math.max(1,innerWidth)));c.width=w;c.height=h;const x=c.getContext('2d'),k=w/Math.max(1,innerWidth),cx=X*k,cy=Y*k;
+  const r=Math.max(Math.hypot(cx,cy),Math.hypot(w-cx,cy),Math.hypot(cx,h-cy),Math.hypot(w-cx,h-cy));   /* = radial-gradient(circle) farthest-corner */
+  const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,'rgba(255,247,226,1)');g.addColorStop(.18,'rgba(255,216,146,.85)');g.addColorStop(.42,'rgba(255,172,76,.35)');g.addColorStop(.72,'rgba(255,150,60,0)');
+  x.clearRect(0,0,w,h);x.fillStyle=g;x.fillRect(0,0,w,h)}
 function refit(){if(!S.opened||!document.body.classList.contains('cardmode'))return;
   const m=$('msg'),cur=m.textContent;fitAll();if(!S.msgDone)m.textContent=cur;}
 let RW=innerWidth,RH=innerHeight,RT=0;
@@ -798,7 +804,7 @@ function pageDots(force){const deck=$('deck'),n=Math.round(deck.scrollLeft/Math.
     const ph=c.querySelector('.photo');if(ph&&!ph.querySelector('video')){ph.classList.add('live');fitPhoto(ph)}}}
 /* vuốt trang có chiều sâu: thiệp bên cạnh nhỏ + mờ đi */
 let depthRAF=0;
-function depth(){depthRAF=0;const d=$('deck'),off=true,x=d.scrollLeft/Math.max(1,d.clientWidth-16);
+function depth(){depthRAF=0;const d=$('deck'),off=true,x=off?0:d.scrollLeft/Math.max(1,d.clientWidth-16);   // off: không đọc kích thước (tránh bắt trình duyệt dàn trang lại)
   [...d.children].forEach((c,i)=>{const a=off?0:Math.min(1,Math.abs(i-x));c.style.transform=a<.004?'':'scale('+(1-a*.07).toFixed(4)+')';c.style.opacity=a<.004?'':(1-a*.45).toFixed(3)})}
 $('deck').addEventListener('scroll',()=>pageDots(),{passive:true});
 /* chạm 2 lần vào ảnh / video: tim to bật lên (như Instagram, TikTok) */
@@ -998,6 +1004,13 @@ function norm(j){
       return{img:/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(pi)||/^m\/[a-z0-9-]{4,24}\.jpg$/.test(pi)?pi:null,msg:Array.from(String(p&&p.msg||'')).slice(0,220).join(''),
         iw:+(p&&p.iw)||0,ih:+(p&&p.ih)||0,vid:/^m\/[a-z0-9]{4,16}-\d{1,2}\.bin$/.test(pv)?pv:null,poster:/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(po)?po:null,vw:+p.vw||0,vh:+p.vh||0}}).filter(p=>p.img||p.msg||p.vid)};
 }
+/* 29/11 huynh: trang ảnh giật hơn trang chip. Ảnh dạng chuỗi data: 300 KB bị CSS/ảnh đọc lại nhiều lần (đo: khựng ~0,2 s lúc mở thiệp)
+   → đổi 1 lần sang blob: (URL ngắn, giải mã 1 lần, dùng chung) rồi giải mã sẵn các ảnh trang sau lúc rảnh. */
+function d2b(s){if(!s||s.slice(0,5)!=='data:')return s;try{const i=s.indexOf(','),bin=atob(s.slice(i+1)),n=bin.length,u=new Uint8Array(n);
+  for(let j=0;j<n;j++)u[j]=bin.charCodeAt(j);return URL.createObjectURL(new Blob([u],{type:'image/jpeg'}))}catch(e){return s}}
+function blobify(d){d.img=d2b(d.img);(d.more||[]).forEach(p=>{p.img=d2b(p.img);p.poster=d2b(p.poster)});
+  const pre=()=>(d.more||[]).forEach(p=>[p.img,p.poster].forEach(u=>{if(!u)return;const im=new Image();im.decoding='async';im.src=u;if(im.decode)im.decode().catch(()=>{})}));
+  if(window.requestIdleCallback)requestIdleCallback(pre,{timeout:2500});else setTimeout(pre,1200)}
 /* lời nhắn mã hoá: khoá nằm sau dấu # của link chip (không bao giờ gửi lên máy chủ) */
 let VKEY=null,VMA='',VV='';
 async function unseal(j,k){
@@ -1026,7 +1039,7 @@ if(k!==null){
   if(!/^[a-z0-9]{4,16}$/.test(k)){WHY='mã sai dạng';lost()}
   else fetch('m/'+k+'.json',{cache:'no-store',signal:window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(20000):undefined}).then(r=>{if(!r.ok){WHY='tải '+r.status;throw 0}return r.json()}).then(j=>{if(j&&j.iv)VV=String(j.iv);return j&&j.ct?unseal(j,k):j}).then(j=>{
     if(!j||typeof j!=='object')throw 0;
-    data=norm(j);ready=true;document.body.classList.remove('loading');
+    data=norm(j);blobify(data);ready=true;document.body.classList.remove('loading');
     const pend=S.pending,t=S.taps;reset();
     S.taps=Math.min(t,TAPS-1);setLift(S.taps);dots(S.taps);if(S.taps){$('hand').hidden=true;$('hintTxt').textContent=HINTS[S.taps]}
     if(pend)openGift(false);else if(!t)enter();

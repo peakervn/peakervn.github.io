@@ -195,6 +195,7 @@ const GOI_CHAM   = 'chạm để mở thư';
 const GUI_CAU    = 'Gửi cậu';
 const MAI_MO     = 'Mỗi ngày một lá thư khác. Mai chạm lại nha.';
 const NHAC_THUONG = '../nhac/vui-tuoi.mp3', NHAC_NOEL = '../nhac/giang-sinh.mp3';
+const NHAC_THE   = {1:'../nhac/lap-lanh.mp3'};   // nhạc riêng từng thẻ (01 = Twinkle Like a Star, Pixabay 8026)
 
 /* 12 thẻ: lời chào · 5 lá thư (đổi theo ngày) · câu hài trong sách — chép nguyên văn loi-thu.md */
 const THU=[
@@ -644,7 +645,7 @@ function burst(x,y){if(reduce)return;const cols=noel?COLS.concat(NOELC):COLS;
 
 /* ================= nhạc: <audio> thường (iPhone ổn), bật trong cú chạm ================= */
 const isIOS=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const au=new Audio(noel?NHAC_NOEL:NHAC_THUONG);au.preload='auto';au.loop=true;au.setAttribute('playsinline','');
+const au=new Audio(NHAC_THE[so]||(noel?NHAC_NOEL:NHAC_THUONG));au.preload='auto';au.loop=true;au.setAttribute('playsinline','');
 let nhacOn=false,nhacWant=false;
 function play(){nhacWant=true;if(!isIOS)try{au.volume=0}catch(e){}
   const p=au.play();if(p&&p.then)p.then(()=>{nhacOn=true;if(!isIOS)fadeIn()}).catch(()=>{nhacOn=false});else nhacOn=true}

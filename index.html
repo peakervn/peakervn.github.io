@@ -373,11 +373,10 @@ html[data-cd="noel"] .xmas{position:absolute;left:0;right:0;bottom:0;aspect-rati
 .xmas{display:none}html[data-cd="noel"] .xmas{display:block}
 html[data-cd="noel"] .card,html[data-cd="noel"] #card,html[data-cd="noel"] .card.more.txt{padding-bottom:calc(min(100vw,520px)*.24)!important}
 html[data-cd="noel"] .date{z-index:1}html[data-cd="noel"] .seal{z-index:1}
-html[data-cd="noel"] body.cardmode #snow{z-index:6}
+html[data-cd="noel"] body.cardmode #snow{z-index:0}
 /* Noel bản chuyên gia 2/12: đèn cây thông, dòng kẻ thư, viền thiệp đỏ, tuyết lớn không đè chữ, ngày đậm hơn */
 html[data-cd="noel"] .xmas b{position:absolute;width:1.5%;aspect-ratio:1;margin:-.75% 0 0 -.75%;border-radius:50%;background:var(--c);box-shadow:0 0 5px 1.5px var(--c);animation:twinkle 1.8s ease-in-out infinite}
 html[data-cd="noel"] .xmas b.st{width:7%;margin:-3.5% 0 0 -3.5%;background:radial-gradient(circle,rgba(255,226,140,.85) 0,rgba(255,214,110,0) 68%);box-shadow:none;animation:twinkle 2.4s ease-in-out infinite}
-html[data-cd="noel"] #card .msg{background:repeating-linear-gradient(to bottom,transparent 0 calc(1.28em - 1.5px),rgba(179,32,47,.16) calc(1.28em - 1.5px) 1.28em)}
 html[data-cd="noel"] .card{border:4px solid #b3202f}
 html[data-cd="noel"] .card::before{border:1.5px solid rgba(201,150,47,.6)}
 html[data-cd="noel"] body.cardmode #snow i.f{display:none}
@@ -387,7 +386,7 @@ html[data-cd="noel"] .date{color:#7a6656}
 html[data-cd="noel"] .card{--paper:#152a24;--paper-ink:#f5ead6;--paper-soft:#b9a98f;background-color:#152a24!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 260'%3E%3Cg fill='%231d362f'%3E%3Cpath d='M100 30L150 105H50Z'/%3E%3Cpath d='M100 70L168 165H32Z'/%3E%3Cpath d='M100 115L188 235H12Z'/%3E%3C/g%3E%3Crect x='90' y='235' width='20' height='22' fill='%231b302a'/%3E%3Cpath d='M100 8l5 10.5 11.5 1.3-8.6 7.8 2.4 11.3L100 33.3l-10.3 5.6 2.4-11.3-8.6-7.8 11.5-1.3z' fill='%23f3cf7a' opacity='.3'/%3E%3C/svg%3E"),radial-gradient(rgba(255,255,255,.025) 1px,transparent 1.3px),radial-gradient(120% 60% at 50% 0,rgba(255,226,160,.10),transparent 60%),linear-gradient(180deg,#1b332c,#12241f)!important;background-size:86% auto,15px 15px,auto,auto!important;background-position:center 62%,0 0,0 0,0 0!important;background-repeat:no-repeat,repeat,no-repeat,no-repeat!important}
 html[data-cd="noel"] .card .to{color:#f3cf7a!important}html[data-cd="noel"] .sig{color:#ff9aa6}
 html[data-cd="noel"] .date{color:#b9a98f}html[data-cd="noel"] .msg{text-shadow:0 1px 2px rgba(0,0,0,.35)}
-html[data-cd="noel"] #card .msg{background:repeating-linear-gradient(to bottom,transparent 0 calc(1.28em - 1.5px),rgba(243,207,122,.10) calc(1.28em - 1.5px) 1.28em)}
+html[data-cd="noel"] .card .to,html[data-cd="noel"] .card .msg,html[data-cd="noel"] .card .sig{position:relative;z-index:1}
 
 html[data-cd="noel"] body.cardmode #snow i{background:radial-gradient(circle,#fff 0 34%,rgba(176,204,228,.85) 50%,rgba(255,255,255,0) 72%)}
 html[data-cd="noel"] body.cardmode #snow i.f{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cg fill='none' stroke='%239fbfda' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M15 2v26M3.7 8.5l22.6 13M3.7 21.5l22.6-13'/%3E%3Cpath d='M11 4.5l4 3 4-3M11 25.5l4-3 4 3M4.5 13l4.5-1.5-1-4.5M25.5 17l-4.5 1.5 1 4.5M4.5 17l4.5 1.5-1 4.5M25.5 13l-4.5-1.5 1-4.5'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
@@ -791,6 +790,8 @@ function fitCard(c,full){
   const st=c.scrollTop,us=c._user,was=c.classList.contains('scroll');   // tính lại giữa chừng (ảnh tải xong, xoay máy): giữ chỗ đang đọc
   if(m){m.style.minHeight='';m.textContent=full}
   c.classList.remove('scroll','end');foot(c,true);
+  const xm=c.querySelector(':scope>.xmas');c.style.removeProperty('padding-bottom');
+  if(xm&&xm.offsetParent){const dt=c.querySelector(':scope>.date');c.style.setProperty('padding-bottom',(xm.offsetHeight+(dt&&!dt.hidden?24:8))+'px','important')}
   const last=c.querySelector(':scope>.sig')||m||ph,pb=parseFloat(getComputedStyle(c).paddingBottom)||0;
   const fits=()=>!last||last.offsetTop+last.offsetHeight<=c.clientHeight-pb+1;
   const setFs=f=>{if(m)m.style.fontSize=f+'px'};
@@ -806,6 +807,7 @@ function fitCard(c,full){
     setFs(Math.min(maxFs,28));
   }
   if(m)m.style.minHeight=m.offsetHeight+'px';
+  if(m&&window._RO&&!m._ro){m._ro=1;_RO.observe(m)}
   if(ph)doodles(c,ph);
   foot(c);
   if(was&&c.classList.contains('scroll')){c.scrollTop=st;c._user=us}else{c.scrollTop=0;c._user=0}
@@ -822,9 +824,10 @@ function foot(c,clear){
   const cs=getComputedStyle(c);f.style.bottom=-(parseFloat(cs.paddingBottom)||0)+'px';f.style.marginLeft=-(parseFloat(cs.paddingLeft)||0)+'px';f.style.marginRight=-(parseFloat(cs.paddingRight)||0)+'px';
   const H=c.scrollHeight;c.style.setProperty('--sh',H+'px');
   xs.forEach(e=>{const b=dB(e);e.style.bottom='auto';e.style.top=(H-b-e.offsetHeight)+'px'});
-  if(c._io)c._io.disconnect();   // mỗi lần tính lại: theo dõi mốc cuối mới (trước: kẹt dải mờ khi chữ dài hơn thiệp)
-  if(window.IntersectionObserver){c._io=new IntersectionObserver(es=>es.forEach(e=>c.classList.toggle('end',e.isIntersecting)),{root:c});c._io.observe(s)}
-  if(!c._lis){c._lis=1;['touchstart','wheel'].forEach(t=>c.addEventListener(t,()=>{c._user=1},{passive:true}))}
+  /* tới cuối (mốc cuối lọt vào khung) → tắt dải mờ + mũi tên, khỏi che dòng cuối và chữ ký. Tính theo vị trí cuộn (2/12: IntersectionObserver có lúc không báo → dải mờ đè chữ ký) */
+  c._end=()=>{const e=c.querySelector(':scope>.endm');c.classList.toggle('end',!!e&&c.classList.contains('scroll')&&c.scrollTop+c.clientHeight>=e.offsetTop-2)};
+  if(!c._lis){c._lis=1;['touchstart','wheel'].forEach(t=>c.addEventListener(t,()=>{c._user=1},{passive:true}));c.addEventListener('scroll',()=>c._end&&c._end(),{passive:true})}
+  c._end();
 }
 /* nét vẽ tay quanh ảnh in (chỉ khi hai bên ảnh còn chỗ: ảnh dọc) */
 function doodles(c,ph){
@@ -852,6 +855,11 @@ function paintBloom(c,X,Y){const w=96,h=Math.max(96,Math.round(96*innerHeight/Ma
   x.clearRect(0,0,w,h);x.fillStyle=g;x.fillRect(0,0,w,h)}
 function refit(){if(!S.opened||!document.body.classList.contains('cardmode'))return;
   const m=$('msg'),cur=m.textContent;fitAll();if(!S.msgDone)m.textContent=cur;}
+/* iPhone thật 2/12: phông chữ viết tay tải SAU lúc tính → chữ to ra, tràn xuống cây thông. Phông tải xong / lời cao quá chỗ chừa → tính lại */
+if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',()=>refit());
+if(window.ResizeObserver){window._RO=new ResizeObserver(()=>{clearTimeout(_RO.t);_RO.t=setTimeout(()=>{if(!fixedMode())return;let bad=false;
+  document.querySelectorAll('#deck .card:not(.scroll)').forEach(c=>{const l=c.querySelector(':scope>.sig')||c.querySelector(':scope>.msg'),pb=parseFloat(getComputedStyle(c).paddingBottom)||0;if(l&&l.offsetTop+l.offsetHeight>c.clientHeight-pb+1)bad=true});
+  if(bad)refit()},150)})}
 let RW=innerWidth,RH=innerHeight,RT=0;
 addEventListener('resize',()=>{if(innerWidth===RW&&Math.abs(innerHeight-RH)<150)return;RW=innerWidth;RH=innerHeight;clearTimeout(RT);RT=setTimeout(refit,200)});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>refit());
@@ -1067,7 +1075,7 @@ function ytId(u){const m=String(u||'').match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\
 function secs(v){const p=String(v||'').trim().split(':').map(x=>parseInt(x,10)||0);return Math.max(0,Math.min(36000,p.reduce((a,b)=>a*60+b,0)))}
 function norm(j){
   const im=String(j.img||''),nh=String(j.nhac||''),bx=String(j.box||'');
-  return{to:String(j.to||'').trim()||'Gửi bạn',msg:Array.from(String(j.msg||'').trim()).slice(0,220).join('')||'…',sig:String(j.sig||''),
+  return{to:String(j.to||'').trim()||'Gửi bạn',msg:Array.from(String(j.msg||'').trim()).slice(0,500).join('')||'…',sig:String(j.sig||''),
     img:/^m\/[a-z0-9]{4,16}\.jpg$/.test(im)||/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(im)?im:null,
     song:/^https:\/\//i.test(j.song||'')?String(j.song):'',
     yt:/^[A-Za-z0-9_-]{11}$/.test(j.yt||'')?j.yt:'',
@@ -1076,7 +1084,7 @@ function norm(j){
     d:/^\d{1,2}[./-]\d{1,2}[./-]\d{2,4}$/.test(j.d||'')?String(j.d):'',
     more:(Array.isArray(j.more)?j.more:[]).slice(0,9).map(p=>{const pi=String(p&&p.img||'');
       const pv=String(p&&p.vid||''),po=String(p&&p.poster||'');
-      return{img:/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(pi)||/^m\/[a-z0-9-]{4,24}\.jpg$/.test(pi)?pi:null,msg:Array.from(String(p&&p.msg||'')).slice(0,220).join(''),
+      return{img:/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(pi)||/^m\/[a-z0-9-]{4,24}\.jpg$/.test(pi)?pi:null,msg:Array.from(String(p&&p.msg||'')).slice(0,500).join(''),
         iw:+(p&&p.iw)||0,ih:+(p&&p.ih)||0,vid:/^m\/[a-z0-9]{4,16}-\d{1,2}\.bin$/.test(pv)?pv:null,poster:/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(po)?po:null,vw:+p.vw||0,vh:+p.vh||0}}).filter(p=>p.img||p.msg||p.vid)};
 }
 /* 29/11 huynh: trang ảnh giật hơn trang chip. Ảnh dạng chuỗi data: 300 KB bị CSS/ảnh đọc lại nhiều lần (đo: khựng ~0,2 s lúc mở thiệp)

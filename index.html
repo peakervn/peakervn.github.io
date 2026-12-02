@@ -701,18 +701,12 @@ function showCard(){
   initFoil();   // sau fitAll: kích thước ảnh đã chốt
   const card=$('card');
   if(!reduce&&card.animate)card.animate([{opacity:0,transform:'translateY(9vh) scale(.8)'},{opacity:1,offset:.3},{opacity:1,transform:'none'}],{duration:950,easing:'cubic-bezier(.16,1.12,.3,1)'});
-  typeMsg(reduce?0:(data.cd==='noel'&&!$('card').classList.contains('scroll')?1650:2300));   // review 27/11: gõ chữ SAU khi ảnh đã hiện (trước: chồng lên nhau)
+  typeMsg(reduce?0:1300);   // huynh 2/12: mở thiệp là hiện HẾT chữ (bỏ gõ từng chữ), chữ nhiều thì người xem tự cuộn; chữ ký + tim bay sau khi thiệp đã bay vào
 }
 function typeMsg(delay){
-  const txt=String(data.msg).normalize('NFC'),m=$('msg');
-  const chars=window.Intl&&Intl.Segmenter?[...new Intl.Segmenter('vi',{granularity:'grapheme'}).segment(txt)].map(x=>x.segment):Array.from(txt);
-  m.textContent='';S.msgDone=false;
-  let fin=false;
-  const finish=()=>{if(fin)return;fin=true;$('to').classList.remove('wait');S.msgDone=true;clearInterval(S.typing);S.typing=null;m.textContent=chars.join('');m.onclick=null;done()};
-  if(reduce){finish();return}
-  $('to').classList.add('wait');const cur=document.createElement('span');cur.className='cur';
-  m.onclick=finish;   // chạm vào lời nhắn = hiện hết ngay
-  later(()=>{if(fin)return;$('to').classList.remove('wait');m.appendChild(cur);parts.forEach(p=>{if(p.life-p.t>.5)p.life=p.t+.5});let i=0;S.typing=setInterval(()=>{i++;m.textContent=chars.slice(0,i).join('');m.appendChild(cur);follow(cur);if(i>=chars.length)finish()},chars.length>140?40:46)},delay);
+  const m=$('msg');m.onclick=null;clearInterval(S.typing);S.typing=null;
+  m.textContent=String(data.msg).normalize('NFC');S.msgDone=true;$('to').classList.remove('wait');
+  later(done,delay);
 }
 function follow(cur){const c=$('card');if(!c.classList.contains('scroll')||c._user||c._fl)return;
   const a=cur.getBoundingClientRect(),k=c.getBoundingClientRect();
@@ -895,7 +889,7 @@ $('deck').addEventListener('click',e=>{
 });
 function done(){
   $('sig').classList.add('show');
-  if(!reduce){const r=$('sig').getBoundingClientRect();if(r.width)[260,540,840].forEach((t,i)=>later(()=>floatHearts(r.left+r.width*(.3+.22*i),r.top+r.height*.4,2+i%2),t))}   // cái kết: tim bay lên từ chữ ký
+  if(!reduce){const r=$('sig').getBoundingClientRect(),k=$('card').getBoundingClientRect();if(r.width&&r.top>=k.top&&r.bottom<=k.bottom)[260,540,840].forEach((t,i)=>later(()=>floatHearts(r.left+r.width*(.3+.22*i),r.top+r.height*.4,2+i%2),t))}   // cái kết: tim bay lên từ chữ ký
   (async()=>{for(const v of document.querySelectorAll('#deck video'))await loadVid(v)})();   // tải + giải mã video LẦN LƯỢT (máy yếu đỡ nghẽn)
   if((data.more||[]).length&&!reduce)later(()=>{const d=$('deck');if(d.scrollLeft>5)return;
     [...d.children].forEach(c=>c.animate&&c.animate([{transform:'translateX(0)'},{transform:'translateX(-48px)',offset:.45},{transform:'translateX(0)'}],{duration:1000,easing:'cubic-bezier(.45,0,.25,1)'}))},1400);   // nhích nhẹ 1 lần: gợi ý còn trang để vuốt (không thêm chữ)

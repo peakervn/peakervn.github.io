@@ -235,7 +235,7 @@ body.cardmode .deck>.card.scroll{overflow-y:auto;overscroll-behavior-y:contain;-
 .card.more.txt.scroll{justify-content:flex-start}
 .card.scroll>.fadeh::after{content:"";position:absolute;left:50%;bottom:14px;width:11px;height:11px;margin-left:-6px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;opacity:.6;transform:rotate(45deg);animation:chev 1.6s ease-in-out infinite}
 @keyframes chev{50%{transform:translateY(5px) rotate(45deg)}}
-.card .to{transition:opacity .5s}.card .to.wait{opacity:0}
+.card .to{transition:none}.card .to.wait{opacity:0}
 html[data-cd="noel"] .card.scroll>.fadeh{background:linear-gradient(to bottom,rgba(18,36,31,0),rgba(18,36,31,.75) 55%,#12241f)}
    /* review: vuốt không kéo nảy cả trang */
    /* review: chữ 'Gửi…' rõ hơn cho người mắt kém */   /* + bỏ chữ "Vuốt sang trái" (huynh: dùng TikTok quen rồi) */
@@ -699,9 +699,8 @@ function showCard(){
   later(()=>{buildMore();depth();fitMore()},reduce?0:1000);   // 29/11: trang ảnh / video sau dựng khi thiệp đã bay vào (trước: dựng cùng lúc → khựng)
   $('card').classList.remove('scroll');fitAll();     // chừa sẵn chỗ cho lời nhắn (đủ cả câu) + tự co chữ nếu dài → thiệp không cao lên khi chữ gõ ra
   initFoil();   // sau fitAll: kích thước ảnh đã chốt
-  const card=$('card');
-  if(!reduce&&card.animate)card.animate([{opacity:0,transform:'translateY(9vh) scale(.8)'},{opacity:1,offset:.3},{opacity:1,transform:'none'}],{duration:950,easing:'cubic-bezier(.16,1.12,.3,1)'});
-  typeMsg(reduce?0:1300);   // huynh 2/12: mở thiệp là hiện HẾT chữ (bỏ gõ từng chữ), chữ nhiều thì người xem tự cuộn; chữ ký + tim bay sau khi thiệp đã bay vào
+  // huynh 3/12: bỏ hiệu ứng thiệp bay lên / hiện từ từ (mới vào bị lag) → thiệp hiện ngay
+  typeMsg(reduce?0:400);   // huynh 2/12: mở thiệp là hiện HẾT chữ (bỏ gõ từng chữ), chữ nhiều thì người xem tự cuộn; chữ ký + tim bay sau khi thiệp đã bay vào
 }
 function typeMsg(delay){
   const m=$('msg');m.onclick=null;clearInterval(S.typing);S.typing=null;
@@ -864,8 +863,7 @@ function pageDots(force){const deck=$('deck'),n=Math.round(deck.scrollLeft/Math.
   playVisible(n);
   const c=deck.children[n];   // trang vuốt tới lần đầu: ảnh hiện từ mờ sang nét + chút bụi vàng
   if(n>0&&c&&!c.dataset.seen){c.dataset.seen='1';const im=c.querySelector('.photo>img,.photo>video');
-    if(im&&im.animate&&!reduce){im.animate([{opacity:0,transform:'scale(1.09)'},{opacity:1,transform:'scale(1)'}],{duration:850,easing:'cubic-bezier(.2,.8,.2,1)'});
-      const r=im.getBoundingClientRect();if(r.width)sparks(r.left+r.width/2,r.top+r.height/2,weak?6:12,200)}
+    // huynh 3/12: trang sau cũng hiện ngay (bỏ ảnh mờ dần + bụi vàng)
     const ph=c.querySelector('.photo');if(ph&&!ph.querySelector('video')){ph.classList.add('live');fitPhoto(ph)}}}
 /* vuốt trang có chiều sâu: thiệp bên cạnh nhỏ + mờ đi */
 let depthRAF=0;
@@ -891,8 +889,7 @@ function done(){
   $('sig').classList.add('show');
   if(!reduce){const r=$('sig').getBoundingClientRect(),k=$('card').getBoundingClientRect();if(r.width&&r.top>=k.top&&r.bottom<=k.bottom)[260,540,840].forEach((t,i)=>later(()=>floatHearts(r.left+r.width*(.3+.22*i),r.top+r.height*.4,2+i%2),t))}   // cái kết: tim bay lên từ chữ ký
   (async()=>{for(const v of document.querySelectorAll('#deck video'))await loadVid(v)})();   // tải + giải mã video LẦN LƯỢT (máy yếu đỡ nghẽn)
-  if((data.more||[]).length&&!reduce)later(()=>{const d=$('deck');if(d.scrollLeft>5)return;
-    [...d.children].forEach(c=>c.animate&&c.animate([{transform:'translateX(0)'},{transform:'translateX(-48px)',offset:.45},{transform:'translateX(0)'}],{duration:1000,easing:'cubic-bezier(.45,0,.25,1)'}))},1400);   // nhích nhẹ 1 lần: gợi ý còn trang để vuốt (không thêm chữ)
+  // huynh 3/12: bỏ hiệu ứng nhích sang gợi ý trang 2 (chấm trang ở dưới đã đủ báo còn trang)
   if((data.more||[]).length&&Math.round($('deck').scrollLeft)<10)later(()=>{$('swh').hidden=false},reduce?0:600);
   if(data.yt)loadYT();
   ['react','ytWrap','after','cta'].forEach((id,i)=>later(()=>$(id).classList.add('show'),reduce?0:300+i*180));

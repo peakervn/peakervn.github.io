@@ -377,7 +377,7 @@ html[data-cd="noel"] body.cardmode #snow{z-index:0}
 /* Noel bản chuyên gia 2/12: đèn cây thông, dòng kẻ thư, viền thiệp đỏ, tuyết lớn không đè chữ, ngày đậm hơn */
 html[data-cd="noel"] .xmas b{position:absolute;width:1.5%;aspect-ratio:1;margin:-.75% 0 0 -.75%;border-radius:50%;background:var(--c);box-shadow:0 0 5px 1.5px var(--c);animation:twinkle 1.8s ease-in-out infinite}
 html[data-cd="noel"] .xmas b.st{width:7%;margin:-3.5% 0 0 -3.5%;background:radial-gradient(circle,rgba(255,226,140,.85) 0,rgba(255,214,110,0) 68%);box-shadow:none;animation:twinkle 2.4s ease-in-out infinite}
-html[data-cd="noel"] .card{border:4px solid #b3202f}
+html[data-cd="noel"] .card{border:0}
 html[data-cd="noel"] .card::before{border:1.5px solid rgba(201,150,47,.6)}
 html[data-cd="noel"] body.cardmode #snow i.f{display:none}
 html[data-cd="noel"] .date{color:#7a6656}
@@ -390,9 +390,12 @@ html[data-cd="noel"] .card .to,html[data-cd="noel"] .card .msg,html[data-cd="noe
 /* huynh 3/12: "lạnh nhất rồi có vài ba điểm sưởi ấm, cho thêm tuyết" → nền lạnh + tuyết rơi TRONG thiệp (nằm sau chữ / ảnh),
    tuyết đọng mép trên; 3 điểm ấm: dây đèn vàng mép trên · quầng ấm quanh ảnh · ánh lửa dưới gốc cây thông. Hiệu ứng chạy sau khi thiệp mở ~1,2 s */
 .snw,.lts{display:none}
-html[data-cd="noel"] .card>.snw,html[data-cd="noel"] .card>.lts{display:block;position:sticky;top:0;height:0;flex:0 0 auto;margin:0 -16px;pointer-events:none}
-html[data-cd="noel"] .card>.snw{margin-top:-16px;z-index:0}
-html[data-cd="noel"] .card>.lts{z-index:3}
+html[data-cd="noel"] .card>.snw,html[data-cd="noel"] .card>.lts{display:block;position:sticky;top:-38px;height:0;flex:0 0 auto;margin:0 -16px;pointer-events:none}
+html[data-cd="noel"] .card{padding-top:38px!important}
+html[data-cd="noel"] .card>.snw{margin-top:-38px;z-index:0}
+html[data-cd="noel"] .card>.lts{z-index:3;margin-bottom:38px}   /* trả lại 38px mà .snw lùi lên (không thì cả nội dung bị kéo lên, ảnh chui dưới dải đèn) */
+/* huynh 3/12: "làm trên cái khung ngoài cùng" → khung đỏ vẽ bằng lớp phủ (thay viền thật) để tuyết đọng phủ ĐÚNG lên mép khung, đèn treo dọc khung; nội dung lùi xuống dưới dải (padding-top 30) nên không đè ảnh */
+.lts>u{position:absolute;left:0;right:0;top:0;height:var(--ch,80vh);border-radius:20px;box-shadow:inset 0 0 0 4px #b3202f}
 .snw>div{position:absolute;left:0;right:0;top:0;height:var(--ch,80vh);overflow:hidden}
 .snw i{position:absolute;top:-12px;border-radius:50%;background:radial-gradient(circle,#fff 0 36%,rgba(205,226,244,.8) 52%,rgba(255,255,255,0) 72%);opacity:0;will-change:transform;animation:snowIn linear infinite backwards}
 @keyframes snowIn{0%{transform:translate3d(0,0,0);opacity:var(--o)}100%{transform:translate3d(var(--dx),calc(var(--ch,80vh) + 24px),0);opacity:var(--o)}}
@@ -855,11 +858,11 @@ function doodles(c,ph){
 function noelDeco(c){
   if(data.cd!=='noel'||c.querySelector(':scope>.snw'))return;
   const L=document.createElement('i');L.className='lts';L.setAttribute('aria-hidden','true');
-  let h='<div><svg viewBox="0 0 200 46" preserveAspectRatio="none"><path d="M0 0H200V9Q196 15 190 10Q184 17 176 11Q168 14 160 9Q153 18 145 11Q136 14 128 9Q120 16 112 10Q104 13 96 9Q88 18 80 11Q71 14 63 9Q56 16 48 10Q40 13 32 9Q24 17 16 11Q8 15 0 9Z" fill="#f2f8fc"/><path d="M0 9Q8 15 16 11Q24 17 32 9Q40 13 48 10Q56 16 63 9Q71 14 80 11Q88 18 96 9Q104 13 112 10Q120 16 128 9Q136 14 145 11Q153 18 160 9Q168 14 176 11Q184 17 190 10Q196 15 200 9" fill="none" stroke="#a9c3d8" stroke-width="1.2" vector-effect="non-scaling-stroke"/><path d="M2 12Q50 46 100 14Q150 46 198 12" fill="none" stroke="#2c3a36" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg>';
+  let h='<div><svg viewBox="0 0 200 46" preserveAspectRatio="none"><path d="M0 0H200V6Q196 10 190 7Q184 12 176 7Q168 9 160 6Q153 12 145 7Q136 9 128 6Q120 11 112 7Q104 9 96 6Q88 12 80 7Q71 9 63 6Q56 11 48 7Q40 9 32 6Q24 12 16 7Q8 10 0 6Z" fill="#f2f8fc"/><path d="M0 6Q8 10 16 7Q24 12 32 6Q40 9 48 7Q56 11 63 6Q71 9 80 7Q88 12 96 6Q104 9 112 7Q120 11 128 6Q136 9 145 7Q153 12 160 6Q168 9 176 7Q184 12 190 7Q196 10 200 6" fill="none" stroke="#a9c3d8" stroke-width="1.2" vector-effect="non-scaling-stroke"/><path d="M2 11Q51 23 100 11Q149 23 198 11" fill="none" stroke="#2c3a36" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg>';
   const C=[['#ffd36b','rgba(255,205,100,.9)'],['#ffad5a','rgba(255,160,80,.9)'],['#ff6b5e','rgba(255,110,90,.85)']];let k=0;
-  for(let q=0;q<2;q++)for(let j=1;j<=6;j++){const t=j/7,x=2+q*98+96*t,y=12+31*t*(1-t),cc=C[k%3];   // điểm nằm trên dây võng
+  for(let q=0;q<2;q++)for(let j=1;j<=6;j++){const t=j/7,x=2+q*98+96*t,y=11+12*t*(1-t),cc=C[k%3];   // điểm nằm trên dây võng
     h+='<b class="'+(k%3===1?'tw':'')+'" style="left:'+(x/2).toFixed(2)+'%;top:'+y.toFixed(1)+'px;--c:'+cc[0]+';--g:'+cc[1]+';--r:'+((t-.5)*-36).toFixed(0)+'deg;animation-delay:'+(1.2+k*.31).toFixed(2)+'s"></b>';k++}
-  L.innerHTML=h+'</div>';
+  L.innerHTML='<u></u>'+h+'</div>';
   const W=document.createElement('i');W.className='snw';W.setAttribute('aria-hidden','true');
   let f='<div>';const n=c.id==='card'?(weak?22:40):(weak?12:22);
   for(let i=0;i<n;i++){const big=i%6===0,z=big?R(8,12):R(2.5,6.5);

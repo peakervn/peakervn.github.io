@@ -1155,7 +1155,7 @@ function loadYT(){
 const KICK=document.querySelector('.scene .kicker'),H1=document.querySelector('.scene h1'),KICK0=KICK.textContent,H10=H1.innerHTML;
 function theme(){
   const n=data.cd==='noel',lv=data.cd==='nguoi-yeu';document.documentElement.dataset.cd=data.cd||'';
-  KICK.textContent=n?'Merry Christmas':lv?'Dành riêng cho người thương':KICK0;H1.innerHTML=n?'Ông già Noel vừa để lại<br>cho bạn một <em>bất ngờ</em>':lv?'Có người vừa gửi bạn<br>một <em>điều ngọt ngào</em>':H10;
+  KICK.textContent=n?'Merry Christmas':lv?'Dành riêng cho người thương':KICK0;H1.innerHTML=n?'Ông già Noel vừa để lại<br>cho bạn một <em>bất ngờ</em>':lv?'Có người vừa gửi bạn<br>một <em>điều dễ thương</em>':H10;
   let sn=$('snow');if(n&&!sn&&!reduce){sn=document.createElement('div');sn.id='snow';sn.setAttribute('aria-hidden','true');
     for(let i=0;i<(weak?26:44);i++){const e=document.createElement('i'),f=i%9===0,z=f?R(12,18):R(2.5,7);
       e.className=(i%2?'b':'')+(f?' f':'');e.style.cssText='left:'+R(-4,100).toFixed(1)+'%;width:'+z.toFixed(1)+'px;height:'+z.toFixed(1)+'px;opacity:'+(f?.7:R(.45,.95)).toFixed(2)+';animation-duration:'+R(z<4?14:9,z<4?22:16).toFixed(1)+'s;animation-delay:'+(-R(0,20)).toFixed(1)+'s';sn.appendChild(e)}

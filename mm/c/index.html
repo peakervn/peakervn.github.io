@@ -161,7 +161,7 @@ const moc = $('moc'), keo = $('keo');
 let K = 1;
 function veMoc() {
   const W = innerWidth, H = innerHeight;
-  K = Math.min(W * .70 / 39, H * .74 / 58);           // px / mm
+  K = Math.min(W * .78 / 39, H * .70 / 66, 10);       // px / mm — cỡ chung 3 trang
   const vb = [-8, -12, 47, 66], w = vb[2] * K, h = vb[3] * K;
   const left = W / 2 - (15.5 - vb[0]) * K, top = H * .5 - (23.5 - vb[1]) * K;
   // ô li của thẻ: y0 = 4.6, ô 2 mm, cứ 4 dòng 1 dòng đậm; lề đỏ x = 4.2

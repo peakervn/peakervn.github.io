@@ -328,8 +328,8 @@ function layout(){
   U=Math.min(VW/100,SH/190);BW=100*U;BH=190*U;BX=(VW-BW)/2;BY=(SH-BH)/2;
   Object.assign(khung.style,{left:BX+'px',top:BY+'px',width:BW+'px',height:BH+'px'});
   document.documentElement.style.setProperty('--u',U+'px');
-  const vis=Math.min(VH,SH),cw=Math.min(VW*.66,vis*.66*31/47,320),ch=cw*47/31;
-  const w=cw*1.16,mg=(w-cw)/2,top=cw*.2,h=ch+top+mg;
+  const vis=Math.min(VH,SH),K=Math.min(VW*.78/39,vis*.70/66,10),cw=31*K,ch=cw*47/31;  /* cỡ chung 3 trang */
+  const w=cw*39/31,mg=(w-cw)/2,top=cw*.2,h=ch+top+mg;
   Object.assign($('the').style,{width:w+'px',height:h+'px',left:(VW-w)/2+'px',top:Math.max(8,(vis-h)/2)+'px'});
   Object.assign($('mat').style,{left:mg+'px',top:top+'px',width:cw+'px',height:ch+'px'});
   voMica(w,h,top);veGiay();veTroi();fitChu();

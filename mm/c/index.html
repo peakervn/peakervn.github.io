@@ -225,13 +225,16 @@ function veMoc() {
   $('goi').style.top = Math.min(H - 30, top + (51 - vb[1]) * K + 7 * K) + 'px';
   fitChuThe();
 }
-if (document.fonts) { document.fonts.ready.then(() => fitChuThe()); document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', () => fitChuThe()); }   // phông về muộn → đo lại
-function fitChuThe() {        // như ve.py: dòng rộng nhất = 21,5 mm (đơn vị ×10 trong nhóm scale .1)
+// phông về muộn → đo lại nhiều lần (lần đo đầu có thể đang là phông dự phòng hẹp hơn)
+if (document.fonts) { document.fonts.ready.then(() => fitChuThe()); document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', () => fitChuThe());
+  document.fonts.load(`400 56px ${FONT}`, 'Đừng lo cậu giỏi').then(() => fitChuThe()).catch(() => {}); }
+[150, 500, 1200, 2500, 5000].forEach(ms => setTimeout(fitChuThe, ms)); addEventListener('load', fitChuThe);
+function fitChuThe() {        // như ve.py: dòng rộng nhất = 21,5 mm (đơn vị ×10 trong nhóm scale .1); tính theo CỠ ĐANG CÓ
   const t = $('chuThe'); if (!t) return;
   try {
-    const sp = [...t.querySelectorAll('tspan')]; let mx = 0;
-    for (const s of sp) mx = Math.max(mx, s.getComputedTextLength());
-    if (mx > 1) t.setAttribute('font-size', Math.min(64, f2(56 * 215 / mx * 100) / 100));
+    const cur = parseFloat(t.getAttribute('font-size')) || 56;
+    let mx = 0; for (const s of t.querySelectorAll('tspan')) mx = Math.max(mx, s.getComputedTextLength());
+    if (mx > 1) { const nf = Math.min(64, cur * 215 / mx); if (Math.abs(nf - cur) > .2) t.setAttribute('font-size', f2(nf * 100) / 100); }
   } catch (e) {}
 }
 veMoc();

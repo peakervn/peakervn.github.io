@@ -1207,7 +1207,7 @@ function ytId(u){const m=String(u||'').match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\
 function secs(v){const p=String(v||'').trim().split(':').map(x=>parseInt(x,10)||0);return Math.max(0,Math.min(36000,p.reduce((a,b)=>a*60+b,0)))}
 function norm(j){
   const im=String(j.img||''),nh=String(j.nhac||''),bx=String(j.box||'');
-  return{to:String(j.to||'').trim()||'Gửi bạn',msg:Array.from(String(j.msg||'').trim()).slice(0,500).join('')||'…',sig:String(j.sig||''),
+  return{to:j.to===''?'':(String(j.to||'').trim()||'Gửi bạn'),msg:Array.from(String(j.msg||'').trim()).slice(0,500).join('')||'…',sig:String(j.sig||''),
     img:/^m\/[a-z0-9]{4,16}\.jpg$/.test(im)||/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(im)?im:null,
     song:/^https:\/\//i.test(j.song||'')?String(j.song):'',
     yt:/^[A-Za-z0-9_-]{11}$/.test(j.yt||'')?j.yt:'',

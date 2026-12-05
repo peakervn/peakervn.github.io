@@ -785,7 +785,7 @@ function showCard(){
   const ph=$('photo');ph.classList.remove('live');[...ph.querySelectorAll('img,canvas.pic,.bg')].forEach(n=>n.remove());
   delete ph.dataset.w;delete ph.dataset.h;
   if(data.img)addPhoto(ph,data.img,'Ảnh người tặng gửi bạn',data.iw,data.ih);else ph.insertBefore(samplePhoto(),ph.firstChild);
-  const tt=tagText(data.to);$('to').textContent=tt+(/[,.!?…:;~]$/.test(tt)?'':',');$('sig').textContent=data.sig;$('sig').classList.remove('show');
+  const tt=data.to?tagText(data.to):'';$('to').textContent=tt?tt+(/[,.!?…:;~]$/.test(tt)?'':','):'';$('to').style.display=tt?'':'none';$('sig').textContent=data.sig;$('sig').classList.remove('show');
   const dt=$('date');dt.hidden=!data.d;dt.textContent=data.d?data.d.split(/[./-]/).join(' · '):'';$('card').classList.toggle('dated',!!data.d);
   const sg=$('song');sg.hidden=!data.song;sg.href=data.song||'#';
   ['react','after','cta','ytWrap'].forEach(id=>$(id).classList.remove('show'));
@@ -1192,7 +1192,7 @@ function reset(){
   clearInterval(S.idleT);S.idleT=setInterval(()=>{if(S.opened||S.taps||!ready||document.hidden||$('scene').hidden)return;shake(1);const q=seamPoint();sparks(q.x,q.y,5,150)},4200);   // lâu không chạm: hộp tự lắc mời
   setLift(0);dots(0);$('hand').hidden=false;
   $('hintTxt').textContent=ready?(reduce?'Chạm vào hộp quà để mở':HINTS[0]):'Đang lấy quà ra…';
-  $('tagTo').textContent=ready?tagText(data.to):'…';
+  $('tagTo').textContent=ready?(data.to?tagText(data.to):''):'…';$('tagTo').parentNode.style.display=(ready&&!data.to)?'none':'';
   $('scene').hidden=false;$('opened').hidden=true;$('lost').hidden=true;
   PRE=null;if(data.img){const im=new Image();im.decoding='async';im.src=data.img;if(im.decode)im.decode().catch(()=>{});PRE={src:data.img,im}}
   mPrepare(data.nhac);

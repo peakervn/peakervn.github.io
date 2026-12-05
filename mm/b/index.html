@@ -317,6 +317,8 @@ let MM=10,thap=false;
 function fit(){const vw=innerWidth,vh=innerHeight;thap=vh<=500;
   document.documentElement.classList.toggle('thap',thap);document.body.classList.toggle('thap',thap);
   const W=thap?Math.min(vw-32,380):Math.min(vw-32,(vh-40)*31/47,460);MM=W/31;
+  /* cỡ chung 3 trang: thẻ lúc treo = 31·K px */
+  const K=Math.min(vw*.78/39,vh*.70/66,10),s0=Math.min(1,31*K/W);if(cardS===S0)cardS=s0;S0=s0;
   const t=$('the');t.style.width=W+'px';t.style.height=(W*47/31)+'px';document.documentElement.style.setProperty('--mm',MM+'px');
   /* tái bút: ngay dưới câu chính, lớn nhất mà vẫn nằm gọn trong thẻ */
   const tb=$('tb'),ch=$('chinh'),top=(ch.offsetTop+ch.offsetHeight)/MM+.55;tb.style.top=top*MM+'px';
@@ -326,7 +328,7 @@ function fit(){const vw=innerWidth,vh=innerHeight;thap=vh<=500;
 
 /* =========================== HOẠT CẢNH MỞ THIỆP =========================== */
 const A=TL();
-const S0=.6,R0=-3;let cardS=S0,cardR=R0,cardY=4,a0=0;
+let S0=.6;const R0=-3;let cardS=S0,cardR=R0,cardY=4,a0=0;
 function apply(){$('the').style.transform=`translateY(${f2(cardY*MM)}px) scale(${f2(cardS)}) rotate(${f2(cardR)}deg)`}
 /* 1. thẻ trong tay phóng thành tấm bưu thiếp, mica + khoen rơi đi, bản in mờ (riêng câu người tặng sẽ được viết lại) */
 A.add(0,800,p=>{const e=ease(p);cardS=S0+(1-S0)*e;cardR=R0+(-.8-R0)*e;cardY=4*(1-e);apply();$('lac').style.transform=`rotate(${f2(a0*(1-e))}deg)`});

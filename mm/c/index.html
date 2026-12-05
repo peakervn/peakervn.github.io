@@ -208,8 +208,9 @@ function veMoc() {
    ${li}
    <g filter="url(#wC)" opacity=".82">${fills}</g>
    <g filter="url(#rC)"><path d="${co.than}" stroke="${C.tim}" stroke-width="${co.thanW}" stroke-linecap="round" fill="none"/>${nets}</g>
-   <text id="chuThe" class="chu" x="6.4" font-family="${FONT}, cursive" font-size="5.6" fill="${C.tim}" stroke="${C.tim}" stroke-width=".09" filter="url(#tC)">
-    <tspan x="6.4" y="12.6">Đừng lo,</tspan><tspan x="6.4" y="20.6">cậu giỏi</tspan><tspan x="6.4" y="28.6">lắm mà!</tspan></text>
+   <g filter="url(#tC)"><g transform="scale(.1)"><!-- chữ dựng ở cỡ ×10 rồi thu lại: Safari làm tròn bề rộng chữ khi cỡ chữ quá nhỏ → chữ phình, tràn thẻ -->
+   <text id="chuThe" class="chu" x="64" font-family="${FONT}, cursive" font-size="56" fill="${C.tim}" stroke="${C.tim}" stroke-width=".9">
+    <tspan x="64" y="126">Đừng lo,</tspan><tspan x="64" y="206">cậu giỏi</tspan><tspan x="64" y="286">lắm mà!</tspan></text></g></g>
   </g>
   <path d="${oct} M15.5 -7.5 m-1.35 0 a1.35 1.35 0 1 0 2.7 0 a1.35 1.35 0 1 0 -2.7 0Z" fill-rule="evenodd" fill="#F4F0FA" fill-opacity=".22" stroke="#fff" stroke-opacity=".95" stroke-width=".38"/>
   <path d="M-2.7 2.1 L2.1 -2.7 H29 L33.7 2 V45 L29 49.7 H2 L-2.7 45 Z" fill="none" stroke="#7A6E9E" stroke-opacity=".22" stroke-width=".18"/>
@@ -224,12 +225,13 @@ function veMoc() {
   $('goi').style.top = Math.min(H - 30, top + (51 - vb[1]) * K + 7 * K) + 'px';
   fitChuThe();
 }
-function fitChuThe() {        // như ve.py: dòng rộng nhất = 21,5 mm
+if (document.fonts) { document.fonts.ready.then(() => fitChuThe()); document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', () => fitChuThe()); }   // phông về muộn → đo lại
+function fitChuThe() {        // như ve.py: dòng rộng nhất = 21,5 mm (đơn vị ×10 trong nhóm scale .1)
   const t = $('chuThe'); if (!t) return;
   try {
     const sp = [...t.querySelectorAll('tspan')]; let mx = 0;
     for (const s of sp) mx = Math.max(mx, s.getComputedTextLength());
-    if (mx > 1) t.setAttribute('font-size', f2(5.6 * 21.5 / mx * 100) / 100);
+    if (mx > 1) t.setAttribute('font-size', Math.min(64, f2(56 * 215 / mx * 100) / 100));
   } catch (e) {}
 }
 veMoc();

@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ECE7F1">
+<title>Gửi cậu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playwrite+VN:wght@100..400&display=swap" rel="stylesheet">
+<style>
+:root{--giay:#FDFBF6;--li:#E5DEF3;--li2:#CABEE8;--le:#EFB3B3;--tim:#4E3699;--la:#86B471;--la2:#5E9150;--do:#D8453A;--ban:#ECE7F1}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--giay)}
+body{background:var(--giay);color:var(--tim);font-family:'Playwrite VN',cursive;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;overflow-x:hidden}
+@media (min-height:501px){html,body{height:100%;overflow:hidden}}
+
+/* ---------- trang vở ---------- */
+#trang{position:relative;width:100%;height:100vh;overflow:hidden;cursor:default}
+#giay{position:absolute;inset:0;will-change:transform;
+  background:
+   radial-gradient(130% 90% at 50% 45%,rgba(255,255,255,0) 60%,rgba(150,128,96,.07) 100%),
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .3 .16 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+   var(--giay)}
+#luoi{position:absolute;left:0;top:0;display:block}
+.dong{position:absolute;white-space:nowrap;padding:0 .5em;line-height:3;font-weight:400;
+  font-variant-ligatures:common-ligatures contextual;will-change:transform}
+.kho{color:var(--tim)}
+.uot{color:#2B1A6C;opacity:.9;pointer-events:none}
+.nhat{color:rgba(78,54,153,.65)}
+.do{color:var(--do)}
+.dong .bl{display:inline-block;width:0;height:0;vertical-align:baseline}
+.vat{position:absolute;display:block;overflow:visible;pointer-events:none;will-change:transform,opacity}
+.but{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;will-change:transform}
+.but svg{position:absolute;left:0;top:0;overflow:visible}
+.an{opacity:0}
+
+/* ---------- móc khoá (màn đầu) ---------- */
+#moc{position:fixed;inset:0;z-index:5;overflow:hidden;cursor:pointer;will-change:opacity;
+  background:radial-gradient(120% 80% at 50% 42%,#F7F4F9 0,var(--ban) 62%,#DFD8E8 100%)}
+#bong{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(70,50,110,.16),rgba(70,50,110,0));pointer-events:none}
+#keo{position:absolute;left:0;top:0;will-change:transform}
+#keo svg{display:block;overflow:visible}
+.du{animation:du 3.4s ease-in-out infinite alternate}
+@keyframes du{from{transform:rotate(-1.3deg)}to{transform:rotate(1.3deg)}}
+#moc .chu{opacity:0;transition:opacity .5s}
+#goi{position:absolute;left:0;right:0;text-align:center;font:400 13px/1.6 'Playwrite VN',cursive;color:var(--tim);opacity:0;transition:opacity 1.4s ease;pointer-events:none}
+#goi.hien{opacity:.42}
+#moc.san .chu{opacity:1}
+
+@media (prefers-reduced-motion:reduce){.du{animation:none}}
+</style>
+</head>
+<body>
+<main id="trang" aria-label="Trang vở">
+  <div id="giay"></div>
+  <svg id="luoi" aria-hidden="true"></svg>
+  <div id="lop"></div>
+</main>
+<div id="moc" role="button" aria-label="Chạm để mở">
+  <div id="bong"></div>
+  <div id="keo"></div>
+  <div id="goi" aria-hidden="true">chạm vào thẻ</div>
+</div>
+
+<script>
+'use strict';
+/* =====================================================================================
+   LỜI DẶN — 7 câu, đổi theo SỐ LẦN MỞ (đếm bằng localStorage, khoá KHOA_DEM):
+   lần 1 → câu 1, lần 2 → câu 2 … lần 8 → lại câu 1. Lỗi bộ nhớ (ẩn danh, khung xem trước NFC) → đổi theo ngày: new Date().getDate() % 7.
+   Xem thử không đếm: thêm ?cau=1 … ?cau=7 vào đường dẫn.
+   Luật câu: giọng "tớ" dặn "cậu", ≤ 14 chữ, làm được ngay trước / trong giờ thi, hợp mọi mùa,
+   ấm mà không sến (chuẩn giọng: câu 2); không hứa đỗ, không mê tín; tránh chữ "tr" (chữ nhỏ dễ đọc nhầm "tn").
+   ===================================================================================== */
+const LOI_DAN = [
+  'Tối nay cất sách sớm, ngủ một giấc cho no.',             // 1 · 10 chữ — câu nhẹ nhất cho lần mở đầu
+  'Run tay thì đặt bút xuống, thở chậm ba hơi.',            // 2 · 10 chữ
+  'Nhận đề thì đọc hết một lượt, chưa vội viết.',           // 3 · 10 chữ
+  'Thấy đề khó thì nhớ, ai cũng thấy khó như cậu.',         // 4 · 11 chữ
+  'Bút thước xếp vào cặp từ tối, sáng khỏi cuống.',         // 5 · 10 chữ
+  'Đến sớm mươi phút, uống chút nước rồi vào phòng.',       // 6 · 11 chữ
+  'Làm xong khoan nộp, soát lại tên với số báo danh.'       // 7 · 11 chữ
+];
+const KHOA_DEM = 'mm-c-so-lan-mo';
+const THU = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
+const NHAC = '../../nhac/ky-uc-he.mp3';   // Summer Memories (không lời)
+
+const C = {giay:'#FDFBF6', li:'#E5DEF3', li2:'#CABEE8', le:'#EFB3B3', tim:'#4E3699', la:'#86B471', la2:'#5E9150', do:'#D8453A', nhat:'#E9F1DD'};
+const FONT = "'Playwrite VN'";
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const now = new Date(), THU_I = now.getDay();
+const NGAY = `${THU[THU_I]}, ngày ${now.getDate()} tháng ${now.getMonth() + 1} năm ${now.getFullYear()}`;
+let LOI = LOI_DAN[0];
+const f2 = n => Math.round(n * 100) / 100;
+const vib = p => { if (navigator.vibrate) try { navigator.vibrate(p) } catch (e) {} };
+
+/* ---------- hình học nhỏ ---------- */
+// biến đổi đường SVG chỉ gồm lệnh tuyệt đối M/L/C/Z (cặp số x y)
+function tfPath(d, fn) {
+  const t = d.match(/[MLCZ]|-?\d*\.?\d+(?:e-?\d+)?/gi); let out = '', buf = [];
+  for (const k of t) {
+    if (/[MLCZ]/i.test(k)) { out += k + ' '; continue }
+    buf.push(+k); if (buf.length === 2) { const p = fn(buf[0], buf[1]); out += f2(p[0]) + ' ' + f2(p[1]) + ' '; buf = [] }
+  }
+  return out.trim();
+}
+const rotScale = (cx, cy, rot, s, ox = 0, oy = 0, pre = [0, 0]) => (x, y) => {
+  const a = rot * Math.PI / 180, X = (x + pre[0]) * s, Y = (y + pre[1]) * s;
+  return [cx + ox + X * Math.cos(a) - Y * Math.sin(a), cy + oy + X * Math.sin(a) + Y * Math.cos(a)];
+};
+const LA_THAT = 'M0 0 C-.55 -.3 -1.25 -.75 -1.15 -1.4 C-1.05 -1.9 -.4 -2.05 0 -1.55 C.4 -2.05 1.05 -1.9 1.15 -1.4 C1.25 -.75 .55 -.3 0 0Z';
+
+// cỏ bốn lá — giống hàm co_mau_nuoc trong ve.py (nét bút mực tím + màu nước tràn nét, cuống mọc từ khe lá)
+function coBonLa(cx, cy, s, rot, nn = 1) {          // nn: tỉ lệ nét (đơn vị toạ độ / mm)
+  const fills = [], nets = [];
+  for (let i = 0; i < 4; i++) {
+    const r = rot + 90 * i;
+    fills.push({d: tfPath(LA_THAT, rotScale(cx, cy, r, s * 1.1, .16 * nn, .12 * nn, [0, -.26])), col: i % 2 ? C.la : C.la2,
+      c: rotScale(cx, cy, r, s * 1.1, .16 * nn, .12 * nn, [0, -.26])(0, -1.1)});
+    nets.push(tfPath(LA_THAT, rotScale(cx, cy, r, s, 0, 0, [0, -.3])));
+  }
+  const t = (rot + 225) * Math.PI / 180, ux = Math.sin(t), uy = -Math.cos(t), px = -uy, py = ux;
+  const p = (r, k = 0) => f2(cx + ux * r * s + px * k * s) + ' ' + f2(cy + uy * r * s + py * k * s);
+  const than = `M${p(.15)} C${p(1.9, .25)} ${p(3.1, .55)} ${p(4.3, .35)}`;
+  return {fills, nets, than, netW: .21, thanW: .34};
+}
+
+/* ---------- nhạc: <audio> thường, bật trong cú chạm (iPhone bắt buộc) ---------- */
+const isIOS = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const au = new Audio(NHAC); au.preload = 'auto'; au.loop = true; au.setAttribute('playsinline', '');
+let nhacWant = false, fadeIv = 0;
+function play() {
+  nhacWant = true; if (!isIOS) try { au.volume = 0 } catch (e) {}
+  const p = au.play();
+  if (p && p.then) p.then(() => { if (!isIOS) fadeIn() }).catch(() => {});
+}
+function fadeIn() {        // lớn dần (iOS không cho chỉnh âm lượng → bỏ qua)
+  clearInterval(fadeIv); const t0 = performance.now();
+  fadeIv = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / 2600); try { au.volume = k * k } catch (e) {} if (k >= 1) clearInterval(fadeIv) }, 60);
+}
+document.addEventListener('click', () => { if (nhacWant && au.paused) play() }, true);   // máy chặn tiếng → chạm lần nữa là bật
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (!au.paused) au.pause() } else if (nhacWant) play() });
+
+/* ---------- đo phông ---------- */
+let XR = .52, fontOK = false;   // x-height / cỡ chữ của Playwrite VN (đo lại khi phông về)
+const cv = document.createElement('canvas').getContext('2d');
+function measure(txt, px) { cv.font = `400 ${px}px ${FONT}, cursive`; return cv.measureText(txt).width }
+function doXR() { cv.font = `400 100px ${FONT}, cursive`; const m = cv.measureText('x'); if (m.actualBoundingBoxAscent > 10) XR = m.actualBoundingBoxAscent / 100 }
+const fontReady = Promise.race([
+  document.fonts ? Promise.all([document.fonts.load(`400 40px ${FONT}`, 'Đừng lo cậu giỏi ăn'), document.fonts.ready]).then(() => { fontOK = document.fonts.check(`400 40px ${FONT}`) }) : Promise.resolve(),
+  new Promise(r => setTimeout(r, 3500))
+]).then(doXR);
+
+/* =====================================================================================
+   MÀN ĐẦU: chiếc móc mica lồng thẻ (mặt trước 01c), treo đung đưa
+   ===================================================================================== */
+const moc = $('moc'), keo = $('keo');
+let K = 1;
+function veMoc() {
+  const W = innerWidth, H = innerHeight;
+  K = Math.min(W * .70 / 39, H * .74 / 58);           // px / mm
+  const vb = [-8, -12, 47, 66], w = vb[2] * K, h = vb[3] * K;
+  const left = W / 2 - (15.5 - vb[0]) * K, top = H * .5 - (23.5 - vb[1]) * K;
+  // ô li của thẻ: y0 = 4.6, ô 2 mm, cứ 4 dòng 1 dòng đậm; lề đỏ x = 4.2
+  let li = '';
+  for (let y = 4.6 - 8, i = 0; y < 48; y += 2, i++) if (y > -1) li += `<path d="M0 ${f2(y)} H31" stroke="${i % 4 ? C.li : C.li2}" stroke-width="${i % 4 ? .07 : .13}"/>`;
+  for (let x = 12.2; x < 31; x += 8) li += `<path d="M${x} 0 V47" stroke="${C.li}" stroke-width=".07"/>`;
+  li += `<path d="M4.2 0 V47" stroke="${C.le}" stroke-width=".17"/>`;
+  const co = coBonLa(21.2, 35.0, 2.05, 18);
+  const fills = co.fills.map(f => `<path d="${f.d}" fill="${f.col}"/>`).join('');
+  const nets = co.nets.map(d => `<path d="${d}" stroke="${C.tim}" stroke-width="${co.netW}" fill="none"/>`).join('');
+  const oct = 'M1.6 -4 H11 V-5.6 A4.5 4.5 0 0 1 20 -5.6 V-4 H29.4 L35 1.6 V45.4 L29.4 51 H1.6 L-4 45.4 V1.6 Z';
+  keo.style.left = left + 'px'; keo.style.top = top + 'px'; keo.style.width = w + 'px'; keo.style.height = h + 'px';
+  keo.style.transformOrigin = `${(15.5 - vb[0]) * K}px ${-top}px`;   // điểm treo: mép trên màn hình
+  keo.innerHTML = `<svg width="${w}" height="${h}" viewBox="${vb.join(' ')}" aria-hidden="true">
+  <defs>
+   <filter id="mB" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.1"/></filter>
+   <filter id="wC" filterUnits="userSpaceOnUse" x="-3" y="-3" width="37" height="53">
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="13" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale=".5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="2.6" numOctaves="2" seed="14" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.6 1.5" result="ga"/>
+    <feComposite in="d" in2="ga" operator="in" result="hat"/>
+    <feMorphology in="d" operator="erode" radius=".2" result="e"/>
+    <feComposite in="d" in2="e" operator="out" result="mep"/>
+    <feMerge><feMergeNode in="hat"/><feMergeNode in="mep"/></feMerge></filter>
+   <filter id="rC" filterUnits="userSpaceOnUse" x="-3" y="-3" width="37" height="53">
+    <feTurbulence type="fractalNoise" baseFrequency="2" numOctaves="2" seed="3" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale=".14" xChannelSelector="R" yChannelSelector="G"/></filter>
+   <filter id="tC" filterUnits="userSpaceOnUse" x="-3" y="-3" width="37" height="53">
+    <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="7" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale=".12" xChannelSelector="R" yChannelSelector="G"/></filter>
+   <filter id="nC" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="2.4" numOctaves="2" seed="61"/>
+    <feColorMatrix values="0 0 0 0 .4  0 0 0 0 .34  0 0 0 0 .3  .14 0 0 0 0"/></filter>
+   <linearGradient id="kim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F3F6"/><stop offset=".45" stop-color="#A9ADB7"/><stop offset="1" stop-color="#6E7380"/></linearGradient>
+   <linearGradient id="bong1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+   <clipPath id="the"><rect x="0" y="0" width="31" height="47"/></clipPath>
+  </defs>
+  <path d="M15.5 -11.3 V-400" stroke="#9EA3AE" stroke-width="1" stroke-dasharray="0 1.55" stroke-linecap="round"/>
+  <path d="M15.25 -11.6 V-400" stroke="#fff" stroke-opacity=".7" stroke-width=".32" stroke-dasharray="0 1.55" stroke-linecap="round"/>
+  <path d="${oct}" transform="translate(1.1 1.9)" fill="#3A2A5E" opacity=".28" filter="url(#mB)"/>
+  <g clip-path="url(#the)">
+   <rect x="-1" y="-1" width="33" height="49" fill="${C.giay}"/>
+   <rect x="0" y="0" width="31" height="47" filter="url(#nC)"/>
+   ${li}
+   <g filter="url(#wC)" opacity=".82">${fills}</g>
+   <g filter="url(#rC)"><path d="${co.than}" stroke="${C.tim}" stroke-width="${co.thanW}" stroke-linecap="round" fill="none"/>${nets}</g>
+   <text id="chuThe" class="chu" x="6.4" font-family="${FONT}, cursive" font-size="5.6" fill="${C.tim}" stroke="${C.tim}" stroke-width=".09" filter="url(#tC)">
+    <tspan x="6.4" y="12.6">Đừng lo,</tspan><tspan x="6.4" y="20.6">cậu giỏi</tspan><tspan x="6.4" y="28.6">lắm mà!</tspan></text>
+  </g>
+  <path d="${oct} M15.5 -7.5 m-1.35 0 a1.35 1.35 0 1 0 2.7 0 a1.35 1.35 0 1 0 -2.7 0Z" fill-rule="evenodd" fill="#F4F0FA" fill-opacity=".22" stroke="#fff" stroke-opacity=".95" stroke-width=".38"/>
+  <path d="M-2.7 2.1 L2.1 -2.7 H29 L33.7 2 V45 L29 49.7 H2 L-2.7 45 Z" fill="none" stroke="#7A6E9E" stroke-opacity=".22" stroke-width=".18"/>
+  <path d="M-3.2 2 L1.9 -3.3 H20 L-3.2 22 Z" fill="url(#bong1)"/>
+  <path d="M33.6 30 L33.6 44.6 L29 49.4" stroke="#fff" stroke-opacity=".75" stroke-width=".45" fill="none" stroke-linecap="round"/>
+  <circle cx="15.5" cy="-9.2" r="2.55" fill="none" stroke="url(#kim)" stroke-width=".62"/>
+  <path d="M13.3 -10.4 A2.55 2.55 0 0 1 16.6 -11.6" stroke="#fff" stroke-opacity=".8" stroke-width=".2" fill="none"/>
+ </svg>`;
+  const b = $('bong'); const bw = 34 * K;
+  b.style.width = bw + 'px'; b.style.height = bw * .16 + 'px';
+  b.style.left = (W / 2 - bw / 2) + 'px'; b.style.top = (top + (51 - vb[1]) * K + 2.5 * K) + 'px';
+  $('goi').style.top = Math.min(H - 30, top + (51 - vb[1]) * K + 7 * K) + 'px';
+  fitChuThe();
+}
+function fitChuThe() {        // như ve.py: dòng rộng nhất = 21,5 mm
+  const t = $('chuThe'); if (!t) return;
+  try {
+    const sp = [...t.querySelectorAll('tspan')]; let mx = 0;
+    for (const s of sp) mx = Math.max(mx, s.getComputedTextLength());
+    if (mx > 1) t.setAttribute('font-size', f2(5.6 * 21.5 / mx * 100) / 100);
+  } catch (e) {}
+}
+veMoc();
+if (!reduce) keo.classList.add('du');
+setTimeout(() => { if (!mo) $('goi').classList.add('hien') }, 1500);
+fontReady.then(() => { fitChuThe(); moc.classList.add('san') });
+
+/* =====================================================================================
+   TRANG VỞ: bố cục theo ô li (li = 1 ô li, px); chữ cỡ nhỏ cao 1 ô li, cỡ vừa 2 ô li
+   Thứ tự: ngày · CÂU THẺ (cỡ vừa, bài chính, điểm 10 + lời phê ở lề) · "Dặn thêm:" (một dòng) + lời dặn (cỡ nhỏ) · — tớ · dòng nhắc nhạt · cỏ bốn lá
+   ===================================================================================== */
+const lop = $('lop'), luoi = $('luoi'), trang = $('trang');
+let G = null;                // hình học trang hiện tại
+const MX = 5;                // lề đỏ cách mép cột 5 ô li
+const CAU_THE = [['Đừng lo,', 'cậu giỏi lắm mà!'], ['Đừng lo,', 'cậu giỏi', 'lắm mà!']];   // ngắt theo ý (như trên thẻ)
+const GHI_NHAT = 'Chạm lại, tớ dặn câu khác.';
+const NHAN_DAN = 'Dặn thêm:';      // nhãn riêng một dòng (kiểu "Ghi nhớ:" trong vở), câu thẻ ở trên là bài chính
+
+// ngắt dòng cân: thử mọi chỗ ngắt, ít dòng nhất, tổng bình phương phần thừa nhỏ nhất (ưu tiên ngắt sau dấu phẩy), dòng cuối ≥ 2 chữ
+function wrapCan(txt, px, w1, w) {
+  const ws = txt.split(' '), n = ws.length, sp = measure(' ', px), wl = ws.map(x => measure(x, px));
+  const rong = (i, j) => { let s = sp * (j - i - 1); for (let k = i; k < j; k++) s += wl[k]; return s };
+  for (let L = 1; L <= n; L++) {
+    const dp = [], tu = [];
+    for (let l = 0; l <= L; l++) { dp.push(new Array(n + 1).fill(Infinity)); tu.push(new Array(n + 1).fill(-1)) }
+    dp[0][0] = 0;
+    for (let l = 1; l <= L; l++) for (let j = 1; j <= n; j++) for (let i = l - 1; i < j; i++) {
+      if (dp[l - 1][i] === Infinity) continue;
+      const lim = l === 1 ? w1 : w, r = rong(i, j);
+      if (r > lim) continue;
+      if (L > 1 && l === L && j === n && j - i < 2) continue;
+      let c = dp[l - 1][i] + (lim - r) * (lim - r);
+      if (j < n && /[,.]$/.test(ws[j - 1])) c -= .3 * lim * lim;     // ưu tiên xuống dòng sau dấu phẩy (ngắt theo ý)
+      if (c < dp[l][j]) { dp[l][j] = c; tu[l][j] = i }
+    }
+    if (dp[L][n] < Infinity) {
+      const out = []; let j = n;
+      for (let l = L; l >= 1; l--) { const i = tu[l][j]; out.unshift(ws.slice(i, j).join(' ')); j = i }
+      return out;
+    }
+  }
+  return [txt];
+}
+function bocuc() {
+  const W = innerWidth, H = innerHeight, low = H <= 500;
+  const colW = Math.min(W, low ? 520 : 480), colX = (W - colW) / 2;
+  const plan = li => {
+    const fsV = 2 * li / XR, fsN = li / XR, x1 = colX + (MX + 4) * li, x0 = colX + (MX + 1) * li, xR = colX + colW - 2 * li;
+    const a1 = (xR - x1) * .97, a0 = (xR - x0) * .97;
+    let the = CAU_THE[CAU_THE.length - 1];
+    for (const o of CAU_THE) if (o.every((t, i) => measure(t, fsV) <= (i ? a0 : a1))) { the = o; break }
+    const dan = wrapCan(LOI, fsN, a0, a0);
+    const kyW = measure('— tớ', fsN * 1.15), cuoiW = measure(dan[dan.length - 1], fsN);
+    const kyCung = false;                                // "— tớ" luôn xuống dòng riêng, căn phải (7 câu cùng một nếp)
+    // các mốc chân chữ (đơn vị ô li, tính từ dòng ngày)
+    const r = {ngay: 0, the: [], dan: []};
+    the.forEach((_, i) => r.the.push(8 + 8 * i));
+    r.nhan = r.the[r.the.length - 1] + 8;
+    dan.forEach((_, i) => r.dan.push(r.nhan + 4 + 4 * i));
+    r.ky = r.dan[r.dan.length - 1] + (kyCung ? 0 : 4);
+    r.nhat = r.ky + 8;
+    r.co = r.nhat + 7;
+    return {li, fsV, fsN, x0, x1, xR, the, dan, r, kyCung, need: 6 + r.co + 5.5};
+  };
+  let p = plan(colW / 40);
+  if (!low) { let g = 0; while (p.need * p.li > H * .97 && g++ < 60) p = plan(p.li * .97) }
+  const li = p.li, T = p.need * li;
+  const pageH = low ? Math.max(H, T + 2 * li) : H;
+  const top = low ? li : Math.max(0, (H - T) * .42);
+  const B0 = top + 6 * li;                      // chân chữ dòng ngày
+  const avail = p.xR - p.x0, fit = (t, fs) => { const w = measure(t, fs); return w > avail ? fs * avail / w : fs };
+  const rows = {}; for (const k in p.r) rows[k] = Array.isArray(p.r[k]) ? p.r[k].map(v => B0 + v * li) : B0 + p.r[k] * li;
+  G = {W, H, low, colW, colX, li, fsN: p.fsN, fsV: p.fsV, fsD: fit(NGAY, p.fsN), fsNhat: fit(GHI_NHAT, p.fsN), x0: p.x0, x1: p.x1, xR: p.xR,
+    the: p.the, dan: p.dan, kyCung: p.kyCung, rows, B0, pageH, mx: colX + MX * li};
+}
+
+function veLuoi() {
+  const {W, pageH, li, B0, mx} = G;
+  trang.style.height = pageH + 'px';
+  luoi.setAttribute('width', W); luoi.setAttribute('height', pageH); luoi.setAttribute('viewBox', `0 0 ${W} ${pageH}`);
+  let mong = '', dam = '', doc = '';
+  let start = B0 - Math.ceil(B0 / li) * li;
+  for (let y = start, i = -Math.ceil(B0 / li); y <= pageH + 1; y += li, i++) {
+    const yy = Math.round(y) + .5;
+    if (((i % 4) + 4) % 4 === 0) dam += `M0 ${yy}H${W}`; else mong += `M0 ${yy}H${W}`;
+  }
+  for (let x = mx + 4 * li; x < W; x += 4 * li) doc += `M${Math.round(x) + .5} 0V${pageH}`;
+  luoi.innerHTML = `<path d="${mong}" stroke="${C.li}" stroke-width="1"/><path d="${doc}" stroke="${C.li}" stroke-width="1"/>` +
+    `<path d="${dam}" stroke="${C.li2}" stroke-width="1.15"/><path d="M${f2(mx)} 0V${pageH}" stroke="${C.le}" stroke-width="1.4"/>`;
+}
+
+/* ---------- tạo các dòng chữ ---------- */
+// kieu: 'kho' (mực tím, có lớp mực ướt khô dần) · 'nhat' (mực nhạt) · 'do' (bút đỏ)
+function taoDong(txt, fs, base, x, align, kieu = 'kho') {
+  const dry = document.createElement('div'); dry.className = 'dong ' + kieu; dry.textContent = txt;
+  let wet = null;
+  if (kieu === 'kho') { wet = document.createElement('div'); wet.className = 'dong uot'; wet.textContent = txt; wet.setAttribute('aria-hidden', 'true') }
+  const bl = document.createElement('span'); bl.className = 'bl';
+  for (const el of [dry, wet]) if (el) { el.style.fontSize = fs + 'px'; lop.appendChild(el) }
+  dry.appendChild(bl);
+  const w = dry.offsetWidth, blY = bl.offsetTop, pad = fs * .5;
+  dry.removeChild(bl);
+  let left = align === 'giua' ? x - w / 2 : align === 'phai' ? x - w + pad : x - pad;
+  for (const el of [dry, wet]) if (el) { el.style.left = f2(left) + 'px'; el.style.top = f2(base - blY) + 'px' }
+  const tn = dry.firstChild, r0 = dry.getBoundingClientRect(), chars = [], rg = document.createRange();
+  for (let i = 0; i < txt.length; i++) {
+    rg.setStart(tn, i); rg.setEnd(tn, i + 1); const r = rg.getBoundingClientRect();
+    chars.push({ch: txt[i], a: r.left - r0.left, b: r.right - r0.left});
+  }
+  return {dry, wet, txt, fs, base, left, w, chars, h: dry.offsetHeight, xh: fs * XR};
+}
+function setClip(L, x) {      // x: px tính từ mép trái phần tử; hiện phần bên trái x
+  const v = `inset(0px ${f2(Math.max(0, L.w - x))}px 0px 0px)`;
+  for (const el of [L.dry, L.wet]) if (el) { el.style.clipPath = v; el.style.webkitClipPath = v }
+}
+
+/* ---------- bút máy (mực tím) + bút bi đỏ ---------- */
+function taoBut(loai) {
+  const el = document.createElement('div'); el.className = 'but';
+  const S = G.li * .16;
+  let body;
+  if (loai === 'tim') body = `
+   <path d="M0 0 L13 -3.5 Q15.2 -3.9 16.4 -3.7 L16.4 3.7 Q15.2 3.9 13 3.5 Z" fill="url(#ngoi)" stroke="#8B919C" stroke-width=".35"/>
+   <path d="M1.3 0 L10.2 0" stroke="#5D6370" stroke-width=".38"/><circle cx="10.8" cy="0" r=".75" fill="#5D6370"/>
+   <path d="M0 0 L2.4 -.75 L2.4 .75 Z" fill="${C.tim}"/>
+   <rect x="16.2" y="-4.5" width="11.5" height="9" rx="1.6" fill="#3E3754"/>
+   <path d="M17 -3.1 H27" stroke="#fff" stroke-opacity=".25" stroke-width=".7" stroke-linecap="round"/>
+   <rect x="27.4" y="-5.25" width="2.3" height="10.5" rx=".5" fill="url(#kimb)"/>
+   <rect x="29.5" y="-5.8" width="130" height="11.6" rx="2.4" fill="#DCE4F0" fill-opacity=".78" stroke="#8C93B0" stroke-opacity=".6" stroke-width=".45"/>
+   <rect x="31.5" y="-2.7" width="62" height="5.4" rx="2.4" fill="${C.tim}" fill-opacity=".86"/>
+   <path d="M31 -4.1 H158" stroke="#fff" stroke-opacity=".75" stroke-width=".9" stroke-linecap="round"/>`;
+  else body = `
+   <path d="M0 0 L6.5 -1.9 L6.5 1.9 Z" fill="url(#ngoi)" stroke="#8B919C" stroke-width=".3"/>
+   <rect x="6.3" y="-3.7" width="17" height="7.4" rx="1.8" fill="${C.do}"/>
+   <path d="M7.2 -2.4 H22.5" stroke="#fff" stroke-opacity=".3" stroke-width=".6" stroke-linecap="round"/>
+   <rect x="23" y="-4.4" width="130" height="8.8" rx="2" fill="#F6F5F8" fill-opacity=".88" stroke="#A3A3B3" stroke-opacity=".6" stroke-width=".4"/>
+   <rect x="24" y="-.9" width="110" height="1.8" rx=".9" fill="${C.do}" fill-opacity=".85"/>
+   <path d="M24 -3.1 H151" stroke="#fff" stroke-opacity=".9" stroke-width=".8" stroke-linecap="round"/>`;
+  const ang = loai === 'tim' ? 50 : 38;
+  el.innerHTML = `<svg width="1" height="1" aria-hidden="true"><defs>
+    <linearGradient id="ngoi${loai}" x1="0" y1="-1" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#F4F5F8"/><stop offset=".5" stop-color="#C3C8D1"/><stop offset="1" stop-color="#8E94A0"/></linearGradient>
+    <linearGradient id="kimb${loai}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F5F8"/><stop offset="1" stop-color="#8E94A0"/></linearGradient></defs>
+    <g class="bong" transform="rotate(${ang}) scale(${S})"><rect x="0" y="-5" width="160" height="10" rx="5" fill="#3A2A60" fill-opacity=".13"/></g>
+    <g class="than" transform="rotate(${ang}) scale(${S})">${body.replace(/url\(#ngoi\)/g, `url(#ngoi${loai})`).replace(/url\(#kimb\)/g, `url(#kimb${loai})`)}</g></svg>`;
+  lop.appendChild(el);
+  const pen = {el, bong: el.querySelector('.bong'), x: 0, y: 0, lift: 1, ang, S, rot: 0};
+  pen.set = (x, y, lift = 0, rot = 0) => {
+    pen.x = x; pen.y = y; pen.lift = lift; pen.rot = rot;
+    el.style.transform = `translate3d(${f2(x)}px,${f2(y)}px,0) rotate(${f2(rot)}deg) scale(${f2(1 + lift * .05)})`;
+    const d = (1.5 + lift * 9) * S / 2.3;
+    pen.bong.setAttribute('transform', `translate(${f2(d * .8)} ${f2(d * 1.25)}) rotate(${ang}) scale(${S})`);
+  };
+  return pen;
+}
+
+/* ---------- dựng toàn bộ trang (chưa hiện) ---------- */
+let L = {}, co = null, diem = null, butTim = null, butDo = null;
+function dungTrang() {
+  bocuc(); veLuoi(); lop.innerHTML = '';
+  const {li, rows, x0, x1, xR, colX, colW, mx} = G;
+  const giua = (x0 + xR) / 2;
+  L.ngay = taoDong(NGAY, G.fsD, rows.ngay, giua, 'giua');
+  L.the = G.the.map((t, i) => taoDong(t, G.fsV, rows.the[i], i ? x0 : x1, 'trai'));
+  L.nhan = taoDong(NHAN_DAN, G.fsN, rows.nhan, x0, 'trai');
+  L.dan = G.dan.map((t, i) => taoDong(t, G.fsN, rows.dan[i], x0, 'trai'));
+  L.ky = taoDong('— tớ', G.fsN * 1.15, rows.ky, xR - li, 'phai');
+  L.nhat = taoDong(GHI_NHAT, G.fsNhat, rows.nhat, x0, 'trai', 'nhat');
+  L.all = [L.ngay, ...L.the, L.nhan, ...L.dan, L.ky, L.nhat];
+
+  /* cỏ bốn lá (bút vẽ viền, rồi màu nước loang) */
+  // cỏ đặt giữa khoảng trống còn lại (dưới dòng nhắc → đáy màn); trống nhiều thì cỏ to hơn chút
+  let s = 2.0 * li, cy = rows.co;
+  if (!G.low) {
+    const a = rows.nhat + 2.2 * li, b = G.pageH - 1.2 * li;
+    s = Math.max(2.0 * li, Math.min(2.2 * li, (b - a) / 9.6));
+    cy = Math.max(rows.nhat + 2.2 * li + 2.35 * s, Math.min((a + b) / 2, b - 2.35 * s, rows.nhat + 7 * li));   // không trôi xa dòng nhắc; dư thì để trống ở đáy
+  }
+  const cx = Math.min(xR - 2.9 * s, colX + colW * .7);
+  const cb = coBonLa(cx, cy, s, 18, li * .5);
+  const pad = 2.2 * s, bx = cx - pad, by = cy - pad, bw = pad * 2, bh = pad * 2 + 1.4 * s;
+  co = {cx, cy, s, bx, by, bw, bh, rua: []};
+  const box = () => { const e = document.createElementNS(NS, 'svg'); e.setAttribute('class', 'vat'); e.setAttribute('width', f2(bw)); e.setAttribute('height', f2(bh));
+    e.setAttribute('viewBox', `${f2(bx)} ${f2(by)} ${f2(bw)} ${f2(bh)}`); e.style.left = f2(bx) + 'px'; e.style.top = f2(by) + 'px'; e.setAttribute('aria-hidden', 'true'); return e };
+  const u = li * .5;   // 1 mm thẻ ≈ nửa ô li trang (ô li thẻ = 2 mm)
+  const loc = `<filter id="wP" filterUnits="userSpaceOnUse" x="${f2(bx)}" y="${f2(by)}" width="${f2(bw)}" height="${f2(bh)}">
+    <feTurbulence type="fractalNoise" baseFrequency="${f2(.9 / u * 100) / 100}" numOctaves="3" seed="13" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="${f2(.55 * u)}" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="${f2(2.6 / u * 100) / 100}" numOctaves="2" seed="14" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.6 1.5" result="ga"/>
+    <feComposite in="d" in2="ga" operator="in" result="hat"/>
+    <feMorphology in="d" operator="erode" radius="${f2(.22 * u)}" result="e"/>
+    <feComposite in="d" in2="e" operator="out" result="mep"/>
+    <feMerge><feMergeNode in="hat"/><feMergeNode in="mep"/></feMerge></filter>`;
+  const quang = box(); quang.innerHTML = `<defs>${loc}</defs><circle cx="${f2(cx + .1 * s)}" cy="${f2(cy + .05 * s)}" r="${f2(1.95 * s)}" fill="${C.nhat}" filter="url(#wP)"/>`;
+  quang.style.transformOrigin = `${f2(cx - bx)}px ${f2(cy - by)}px`; quang.style.opacity = 0; lop.appendChild(quang); co.quang = quang;
+  cb.fills.forEach(f => {
+    const e = box(); e.innerHTML = `<path d="${f.d}" fill="${f.col}" filter="url(#wP)"/>`;
+    e.style.transformOrigin = `${f2(f.c[0] - bx)}px ${f2(f.c[1] - by)}px`; e.style.opacity = 0; lop.appendChild(e); co.rua.push(e);
+  });
+  const net = box(); net.innerHTML = cb.nets.map(d => `<path d="${d}" fill="none" stroke="${C.tim}" stroke-width="${f2(Math.max(1.2, li * .18))}" stroke-linejoin="round" stroke-linecap="round"/>`).join('') +
+    `<path d="${cb.than}" fill="none" stroke="${C.tim}" stroke-width="${f2(Math.max(1.6, li * .27))}" stroke-linecap="round"/>`;
+  net.style.transformOrigin = `${f2(cx - bx)}px ${f2(cy - by)}px`;
+  lop.appendChild(net); co.net = net; co.paths = [...net.querySelectorAll('path')];
+  co.paths.forEach(p => { const l = p.getTotalLength(); p._l = l; p.style.strokeDasharray = `${f2(l)} ${f2(l + 2)}`; p.style.strokeDashoffset = f2(l) });
+
+  /* điểm 10 bút đỏ ở lề, cạnh dòng đầu câu thẻ, + lời phê "Tốt!" ngay dưới, trong lề */
+  const su = li * .78, sx = mx - .35 * li - 3.2 * su, sy = rows.the[0] - 2.6 * li - 2.15 * su;
+  const tfm = rotScale(sx, sy, -8, su);
+  const D = [
+    'M0.85 1.15 L2.05 0.2 L1.8 3.75',
+    'M4.65 0.3 C3.55 0.25 3.05 1.6 3.05 2.25 C3.05 3.25 3.65 3.8 4.35 3.8 C5.25 3.8 5.75 2.75 5.65 1.75 C5.6 0.85 5.25 0.3 4.65 0.3',
+    'M6.1 -0.35 C7.6 1.4 6.7 4.65 3.6 5.0 C1.15 5.25 -0.7 3.85 -0.55 2.0 C-0.45 0.1 1.6 -0.95 3.65 -0.9 C4.9 -0.87 6.0 -0.45 6.75 0.3'
+  ].map(d => tfPath(d, tfm));
+  const dx = sx - 2 * su, dy = sy - 2.2 * su, dw = 10.5 * su, dh = 8.4 * su;
+  const ds = document.createElementNS(NS, 'svg'); ds.setAttribute('class', 'vat'); ds.setAttribute('aria-hidden', 'true');
+  ds.setAttribute('width', f2(dw)); ds.setAttribute('height', f2(dh)); ds.setAttribute('viewBox', `${f2(dx)} ${f2(dy)} ${f2(dw)} ${f2(dh)}`);
+  ds.style.left = f2(dx) + 'px'; ds.style.top = f2(dy) + 'px';
+  ds.innerHTML = D.map((d, i) => `<path d="${d}" fill="none" stroke="${C.do}" stroke-width="${f2(Math.max(1.5, su * (i < 2 ? .23 : .19)))}" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+  lop.appendChild(ds);
+  diem = {el: ds, paths: [...ds.querySelectorAll('path')], cx: sx + 3.2 * su, cy: sy + 2.15 * su, x: dx, y: dy, w: dw, h: dh};
+  diem.el.style.transformOrigin = `${f2(diem.cx - dx)}px ${f2(diem.cy - dy)}px`;
+  diem.paths.forEach(p => { const l = p.getTotalLength(); p._l = l; p.style.strokeDasharray = `${f2(l)} ${f2(l + 2)}`; p.style.strokeDashoffset = f2(l) });
+  const PHE = 'Tốt!', le0 = colX + 1.5 * li, le1 = mx + .5 * li;   // trong lề, được chạm nhẹ lề đỏ như cô chấm thật            // vùng trong lề đỏ
+  let fsP = G.fsN * 1.05; const wP = measure(PHE, fsP);
+  if (wP > le1 - le0) fsP *= (le1 - le0) / wP;
+  const wP2 = measure(PHE, fsP), xP = Math.min(le1 - wP2 / 2, Math.max(le0 + wP2 / 2, diem.cx));
+  L.phe = taoDong(PHE, fsP, rows.the[0] + 4 * li, xP, 'giua', 'do');
+
+  butTim = taoBut('tim'); butDo = taoBut('do');
+  butTim.set(G.W + 4 * li, G.pageH * .8, 1); butDo.set(G.W + 4 * li, rows.the[0] + 6 * li, 1); butDo.el.style.visibility = 'hidden';
+  for (const l of [...L.all, L.phe]) setClip(l, 0);
+}
+
+/* =====================================================================================
+   DÒNG THỜI GIAN (rAF): mỗi đoạn {d: ms, f(k)}; tua = chạy mọi đoạn tới k = 1
+   ===================================================================================== */
+let TL = [], tlI = 0, tlS = 0, raf = 0, xong = false;
+const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+function chay() {
+  cancelAnimationFrame(raf); tlI = 0; tlS = performance.now();
+  const tick = t => {
+    while (tlI < TL.length) {
+      const sg = TL[tlI]; if (!sg.on) { sg.on = 1; sg.start && sg.start() }
+      const k = sg.d ? Math.min(1, (t - tlS) / sg.d) : 1; sg.f && sg.f(k);
+      if (k < 1) break;
+      tlS += sg.d; tlI++;
+    }
+    if (tlI < TL.length) raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+}
+function tua() {        // nhảy tới trạng thái cuối
+  cancelAnimationFrame(raf);
+  for (; tlI < TL.length; tlI++) { const sg = TL[tlI]; if (!sg.on) { sg.on = 1; sg.start && sg.start(1) } sg.f && sg.f(1) }
+  document.getAnimations && document.getAnimations().forEach(a => { try { a.finish() } catch (e) {} });
+}
+
+const CAO = 'bdđhklBDĐHKLÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬCĐEÈÉẺẼẸÊỀẾỂỄỆGIÌÍỈĨỊMNOÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢPQRSTUÙÚỦŨỤƯỪỨỬỮỰVXYỲÝỶỸỴ0123456789';
+const DUOI = 'gpqyỳýỷỹỵ';
+function doanViet(Ln, emMs, pen = butTim) {         // một dòng: thời lượng theo bề rộng từng chữ
+  const segs = []; let T = 0;
+  Ln.chars.forEach(c => {
+    let d = (c.b - c.a) / Ln.fs * emMs;
+    if (c.ch === ' ') d = Math.max(d, 0) + emMs * .45;
+    if (',.!'.includes(c.ch)) d += emMs * .4;
+    segs.push({c, t0: T, d}); T += d;
+  });
+  const pad = Ln.fs * .5;
+  return {
+    d: T,
+    f: k => {
+      const t = k * T; let s = segs[segs.length - 1];
+      for (const sg of segs) if (t < sg.t0 + sg.d) { s = sg; break }
+      const u = Math.min(1, Math.max(0, (t - s.t0) / s.d)), c = s.c;
+      const x = k >= 1 ? Ln.w : c.a + (c.b - c.a) * u;
+      setClip(Ln, k >= 1 ? Ln.w : x + pad * .15);
+      let h = Ln.xh, y;
+      if (c.ch === ' ' || ',.!'.includes(c.ch)) y = Ln.base - Ln.xh * (.35 + .5 * Math.sin(Math.PI * u));
+      else if (DUOI.includes(c.ch)) y = u < .5 ? Ln.base - h * Math.sin(2 * Math.PI * u) : Ln.base + Ln.xh * 1.2 * Math.sin(2 * Math.PI * (u - .5));
+      else { if (c.ch === 't') h *= 1.45; else if (CAO.includes(c.ch)) h *= 2.3; y = Ln.base - h * Math.sin(Math.PI * u) }
+      const lift = (c.ch === ' ') ? .35 * Math.sin(Math.PI * u) : 0;
+      pen.set(Ln.left + x, y, lift, Math.sin(t / 90) * 2.2);
+    }
+  };
+}
+function diBut(pen, toX, toY, d, liftTo = 0) {
+  let fx, fy, fl;
+  return {d, start: () => { fx = pen.x; fy = pen.y; fl = pen.lift }, f: k => {
+    const e = ease(k), arc = Math.sin(Math.PI * k);
+    pen.set(fx + (toX - fx) * e, fy + (toY - fy) * e - arc * G.li * .9, fl + (liftTo - fl) * e + arc * .6, 0);
+  }};
+}
+function veDuong(pen, p, d) {         // vẽ một nét SVG, ngòi bút đi theo nét
+  return {d, f: k => {
+    const e = k < 1 ? (k * k * (3 - 2 * k)) : 1, l = p._l * e;
+    p.style.strokeDashoffset = f2(p._l - l);
+    const q = p.getPointAtLength(l); pen.set(q.x, q.y, 0, Math.sin(k * 9) * 2);
+  }};
+}
+function khoMuc(Ln) { return {d: 0, start: inst => { if (!Ln.wet) return; if (inst) { Ln.wet.style.opacity = 0; return }
+  Ln.wet.animate([{opacity: .9}, {opacity: 0}], {duration: 1400, easing: 'ease-out', fill: 'forwards'}) }} }
+const an = (pen, v) => ({d: 0, start: () => { pen.el.style.visibility = v ? '' : 'hidden' }});
+
+function lapLich() {
+  const {li} = G; TL = []; tlI = 0;
+  const vao = Ln => [Ln.left + (Ln.chars[0] ? Ln.chars[0].a : 0), Ln.base - Ln.xh * .4];
+  const v = (Ln, em, pen = butTim) => { TL.push(doanViet(Ln, em, pen)); TL.push(khoMuc(Ln)) };
+  const den = (Ln, ms, pen = butTim) => { const p = vao(Ln); TL.push(diBut(pen, p[0], p[1], ms, 0)) };
+  // 1) bút máy: ngày → tiêu đề → câu thẻ (cỡ vừa) → lời dặn (cỡ nhỏ) → "— tớ"
+  den(L.ngay, 450); v(L.ngay, 30);
+  L.the.forEach(Ln => { den(Ln, 270); v(Ln, 84) });
+  [L.nhan, ...L.dan].forEach(Ln => { den(Ln, 250); v(Ln, 46) });
+  den(L.ky, 260); v(L.ky, 60);
+  // 2) cỏ bốn lá: 4 lá liền một nét từ tâm, rồi cuống; màu nước loang ngay sau
+  TL.push(diBut(butTim, co.cx, co.cy, 320, 0));
+  co.paths.forEach((pp, i) => TL.push(veDuong(butTim, pp, i < 4 ? 190 : 220)));
+  TL.push({d: 0, start: inst => {
+    const run = (el, dl, op, fr = .55) => { if (inst) { el.style.opacity = op; return }
+      el.animate([{opacity: 0, transform: `scale(${fr})`}, {opacity: op * .7, transform: 'scale(.97)', offset: .55}, {opacity: op, transform: 'scale(1)'}],
+        {duration: 1200, delay: dl, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards'}) };
+    run(co.quang, 0, .9, .4); co.rua.forEach((e, i) => run(e, 140 + i * 110, .84));
+  }});
+  // 3) dòng mực nhạt, rồi bút máy rời trang
+  den(L.nhat, 280); v(L.nhat, 26);
+  TL.push(diBut(butTim, G.W + 6 * li, G.pageH + 2 * li, 420, 1)); TL.push(an(butTim, 0));
+  // 4) bút đỏ: chấm 10, khoanh tròn, phê "Tốt!"
+  const a = diem.paths[0].getPointAtLength(0);
+  TL.push(an(butDo, 1)); TL.push(diBut(butDo, a.x, a.y, 450, 0));
+  TL.push(veDuong(butDo, diem.paths[0], 200));
+  const b = diem.paths[1].getPointAtLength(0); TL.push(diBut(butDo, b.x, b.y, 120, 0));
+  TL.push(veDuong(butDo, diem.paths[1], 280));
+  const c = diem.paths[2].getPointAtLength(0); TL.push(diBut(butDo, c.x, c.y, 120, 0));
+  TL.push(veDuong(butDo, diem.paths[2], 340));
+  TL.push({d: 0, start: () => vib(12)});
+  den(L.phe, 200, butDo); v(L.phe, 45, butDo);
+  TL.push(diBut(butDo, G.W + 6 * li, diem.cy + 4 * li, 450, 1)); TL.push(an(butDo, 0));
+  TL.push({d: 0, start: () => { xong = true; window.__xongLuc = performance.now() }});
+}
+
+/* =====================================================================================
+   MỞ: chạm bất kỳ → nhạc + móc phóng lên thành trang vở → bút bắt đầu viết
+   ===================================================================================== */
+let mo = false, moLuc = 0;
+function chonLoi() {      // lần mở thứ n → câu n (quay vòng); ?cau=1..7 để xem thử (không đếm)
+  const q = new URLSearchParams(location.search).get('cau');
+  if (q && +q >= 1 && +q <= LOI_DAN.length) return LOI_DAN[+q - 1];
+  try {
+    const n = (parseInt(localStorage.getItem(KHOA_DEM), 10) || 0) + 1; localStorage.setItem(KHOA_DEM, String(n));
+    return LOI_DAN[(n - 1) % LOI_DAN.length];
+  } catch (e) { return LOI_DAN[new Date().getDate() % LOI_DAN.length] }   // không có bộ nhớ (ẩn danh, khung xem trước NFC) → đổi theo ngày
+}
+async function moRa() {
+  if (mo) { if (!xong && performance.now() - moLuc > 1200) tua(); return }
+  mo = true; moLuc = performance.now(); window.__moLuc = moLuc; play(); vib([12, 40, 18]);
+  LOI = chonLoi();
+  const cur = getComputedStyle(keo).transform; keo.classList.remove('du'); keo.style.transform = cur === 'none' ? '' : cur;
+  await fontReady; dungTrang(); lapLich();
+  if (reduce || !moc.animate) { moc.style.display = 'none'; tua(); return }
+  keo.animate([{transform: cur === 'none' ? 'none' : cur}, {transform: 'translateY(-1.5%) scale(1.05)', offset: .25}, {transform: 'translateY(-4%) scale(2.6)'}],
+    {duration: 800, easing: 'cubic-bezier(.5,0,.6,1)', fill: 'forwards'});
+  moc.animate([{opacity: 1}, {opacity: 1, offset: .3}, {opacity: 0}], {duration: 800, easing: 'ease-in', fill: 'forwards'})
+    .onfinish = () => { moc.style.display = 'none' };
+  setTimeout(chay, 560);
+}
+moc.addEventListener('click', moRa);
+moc.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') moRa() });
+
+/* ---------- chạm vào trang: đang viết → tua nhanh tới cuối; viết xong → đồ vật có phản hồi ---------- */
+const trong = (x, y, b) => x >= b[0] && x <= b[0] + b[2] && y >= b[1] && y <= b[1] + b[3];
+trang.addEventListener('click', e => {
+  if (mo && !xong) { if (performance.now() - moLuc > 1200) tua(); return }
+  if (!xong || reduce) return;
+  const r = trang.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  if (trong(x, y, [co.cx - 2.3 * co.s, co.cy - 2.3 * co.s, 4.6 * co.s, 4.6 * co.s])) {        // cỏ bốn lá rung rinh
+    const k = [{transform: 'rotate(0)'}, {transform: 'rotate(-9deg)'}, {transform: 'rotate(6deg)'}, {transform: 'rotate(-3deg)'}, {transform: 'rotate(0)'}];
+    co.net.animate(k, {duration: 900, easing: 'ease-out'});
+    co.rua.forEach(el => { el.style.transformOrigin = `${f2(co.cx - co.bx)}px ${f2(co.cy - co.by)}px`; el.animate(k, {duration: 900, easing: 'ease-out'}) });
+    co.quang.animate([{transform: 'scale(1)'}, {transform: 'scale(1.08)'}, {transform: 'scale(1)'}], {duration: 1100, easing: 'ease-out'});
+    vib(8); return;
+  }
+  if (trong(x, y, [diem.x, diem.y, diem.w, diem.h + 3 * G.li])) {          // điểm 10: khoanh lại lần nữa cho chắc
+    const p = diem.paths[2];
+    p.animate([{strokeDashoffset: p._l}, {strokeDashoffset: 0}], {duration: 450, easing: 'ease-out'});
+    diem.el.animate([{transform: 'scale(1)'}, {transform: 'scale(1.16) rotate(-4deg)'}, {transform: 'scale(1)'}], {duration: 520, easing: 'cubic-bezier(.3,1.5,.5,1)'});
+    vib(10);
+  }
+});
+
+/* ---------- đổi khổ màn hình ---------- */
+let rzT = 0, lastW = innerWidth, lastH = innerHeight;
+addEventListener('resize', () => {
+  clearTimeout(rzT); rzT = setTimeout(() => {
+    if (Math.abs(innerWidth - lastW) < 2 && Math.abs(innerHeight - lastH) < 90) return;   // thanh địa chỉ co giãn: bỏ qua
+    lastW = innerWidth; lastH = innerHeight;
+    if (!mo) { veMoc(); return }
+    xong = false; dungTrang(); lapLich(); tua();
+  }, 200);
+});
+
+/* cho bộ kiểm tự động: tua tới cuối */
+window.__tua = () => { if (!mo) return; tua() };
+</script>
+</body>
+</html>

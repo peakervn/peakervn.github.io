@@ -37,8 +37,10 @@ body{min-height:100vh}
 #bia .ky{position:absolute;bottom:30px;left:0;right:0;text-align:center;font-weight:700;font-size:13px;letter-spacing:.3em;color:rgba(224,106,16,.7)}
 .sao{position:absolute;width:26px}
 
-/* ---------- trang giấy ô li ---------- */
-.trang{position:relative;min-height:100vh;padding:22px 16px 90px 30px;
+/* ---------- trang giấy ô li ----------
+   Nhịp dòng: kẻ mảnh mỗi 8px, kẻ đậm mỗi 32px. Mọi line-height / lề / viền+đệm là bội số của 8,
+   JS "căn dòng" (cuối trang) đặt chân chữ từng khối lên đúng vạch kẻ sau khi phông tải xong. */
+.trang{position:relative;min-height:100vh;padding:16px 16px 88px 30px;
   background-color:var(--giay);
   background-image:
     linear-gradient(90deg,transparent 21px,var(--le) 21px,var(--le) 23px,transparent 23px),
@@ -46,68 +48,81 @@ body{min-height:100vh}
     linear-gradient(var(--li) 1px,transparent 1px),
     linear-gradient(90deg,var(--li) 1px,transparent 1px);
   background-size:100% 100%,100% 32px,100% 8px,32px 32px;
-  background-position:0 0,0 0,0 0,23px 0}
-.dau{display:flex;align-items:center;gap:8px;margin-bottom:6px}
-.ve{border:0;background:#fff;color:var(--muc);font:600 14px 'Mali';padding:6px 12px;border-radius:99px;
+  background-position:0 0,0 1px,0 1px,23px 0}
+.dau{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ve{border:0;background:#fff;color:var(--muc);font:600 14px/20px 'Mali';padding:6px 12px;border-radius:99px;
   box-shadow:0 2px 0 var(--li2);cursor:pointer}
 .so{margin-left:auto;font-weight:700;font-size:13px;color:#8DA2C4}
-h2.tde{font-family:'Lobster',cursive;font-weight:400;font-size:44px;line-height:1.1;margin:8px 0 2px;
+h2.tde{font-family:'Lobster',cursive;font-weight:400;font-size:44px;line-height:48px;margin:8px 0 0;
   color:var(--la);text-shadow:2px 2px 0 #fff,4px 4px 0 rgba(63,166,107,.22)}
-h2.tde small{font-size:24px;color:var(--hong);margin-right:6px}
-.phu{font-size:14px;color:#6F82A6;margin-bottom:14px}
-.muc{position:relative;margin:18px 0 10px}
+h2.tde small{font-size:24px;line-height:24px;color:var(--hong);margin-right:6px}
+.phu{font-size:14px;line-height:24px;color:#6F82A6;margin-bottom:16px}
+.muc{position:relative;margin:16px 0 8px;line-height:0}
 .muc h3{display:inline-block;font-size:17px;font-weight:700;color:#fff;background:var(--xanh);
-  padding:3px 14px 4px;border-radius:10px 10px 10px 2px;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+  line-height:24px;padding:4px 14px;border-radius:10px 10px 10px 2px;box-shadow:0 3px 0 rgba(0,0,0,.08)}
 .muc.hong h3{background:var(--hong)}.muc.cam h3{background:var(--cam)}.muc.tim h3{background:var(--tim)}.muc.la h3{background:var(--la)}
-.hop{background:rgba(255,255,255,.92);border:2px solid var(--li2);border-radius:14px;padding:10px 12px;margin:8px 0}
+.hop{background:rgba(255,255,255,.92);border:2px solid var(--li2);border-radius:14px;padding:6px 12px;margin:8px 0;line-height:24px}
 .hop.hong{border-color:#F5B8C8}.hop.cam{border-color:#F8C99A}.hop.vang{border-color:var(--vang);background:#FFFBEA}
-.ct{display:grid;grid-template-columns:34px 1fr;gap:6px 6px;align-items:center;font-size:15px}
-.ct b{display:inline-flex;align-items:center;justify-content:center;width:30px;height:26px;border-radius:8px;
+.ct{display:grid;grid-template-columns:34px 1fr;gap:8px 6px;align-items:center;font-size:15px;line-height:24px}
+.ct b{display:inline-flex;align-items:center;justify-content:center;width:30px;height:24px;border-radius:8px;
   color:#fff;font-size:15px}
 .ct .c{background:var(--la)}.ct .p{background:var(--hong)}.ct .h{background:var(--xanh)}
 .cg{font-family:ui-monospace,Consolas,monospace;font-size:14px;font-weight:600;color:var(--muc)}
 .cg i{font-style:normal;color:var(--hong)}
-.nhan{font-weight:700;font-size:14px;margin-bottom:6px;color:var(--cam2)}
-.ghi{font-size:13.5px;color:#55688F;margin-top:6px}
+.nhan{font-weight:700;font-size:14px;line-height:24px;margin-bottom:0;color:var(--cam2)}
+.ghi{font-size:13.5px;color:#55688F}
+div.ghi{line-height:24px;margin-top:0}
 ul.dung{list-style:none}
-ul.dung li{margin:9px 0;font-size:15px;line-height:1.45}
+ul.dung li{margin:8px 0;font-size:15px;line-height:24px}
 ul.dung li>span.so2{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--vang);color:var(--muc);
-  font-weight:700;font-size:13px;align-items:center;justify-content:center;margin-right:6px}
-.vd{display:flex;gap:8px;align-items:flex-start;margin:5px 0 0 28px;font-size:14.5px}
+  font-weight:700;font-size:13px;line-height:16px;align-items:center;justify-content:center;margin:-4px 6px -4px 0}
+.vd{display:flex;gap:8px;align-items:flex-start;margin:0 0 0 28px;font-size:14.5px;line-height:24px}
 .vd .en{color:var(--xanh);font-weight:600}
-.vd .vi{display:block;color:#7F8FAE;font-size:13px;font-weight:400}
-.loa{flex:none;border:0;width:28px;height:28px;border-radius:50%;background:#E6F1FB;cursor:pointer;
+.vd .vi{display:block;color:#7F8FAE;font-size:13px;font-weight:400;line-height:24px}
+.loa{flex:none;border:0;width:28px;height:28px;margin:-2px 0;border-radius:50%;background:#E6F1FB;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center}
 .loa svg{width:16px;height:16px}
 .loa.dang{background:var(--xanh)}.loa.dang path{fill:#fff}
-.chip{display:inline-block;margin:4px 3px;padding:4px 10px;border-radius:99px;font-size:14px;font-weight:600;
+.chip{display:inline-block;margin:4px 3px;padding:5px 10px;border-radius:99px;font-size:14px;line-height:18px;font-weight:600;
   background:#fff;border:2px solid var(--li2);cursor:pointer}
 .chip.k{border-color:#F5B8C8;color:var(--hong)}
-table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
-.bang td,.bang th{border:1.5px solid var(--li2);padding:6px 7px;text-align:left;vertical-align:top}
+ul.dung li .chip,.hoi .chip,.hop>.chip{vertical-align:1px} /* dòng chữ 15–16px: chân chữ cạnh chip vẫn trên vạch */
+table.bang{width:100%;border-collapse:collapse;font-size:14px;line-height:24px;margin-top:8px;margin-bottom:-2px} /* viền gộp làm bảng dư 2px */
+.bang .chip{white-space:nowrap} /* chip trong bảng không gãy dòng (giữ hàng cao bội số 8) */
+.bang+.ghi,.bang+div:not([class]){margin-top:8px}
+.bang td,.bang th{border:2px solid var(--li2);padding:3px 7px;text-align:left;vertical-align:top}
 .bang th{background:#EEF4FC;font-weight:700}
 .bang td.x{color:var(--hong);font-weight:700}
 .sai{color:var(--hong);text-decoration:line-through;text-decoration-thickness:2px}
 .dung2{color:var(--la);font-weight:700}
-.hoi{margin:10px 0;font-size:15px}
+.hoi{margin:8px 0;font-size:15px;line-height:24px}
 .hoi .o{display:inline-block;min-width:70px;border-bottom:2px dashed var(--cam);text-align:center;color:transparent;
-  cursor:pointer;transition:color .25s}
+  line-height:16px;cursor:pointer;transition:color .25s}
 .hoi .o.mo{color:var(--la);font-weight:700}
-.goiy{font-size:13px;color:#8DA2C4;margin-top:4px}
+.goiy{font-size:13px;line-height:24px;color:#8DA2C4;margin-top:0}
 .dan{position:absolute;pointer-events:none}
 .cham{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cam);margin:0 8px 2px 2px;vertical-align:middle}
-.cuoi{display:flex;gap:10px;margin-top:26px}
+.cuoi{display:flex;gap:10px;margin-top:24px}
 .cuoi .ve{flex:1;padding:10px;font-size:15px}
 
 /* ---------- mục lục ---------- */
-.phan{margin:16px 0 6px;font-weight:700;font-size:16px;color:var(--hong)}
+.phan{margin:16px 0 8px;font-weight:700;font-size:16px;line-height:24px;color:var(--hong)}
 .bai{display:flex;align-items:center;gap:10px;width:100%;border:0;background:rgba(255,255,255,.9);text-align:left;
-  font:600 15px 'Mali';color:var(--muc);padding:10px 12px;margin:6px 0;border-radius:12px;border:2px solid var(--li2);cursor:pointer}
+  font:600 15px/24px 'Mali';color:var(--muc);padding:10px 12px;margin:8px 0;border-radius:12px;border:2px solid var(--li2);cursor:pointer}
 .bai .tr{margin-left:auto;white-space:nowrap;font-size:12px;color:#8DA2C4;font-weight:600}
 .bai.khoa{opacity:.45;cursor:default}
 .bai.moi{border-color:var(--la);box-shadow:0 3px 0 rgba(63,166,107,.35)}
 .bai .dot{width:10px;height:10px;border-radius:50%;background:var(--la);flex:none}
 .bai.khoa .dot{background:#B9C6DC}
+.bai .dot{background:#fff;border:2px solid var(--la)}
+.bai.xong .dot{background:var(--la)}
+.bai.xong .tr{color:var(--la)}
+.tien{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;line-height:24px;color:var(--la);margin-bottom:8px}
+.tien .thanh{flex:1;height:8px;border-radius:99px;background:#E3ECF8;overflow:hidden}
+.tien .thanh i{display:block;height:100%;width:0;background:var(--la);border-radius:99px;transition:width .4s}
+#hoctiep{display:none;margin-top:18px;border:0;background:#fff;color:var(--cam2);font:700 16px 'Mali';padding:8px 20px;
+  border-radius:99px;box-shadow:0 4px 0 rgba(224,106,16,.35);cursor:pointer}
+#hoctiep.co{display:inline-block}
 </style>
 </head>
 <body>
@@ -147,6 +162,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
       <defs><radialGradient id="bong" cx=".35" cy=".3" r=".8"><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#C85E0A" stop-opacity=".35"/></radialGradient></defs>
     </svg>
     <div class="bam">Chạm để mở sổ ✦</div>
+    <button id="hoctiep" type="button">Học tiếp ›</button>
   </div>
   <div class="ky">PEAKER</div>
 </section>
@@ -156,7 +172,8 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
   <div class="trang">
     <div class="dau"><button class="ve" data-di="bia">‹ Bìa</button><span class="so">Mục lục</span></div>
     <h2 class="tde">Mục lục</h2>
-    <div class="phu">Bấm vào bài để mở. Bài xám là sắp có.</div>
+    <div class="phu">Bấm vào bài để mở. Học hết bài nào, bài đó có dấu ✓.</div>
+    <div class="tien"><span id="sodahoc">Đã học 0/29</span><span class="thanh"><i id="thanhhoc"></i></span></div>
     <div id="ds"></div>
   </div>
 </section>
@@ -183,6 +200,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
         <b class="h">?</b><span class="cg"><i>Am / Is / Are</i> + S + … ?</span>
       </div>
       <div class="ghi">I → am · He / She / It → is · You / We / They → are</div>
+      <div class="ghi">S = chủ ngữ · V = động từ · O = tân ngữ · V3 = cột 3 bảng động từ bất quy tắc (bài 16)</div>
     </div>
     <div class="hop hong">
       <div class="nhan">Với động từ thường</div>
@@ -211,7 +229,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
       <div class="nhan">Trạng từ tần suất (bấm để nghe)</div>
       <span class="chip">always</span><span class="chip">usually</span><span class="chip">often</span>
       <span class="chip">sometimes</span><span class="chip">rarely</span><span class="chip">seldom</span><span class="chip">never</span>
-      <div class="nhan" style="margin-top:10px">Cụm chỉ thời gian</div>
+      <div class="nhan" style="margin-top:8px">Cụm chỉ thời gian</div>
       <span class="chip">every day</span><span class="chip">every week</span><span class="chip">once a week</span>
       <span class="chip">twice a month</span><span class="chip">three times a year</span>
       <div class="ghi">📌 Vị trí: <b>sau to be</b> (He is <u>always</u> late) · <b>trước động từ thường</b> (He <u>always</u> walks to school).</div>
@@ -226,18 +244,18 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
       <tr><td>còn lại</td><td class="x">-s</td><td>work → works</td></tr>
       <tr><td colspan="3">⚠️ Đặc biệt: <b>have → has</b></td></tr>
     </table>
-    <div class="hop vang" style="margin-top:10px">
+    <div class="hop vang" style="margin-top:8px">
       <div class="nhan">Đọc đuôi -s / -es thế nào?</div>
-      <div style="font-size:14.5px;line-height:1.6">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i><b>/s/</b> sau âm p, k, t, f, θ — mẹo nhớ: <b>"Thời Phong Kiến Phương Tây"</b><br>
-        <i class="cham"></i><b>/ɪz/</b> sau âm s, z, ʃ, tʃ, dʒ (đuôi -ss, -sh, -ch, -x, -ge, -ce)<br>
+        <i class="cham"></i><b>/ɪz/</b> sau âm s, z, ʃ, ʒ, tʃ, dʒ (đuôi -ss, -sh, -ch, -x, -ge, -ce)<br>
         <i class="cham"></i><b>/z/</b> với các âm còn lại
       </div>
     </div>
 
     <div class="muc la"><h3>5. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① He doesn't <span class="sai">likes</span> <span class="dung2">like</span> fish. <span class="ghi">→ sau don't / doesn't: V nguyên</span><br>
         ② <span class="sai">Does</span> <span class="dung2">Is</span> she a student? <span class="ghi">→ có to be thì không mượn do / does</span><br>
         ③ Everyone <span class="sai">know</span> <span class="dung2">knows</span> him. <span class="ghi">→ everyone, nobody, each… là số ít</span>
@@ -296,7 +314,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
       <div class="nhan">Trạng từ thời gian (bấm để nghe)</div>
       <span class="chip">now</span><span class="chip">right now</span><span class="chip">at the moment</span>
       <span class="chip">at present</span><span class="chip">these days</span><span class="chip">today</span>
-      <div class="nhan" style="margin-top:10px">Câu mệnh lệnh đứng trước</div>
+      <div class="nhan" style="margin-top:8px">Câu mệnh lệnh đứng trước</div>
       <span class="chip k">Look!</span><span class="chip k">Listen!</span><span class="chip k">Be quiet!</span>
       <span class="chip k">Watch out!</span><span class="chip k">Hurry up!</span>
       <div class="ghi">📌 Thấy câu mệnh lệnh kiểu <b>Look! / Listen!</b> ở đầu → câu sau gần như chắc chắn chia hiện tại tiếp diễn.</div>
@@ -323,7 +341,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
       <span class="chip">need</span><span class="chip">prefer</span><span class="chip">belong</span><span class="chip">seem</span>
       <div class="ghi">Những từ này dùng <b>hiện tại đơn</b> kể cả khi có "now".</div>
       <div class="vd" style="margin-left:0"><button class="loa" aria-label="Nghe"></button><div><span class="en">I don't understand this question now.</span><span class="vi">Giờ tớ không hiểu câu này.</span></div></div>
-      <div style="font-size:14.5px;line-height:1.6;margin-top:8px">
+      <div style="font-size:14.5px;line-height:24px;margin-top:8px">
         <i class="cham"></i><b>have</b> = sở hữu → không tiếp diễn; <b>have</b> = ăn, uống, tắm… → được<br>
         <i class="cham"></i><b>think</b> = cho rằng → không tiếp diễn; <b>think</b> = đang suy nghĩ → được
       </div>
@@ -332,7 +350,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc"><h3>6. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① Look! The bus <span class="sai">comes</span> <span class="dung2">is coming</span>. <span class="ghi">→ có Look! đầu câu</span><br>
         ② I <span class="sai">am knowing</span> <span class="dung2">know</span> the answer. <span class="ghi">→ know không chia tiếp diễn</span><br>
         ③ She is <span class="sai">swiming</span> <span class="dung2">swimming</span>. <span class="ghi">→ nhớ gấp đôi m</span><br>
@@ -374,7 +392,8 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
         <b class="p">−</b><span class="cg">S + <i>haven't / hasn't</i> + V3/ed</span>
         <b class="h">?</b><span class="cg"><i>Have / Has</i> + S + V3/ed ?</span>
       </div>
-      <div class="ghi">He / She / It → <b>has</b> · I / You / We / They → <b>have</b>. V3 = cột 3 bảng động từ bất quy tắc; động từ có quy tắc thì thêm <b>-ed</b>.</div>
+      <div class="ghi">He / She / It → <b>has</b> · I / You / We / They → <b>have</b>. Động từ có quy tắc thì V3 = thêm <b>-ed</b>.</div>
+      <div class="ghi">S = chủ ngữ · V = động từ · O = tân ngữ · V3 = cột 3 bảng động từ bất quy tắc (bài 16)</div>
     </div>
 
     <div class="muc hong"><h3>2. Khi nào dùng?</h3></div>
@@ -407,9 +426,9 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
       <tr><td class="x">since</td><td>một MỐC thời gian</td><td>since 2020, since Monday, since last summer, since I was a child</td></tr>
     </table>
     <div class="vd" style="margin-left:0;margin-top:8px"><button class="loa" aria-label="Nghe"></button><div><span class="en">We have known each other since grade 6.</span><span class="vi">Bọn tớ quen nhau từ hồi lớp 6.</span></div></div>
-    <div class="hop vang" style="margin-top:10px">
+    <div class="hop vang" style="margin-top:8px">
       <div class="nhan">Viết lại câu hay ra thi</div>
-      <div style="font-size:14.5px;line-height:1.6">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i>S + started / began + V-ing + … ago → S + have / has + V3 + <b>for</b> …<br>
         <i class="cham"></i>The last time S + V2 + was … → S + haven't / hasn't + V3 + <b>for / since</b> …<br>
         <i class="cham"></i>This is the first time S + have / has + V3 → S + have / has + <b>never</b> + V3 + before
@@ -428,7 +447,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc"><h3>6. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① I <span class="sai">have seen</span> <span class="dung2">saw</span> that film last week. <span class="ghi">→ có mốc rõ trong quá khứ (yesterday, ago, last…, in 2020) thì dùng quá khứ đơn</span><br>
         ② She has lived here <span class="sai">since</span> <span class="dung2">for</span> five years. <span class="ghi">→ "five years" là khoảng</span><br>
         ③ He <span class="sai">have</span> <span class="dung2">has</span> finished his test. <span class="ghi">→ he / she / it đi với has</span><br>
@@ -512,15 +531,15 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
       <tr><td>1 âm tiết, phụ âm + nguyên âm + phụ âm</td><td class="x">gấp đôi phụ âm cuối</td><td>stop → stopped, plan → planned</td></tr>
       <tr><td>còn lại</td><td class="x">+ ed</td><td>work → worked, visit → visited</td></tr>
     </table>
-    <div class="hop vang" style="margin-top:10px">
+    <div class="hop vang" style="margin-top:8px">
       <div class="nhan">Đọc đuôi -ed thế nào?</div>
-      <div style="font-size:14.5px;line-height:1.6">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i><b>/ɪd/</b> sau âm /t/, /d/: wanted, needed, visited<br>
         <i class="cham"></i><b>/t/</b> sau âm /p/, /k/, /f/, /s/, /ʃ/, /tʃ/, /θ/: stopped, looked, laughed, missed, washed, watched<br>
         <i class="cham"></i><b>/d/</b> với các âm còn lại: played, cleaned, opened
       </div>
     </div>
-    <div class="nhan" style="margin-top:12px">Vài động từ bất quy tắc hay gặp (V1 · V2 · V3)</div>
+    <div class="nhan" style="margin-top:16px">Vài động từ bất quy tắc hay gặp (V1 · V2 · V3)</div>
     <table class="bang">
       <tr><th>V1</th><th>V2</th><th>V3</th><th>Nghĩa</th></tr>
       <tr><td>be</td><td class="x">was / were</td><td>been</td><td>thì, là, ở</td></tr>
@@ -539,7 +558,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc la"><h3>5. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① Did you <span class="sai">watched</span> <span class="dung2">watch</span> the match? <span class="ghi">→ sau did: V nguyên</span><br>
         ② I <span class="sai">didn't went</span> <span class="dung2">didn't go</span> to school yesterday. <span class="ghi">→ didn't + V nguyên</span><br>
         ③ They <span class="sai">was</span> <span class="dung2">were</span> at home last night. <span class="ghi">→ they đi với were</span><br>
@@ -615,7 +634,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc la"><h3>5. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① I was sleeping when the phone <span class="sai">was ringing</span> <span class="dung2">rang</span>. <span class="ghi">→ việc chen ngang dùng quá khứ đơn</span><br>
         ② You <span class="sai">was</span> <span class="dung2">were</span> playing games all evening. <span class="ghi">→ you đi với were</span><br>
         ③ I <span class="sai">was knowing</span> <span class="dung2">knew</span> the answer. <span class="ghi">→ know, like, want… không chia tiếp diễn</span>
@@ -681,6 +700,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
       <span class="chip">by then</span><span class="chip">already</span><span class="chip">as soon as</span>
       <span class="chip">when</span><span class="chip">until</span><span class="chip k">by + mốc quá khứ</span>
       <div class="ghi">📌 Quá khứ hoàn thành thường đi cặp với một vế <b>quá khứ đơn</b>.</div>
+      <div class="ghi">⚠️ <b>when, until, as soon as</b> đi được với nhiều thì: thấy chúng chưa chắc là QKHT, <b>phải xét việc nào xảy ra trước</b> (việc trước mới dùng had V3).</div>
     </div>
 
     <div class="muc tim"><h3>4. Before / After / By the time</h3></div>
@@ -696,7 +716,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc la"><h3>5. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① By the time we came, the film <span class="sai">has started</span> <span class="dung2">had started</span>. <span class="ghi">→ mốc trong quá khứ thì dùng had, không dùng have / has</span><br>
         ② He had <span class="sai">went</span> <span class="dung2">gone</span> home before it rained. <span class="ghi">→ sau had là V3</span><br>
         ③ <b>'d</b> có hai nghĩa: <b>She'd finished</b> = She <u>had</u> finished (sau là V3) · <b>She'd like</b> = She <u>would</u> like (sau là V nguyên)
@@ -764,7 +784,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
       <div class="nhan">Mốc thời gian (bấm để nghe)</div>
       <span class="chip">tomorrow</span><span class="chip">next week</span><span class="chip">next year</span>
       <span class="chip">soon</span><span class="chip">in 2030</span><span class="chip">in two days</span><span class="chip">someday</span>
-      <div class="nhan" style="margin-top:10px">Cụm chỉ ý kiến, dự đoán</div>
+      <div class="nhan" style="margin-top:8px">Cụm chỉ ý kiến, dự đoán</div>
       <span class="chip k">I think</span><span class="chip k">I'm sure</span><span class="chip k">I hope</span>
       <span class="chip k">I promise</span><span class="chip k">probably</span><span class="chip k">perhaps</span>
       <div class="ghi">📌 <b>in two days</b> = hai ngày NỮA (tính từ bây giờ), không phải "trong vòng hai ngày".</div>
@@ -783,7 +803,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc la"><h3>5. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① She will <span class="sai">goes</span> <span class="dung2">go</span> to the party. <span class="ghi">→ sau will: V nguyên</span><br>
         ② I will <span class="sai">to call</span> <span class="dung2">call</span> you later. <span class="ghi">→ will không đi với "to"</span><br>
         ③ When I <span class="sai">will finish</span> <span class="dung2">finish</span> the exam, I will play games all day. <span class="ghi">→ sau when, if, as soon as, before, after, until (nói về tương lai) dùng hiện tại đơn, KHÔNG dùng will</span>
@@ -842,7 +862,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
       <div class="nhan">Mốc thời gian (bấm để nghe)</div>
       <span class="chip">tonight</span><span class="chip">tomorrow</span><span class="chip">this weekend</span>
       <span class="chip">next month</span><span class="chip">this summer</span>
-      <div class="nhan" style="margin-top:10px">Căn cứ trước mắt</div>
+      <div class="nhan" style="margin-top:8px">Căn cứ trước mắt</div>
       <span class="chip k">Look!</span><span class="chip k">Watch out!</span><span class="chip k">Be careful!</span>
       <div class="ghi">📌 Mốc thời gian của be going to và will GIỐNG nhau → phải dựa vào <b>ý câu</b>: đã có kế hoạch / căn cứ chưa?</div>
     </div>
@@ -855,9 +875,9 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     </table>
     <div class="vd" style="margin-left:0;margin-top:8px"><button class="loa" aria-label="Nghe"></button><div><span class="en">The phone is ringing. I'll answer it.</span><span class="vi">Điện thoại reo kìa. Để tớ nghe. (vừa nghĩ ra → will)</span></div></div>
     <div class="vd" style="margin-left:0"><button class="loa" aria-label="Nghe"></button><div><span class="en">I have bought a new racket. I'm going to join the badminton club.</span><span class="vi">Tớ mua vợt mới rồi. Tớ sẽ vào câu lạc bộ cầu lông. (đã tính trước → going to)</span></div></div>
-    <div class="hop vang" style="margin-top:10px">
+    <div class="hop vang" style="margin-top:8px">
       <div class="nhan">Nói về tương lai: 4 cách</div>
-      <div style="font-size:14.5px;line-height:1.6">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i><b>will</b>: quyết định tức thì, dự đoán theo ý kiến, hứa<br>
         <i class="cham"></i><b>be going to</b>: kế hoạch có sẵn, dự đoán có căn cứ<br>
         <i class="cham"></i><b>hiện tại tiếp diễn</b>: lịch hẹn đã sắp xếp chắc chắn (I'm meeting Lan at 7 tonight)<br>
@@ -867,7 +887,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc la"><h3>5. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① She <span class="sai">going to</span> <span class="dung2">is going to</span> study abroad. <span class="ghi">→ không được bỏ am / is / are</span><br>
         ② We are going to <span class="sai">buying</span> <span class="dung2">buy</span> a new TV. <span class="ghi">→ sau going to: V nguyên</span><br>
         ③ Watch out! You <span class="sai">will fall</span> <span class="dung2">are going to fall</span>! <span class="ghi">→ thấy rõ sắp xảy ra: đề thi chọn be going to</span><br>
@@ -904,15 +924,15 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     <div class="muc"><h3>1. Luật vàng</h3></div>
     <div class="hop vang">
       <div class="nhan">Mệnh đề thời gian KHÔNG dùng will</div>
-      <div style="font-size:14.5px;line-height:1.6">
+      <div style="font-size:14.5px;line-height:24px">
         Sau <b>when, while, before, after, as soon as, until, by the time</b> mà nói về tương lai → dùng <b>hiện tại đơn</b> (hoặc hiện tại hoàn thành), <b>không</b> dùng will.
       </div>
       <div class="vd" style="margin-left:0"><button class="loa" aria-label="Nghe"></button><div><span class="en">I will call you when I get home.</span><span class="vi">Tớ sẽ gọi cậu khi tớ về đến nhà.</span></div></div>
       <div class="vd" style="margin-left:0"><button class="loa" aria-label="Nghe"></button><div><span class="en">After I have finished my homework, I will go out.</span><span class="vi">Làm xong bài tập rồi tớ sẽ ra ngoài.</span></div></div>
-      <div class="ghi">Viết tắt dưới đây: HTĐ = hiện tại đơn · HTHT = hiện tại hoàn thành · QKĐ = quá khứ đơn · QKTD = quá khứ tiếp diễn · QKHT = quá khứ hoàn thành · TLĐ = tương lai đơn</div>
     </div>
 
     <div class="muc hong"><h3>2. Bảng tóm tắt</h3></div>
+    <div class="ghi">Viết tắt trong bảng: HTĐ = hiện tại đơn · HTHT = hiện tại hoàn thành · QKĐ = quá khứ đơn · QKTD = quá khứ tiếp diễn · QKHT = quá khứ hoàn thành · TLĐ = tương lai đơn</div>
     <table class="bang">
       <tr><th>Mệnh đề chính</th><th>Mệnh đề thời gian</th><th>Ý nghĩa</th></tr>
       <tr><td>TLĐ (will V)</td><td class="x">when / as soon as / before / after / until + HTĐ</td><td>việc sẽ xảy ra</td></tr>
@@ -922,9 +942,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
       <tr><td>QKĐ</td><td class="x">when + QKĐ</td><td>hai việc nối tiếp nhau</td></tr>
       <tr><td>QKHT</td><td class="x">before / by the time + QKĐ</td><td>việc nào xong trước → QKHT</td></tr>
       <tr><td>QKĐ</td><td class="x">after + QKHT</td><td>xong việc này rồi mới việc kia</td></tr>
-      <tr><td>HTHT</td><td class="x">since + QKĐ</td><td>từ một mốc quá khứ tới nay</td></tr>
-      <tr><td>will have V3</td><td class="x">by the time + HTĐ</td><td>sẽ xong trước một lúc ở tương lai</td></tr>
-    </table>
+      <tr><td>HTHT</td><td class="x">since + QKĐ</td><td>từ một mốc quá khứ tới nay</td></tr>    </table>
     <div class="ghi">📌 Mệnh đề thời gian đứng trước hay sau đều được. Đứng đầu câu thì có dấu phẩy ngăn cách.</div>
 
     <div class="muc cam"><h3>3. Ví dụ từng cặp</h3></div>
@@ -950,7 +968,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc tim"><h3>4. when hay while?</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i><b>while</b> + hành động <b>kéo dài</b> → thường đi với tiếp diễn<br>
         <i class="cham"></i><b>when</b> + hành động <b>ngắn, chen vào</b> → thường đi với QKĐ
       </div>
@@ -960,7 +978,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc la"><h3>5. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① I'll text you when I <span class="sai">will arrive</span> <span class="dung2">arrive</span>. <span class="ghi">→ mệnh đề thời gian không có will</span><br>
         ② While I <span class="sai">watched</span> <span class="dung2">was watching</span> TV, the lights went out. <span class="ghi">→ while + việc kéo dài</span><br>
         ③ I have lived here since I <span class="sai">have been</span> <span class="dung2">was</span> ten. <span class="ghi">→ sau since là mốc QKĐ</span><br>
@@ -998,7 +1016,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     <div class="muc"><h3>1. Hai loại danh từ</h3></div>
     <div class="hop">
       <div class="nhan">Đếm được (countable)</div>
-      <div style="font-size:14.5px;line-height:1.6">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i>Có số ít và số nhiều: a book → two books<br>
         <i class="cham"></i>Số ít phải có <b>a / an / the / my…</b> đứng trước
       </div>
@@ -1006,17 +1024,18 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     </div>
     <div class="hop hong">
       <div class="nhan">Không đếm được (uncountable)</div>
-      <div style="font-size:14.5px;line-height:1.6">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i>Không có số nhiều, <b>không</b> thêm -s, <b>không</b> dùng a / an<br>
         <i class="cham"></i>Động từ chia <b>số ít</b>: The water <u>is</u> cold.
       </div>
       <span class="chip">water</span><span class="chip">rice</span><span class="chip">milk</span><span class="chip">sugar</span>
       <span class="chip">bread</span><span class="chip">money</span><span class="chip">music</span><span class="chip">time</span>
-      <div class="nhan" style="margin-top:10px">⚠️ Tiếng Việt đếm được, tiếng Anh thì KHÔNG</div>
+      <div class="nhan" style="margin-top:8px">⚠️ Tiếng Việt đếm được, tiếng Anh thì KHÔNG</div>
       <span class="chip k">advice</span><span class="chip k">information</span><span class="chip k">news</span>
       <span class="chip k">homework</span><span class="chip k">furniture</span><span class="chip k">luggage</span>
       <span class="chip k">equipment</span><span class="chip k">knowledge</span><span class="chip k">weather</span><span class="chip k">traffic</span>
       <div class="ghi">📌 <b>news</b> có đuôi -s nhưng vẫn là số ít: The news <u>is</u> good.</div>
+      <div class="ghi">📌 <b>time</b> = thời gian (không đếm được): much time · <b>a time / times</b> = lần (đếm được): three times a week.</div>
     </div>
 
     <div class="muc hong"><h3>2. Đếm cái "không đếm được"</h3></div>
@@ -1048,9 +1067,9 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
       <tr><td class="x">(a) little</td><td>không đếm được</td><td>a little salt</td></tr>
       <tr><td colspan="3">📌 Hỏi số lượng: <b>How many</b> + N số nhiều? · <b>How much</b> + N không đếm được?</td></tr>
     </table>
-    <div class="hop vang" style="margin-top:10px">
+    <div class="hop vang" style="margin-top:8px">
       <div class="nhan">Mẹo nhỏ</div>
-      <div style="font-size:14.5px;line-height:1.6">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i><b>much</b> thường dùng trong câu phủ định và câu hỏi. Câu khẳng định thường dùng <b>a lot of</b> (trừ <b>too much, so much</b>).<br>
         <i class="cham"></i><b>some</b> vẫn dùng trong câu hỏi khi <b>mời</b> hoặc <b>nhờ</b>: Would you like <u>some</u> tea?<br>
         <i class="cham"></i><b>a large number of</b> + N đếm được · <b>a great deal of</b> + N không đếm được.
@@ -1059,7 +1078,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc tim"><h3>4. A few hay few? A little hay little?</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.6">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i><b>a few / a little</b> = một ít, <b>đủ dùng</b> (nghĩa tích cực 🙂)<br>
         <i class="cham"></i><b>few / little</b> = rất ít, <b>gần như không có</b> (nghĩa tiêu cực 🙁)
       </div>
@@ -1085,7 +1104,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc"><h3>6. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① She gave me some useful <span class="sai">advices</span> <span class="dung2">advice</span>. <span class="ghi">→ advice không có số nhiều</span><br>
         ② How <span class="sai">many</span> <span class="dung2">much</span> money do you have? <span class="ghi">→ money không đếm được</span><br>
         ③ The news <span class="sai">are</span> <span class="dung2">is</span> very good. <span class="ghi">→ news là số ít</span><br>
@@ -1131,7 +1150,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
       <tr><td><span class="chip">we</span></td><td>us</td><td>our</td></tr>
       <tr><td><span class="chip">they</span></td><td>them</td><td>their</td></tr>
     </table>
-    <table class="bang" style="margin-top:10px">
+    <table class="bang" style="margin-top:8px">
       <tr><th>Chủ ngữ</th><th>Đại từ sở hữu</th><th>Phản thân</th></tr>
       <tr><td>I</td><td>mine</td><td>myself</td></tr>
       <tr><td>you</td><td>yours</td><td>yourself (1 người)<br>yourselves (nhiều người)</td></tr>
@@ -1144,7 +1163,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc hong"><h3>2. Chủ ngữ hay tân ngữ?</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.6">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i><b>Chủ ngữ</b> (I, he, she…) đứng <b>trước động từ</b><br>
         <i class="cham"></i><b>Tân ngữ</b> (me, him, her…) đứng <b>sau động từ</b> hoặc <b>sau giới từ</b> (for, with, to, between…)
       </div>
@@ -1158,7 +1177,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc cam"><h3>3. My hay mine?</h3></div>
     <div class="hop cam">
-      <div style="font-size:14.5px;line-height:1.6">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i><b>Tính từ sở hữu</b> (my, your…) luôn có <b>danh từ đi sau</b>: my bike<br>
         <i class="cham"></i><b>Đại từ sở hữu</b> (mine, yours…) <b>đứng một mình</b>, đã "gói" luôn danh từ: mine = my bike
       </div>
@@ -1186,7 +1205,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc la"><h3>5. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① My brother and <span class="sai">me</span> <span class="dung2">I</span> go to school together. <span class="ghi">→ đứng trước động từ: chủ ngữ</span><br>
         ② Mom bought this cake for you and <span class="sai">I</span> <span class="dung2">me</span>. <span class="ghi">→ sau giới từ: tân ngữ</span><br>
         ③ This book is <span class="sai">my</span> <span class="dung2">mine</span>. <span class="ghi">→ không có danh từ đi sau</span><br>
@@ -1222,7 +1241,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     <div class="muc"><h3>1. Đứng ở đâu?</h3></div>
     <div class="hop">
       <div class="nhan">Tính từ (adj)</div>
-      <div style="font-size:14.5px;line-height:1.6">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i><b>Trước danh từ</b>: a <u>careful</u> driver<br>
         <i class="cham"></i><b>Sau to be</b> và các động từ chỉ cảm giác, trạng thái:
       </div>
@@ -1231,7 +1250,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     </div>
     <div class="hop hong">
       <div class="nhan">Trạng từ (adv)</div>
-      <div style="font-size:14.5px;line-height:1.6">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i>Bổ nghĩa cho <b>động từ thường</b>: drive <u>carefully</u><br>
         <i class="cham"></i>Đứng trước <b>tính từ</b> hoặc <b>trạng từ khác</b>: <u>really</u> good, <u>very</u> fast<br>
         <i class="cham"></i>Đứng đầu câu, bổ nghĩa cả câu: <u>Luckily</u>, …
@@ -1244,7 +1263,11 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
         <div class="vd"><button class="loa" aria-label="Nghe"></button><div><span class="en">My dad always drives carefully.</span><span class="vi">Bố tớ lúc nào cũng lái xe cẩn thận.</span></div></div></li>
       <li><span class="so2">3</span>Sau "taste" dùng tính từ
         <div class="vd"><button class="loa" aria-label="Nghe"></button><div><span class="en">Grandma's spring rolls taste delicious.</span><span class="vi">Nem bà làm ăn ngon tuyệt.</span></div></div></li>
+      <li><span class="so2">4</span>⚠️ look / smell / taste / feel là <b>hành động</b> (có tân ngữ, hoặc look <b>at</b>) → trạng từ
+        <div class="vd"><button class="loa" aria-label="Nghe"></button><div><span class="en">He looked at me angrily.</span><span class="vi">Cậu ấy nhìn tớ một cách giận dữ.</span></div></div>
+        <div class="vd"><button class="loa" aria-label="Nghe"></button><div><span class="en">She tasted the soup carefully.</span><span class="vi">Cô ấy nếm bát canh một cách cẩn thận.</span></div></div></li>
     </ul>
+    <div class="ghi">📌 So sánh: He looked <b>angry</b>. (trông giận: tính từ) · He looked at me <b>angrily</b>. (nhìn: trạng từ)</div>
 
     <div class="muc hong"><h3>2. Biến tính từ thành trạng từ</h3></div>
     <table class="bang">
@@ -1254,9 +1277,9 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
       <tr><td>-le</td><td class="x">e → y</td><td>gentle → gently, terrible → terribly</td></tr>
       <tr><td>-ic</td><td class="x">+ ally</td><td>basic → basically</td></tr>
     </table>
-    <div class="hop vang" style="margin-top:10px">
+    <div class="hop vang" style="margin-top:8px">
       <div class="nhan">⚠️ Đặc biệt (hay vào đề)</div>
-      <div style="font-size:14.5px;line-height:1.6">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i><b>good → well</b><br>
         <i class="cham"></i>Giữ nguyên: <b>fast, hard, late, early</b><br>
         <i class="cham"></i><b>hardly</b> = hầu như không · <b>lately</b> = gần đây (nghĩa khác hẳn!)<br>
@@ -1266,7 +1289,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc cam"><h3>3. -ed hay -ing?</h3></div>
     <div class="hop cam">
-      <div style="font-size:14.5px;line-height:1.6">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i><b>-ed</b> = người <b>cảm thấy</b> thế nào<br>
         <i class="cham"></i><b>-ing</b> = sự việc, đồ vật <b>gây ra</b> cảm giác đó
       </div>
@@ -1285,7 +1308,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     <div class="muc tim"><h3>4. Nhiều tính từ: xếp sao?</h3></div>
     <div class="hop">
       <div class="nhan">Thứ tự OSASCOMP</div>
-      <div style="font-size:14.5px;line-height:1.6">Mẹo nhớ: <b>"Ông Sáu Ăn Súp Cua Ông Mập Phì"</b></div>
+      <div style="font-size:14.5px;line-height:24px">Mẹo nhớ: <b>"Ông Sáu Ăn Súp Cua Ông Mập Phì"</b></div>
     </div>
     <table class="bang">
       <tr><th>Chữ</th><th>Nghĩa</th><th>Ví dụ</th></tr>
@@ -1307,9 +1330,9 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc la"><h3>5. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① He runs very <span class="sai">fastly</span> <span class="dung2">fast</span>. <span class="ghi">→ không có từ "fastly"</span><br>
-        ② This milk smells <span class="sai">badly</span> <span class="dung2">bad</span>. <span class="ghi">→ sau smell, taste, look: tính từ</span><br>
+        ② This milk smells <span class="sai">badly</span> <span class="dung2">bad</span>. <span class="ghi">→ smell = "có mùi" (trạng thái, không tân ngữ): tính từ</span><br>
         ③ I'm <span class="sai">boring</span> <span class="dung2">bored</span> with this game. <span class="ghi">→ người cảm thấy: -ed</span><br>
         ④ She works <span class="sai">hardly</span> <span class="dung2">hard</span>. <span class="ghi">→ hardly = hầu như không</span><br>
         ⑤ Lan speaks English very <span class="sai">good</span> <span class="dung2">well</span>. <span class="ghi">→ bổ nghĩa động từ: trạng từ</span>
@@ -1349,9 +1372,9 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
       <tr><td class="x">on</td><td>thứ, ngày, ngày tháng</td><td>on Monday, on 2nd September, on my birthday, on Sunday morning</td></tr>
       <tr><td class="x">in</td><td>buổi, tháng, năm, mùa, thế kỷ</td><td>in the morning, in May, in 2025, in summer</td></tr>
     </table>
-    <div class="hop vang" style="margin-top:10px">
+    <div class="hop vang" style="margin-top:8px">
       <div class="nhan">Mẹo nhớ</div>
-      <div style="font-size:14.5px;line-height:1.6">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i>Rộng → hẹp: <b>in</b> (tháng, năm) → <b>on</b> (ngày) → <b>at</b> (giờ)<br>
         <i class="cham"></i>in the morning, nhưng <b>on</b> Sunday morning (vì có ngày cụ thể)<br>
         <i class="cham"></i>Trước <b>this, next, last, every</b>: KHÔNG có giới từ → next Monday<br>
@@ -1367,7 +1390,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
       <tr><td class="x">on</td><td>bề mặt, tầng, tên đường</td><td>on the table, on the wall, on the second floor, on Le Loi Street</td></tr>
       <tr><td class="x">in</td><td>bên trong, thành phố, đất nước</td><td>in the box, in the kitchen, in Ha Noi, in Viet Nam</td></tr>
     </table>
-    <div class="hop" style="margin-top:10px">
+    <div class="hop" style="margin-top:8px">
       <div class="nhan">Vị trí khác (bấm để nghe)</div>
       <span class="chip">under</span><span class="chip">behind</span><span class="chip">next to</span><span class="chip">near</span>
       <span class="chip">in front of</span><span class="chip">opposite</span><span class="chip">between … and …</span>
@@ -1420,7 +1443,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc la"><h3>5. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① I was born <span class="sai">in</span> <span class="dung2">on</span> 15th May 2010. <span class="ghi">→ có ngày cụ thể: on</span><br>
         ② See you <span class="sai">on next</span> <span class="dung2">next</span> Monday. <span class="ghi">→ trước next: không giới từ</span><br>
         ③ She is good <span class="sai">in</span> <span class="dung2">at</span> English. <span class="ghi">→ good at</span><br>
@@ -1459,7 +1482,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc"><h3>1. A hay an?</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.6">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i>Chỉ dùng với <b>danh từ đếm được số ít</b>, nhắc tới lần đầu / chưa xác định<br>
         <i class="cham"></i><b>an</b> + từ bắt đầu bằng <b>âm</b> nguyên âm · <b>a</b> + âm phụ âm<br>
         <i class="cham"></i>⚠️ Xét <b>ÂM ĐỌC</b>, không xét chữ cái!
@@ -1472,9 +1495,9 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
       <tr><td><span class="chip">a university</span><span class="chip">a uniform</span><span class="chip">a European</span></td><td>đọc là /j/</td><td class="x">a</td></tr>
       <tr><td><span class="chip">a one-way ticket</span></td><td>đọc là /w/</td><td class="x">a</td></tr>
     </table>
-    <div class="hop vang" style="margin-top:10px">
+    <div class="hop vang" style="margin-top:8px">
       <div class="nhan">A / an còn dùng khi</div>
-      <div style="font-size:14.5px;line-height:1.6">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i>Nói nghề nghiệp: She is <u>a</u> doctor. He is <u>an</u> engineer.<br>
         <i class="cham"></i>Tần suất: twice <u>a</u> week, three times <u>a</u> day<br>
         <i class="cham"></i>Câu cảm thán: What <u>a</u> beautiful day!
@@ -1491,8 +1514,9 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
       <li><span class="so2">4</span>Chơi nhạc cụ: <b>play the piano, play the guitar</b></li>
       <li><span class="so2">5</span>Sông, biển, đại dương, dãy núi: <b>the Red River, the Pacific Ocean, the Himalayas</b></li>
       <li><span class="so2">6</span>Tên nước có "States, Kingdom" hoặc số nhiều: <b>the USA, the UK, the Philippines</b></li>
-      <li><span class="so2">7</span><b>the + tính từ</b> = cả nhóm người: <b>the rich, the poor, the elderly</b>
-        <div class="vd"><button class="loa" aria-label="Nghe"></button><div><span class="en">We should help the poor.</span><span class="vi">Chúng ta nên giúp đỡ người nghèo.</span></div></div></li>
+      <li><span class="so2">7</span><b>the + tính từ</b> = cả nhóm người: <b>the rich, the poor, the elderly</b> → động từ chia <b>số nhiều</b>
+        <div class="vd"><button class="loa" aria-label="Nghe"></button><div><span class="en">We should help the poor.</span><span class="vi">Chúng ta nên giúp đỡ người nghèo.</span></div></div>
+        <div class="vd"><button class="loa" aria-label="Nghe"></button><div><span class="en">The rich are not always happy.</span><span class="vi">Người giàu không phải lúc nào cũng hạnh phúc. (are, không phải is)</span></div></div></li>
     </ul>
 
     <div class="muc cam"><h3>3. Khi nào KHÔNG dùng mạo từ?</h3></div>
@@ -1511,7 +1535,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc tim"><h3>4. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① He is <span class="sai">a</span> <span class="dung2">an</span> honest man. <span class="ghi">→ h câm</span><br>
         ② My sister studies at <span class="sai">an</span> <span class="dung2">a</span> university. <span class="ghi">→ đọc là /juː/</span><br>
         ③ My brother plays <span class="sai">the football</span> <span class="dung2">football</span> well. <span class="ghi">→ thể thao: không the</span><br>
@@ -1588,8 +1612,8 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     <div class="hop">
       <div class="nhan">Trạng từ: tính từ + ly</div>
       <span class="chip">careful → carefully</span><span class="chip">easy → easily</span><span class="chip">clear → clearly</span>
-      <div class="nhan" style="margin-top:10px">Động từ</div>
-      <div style="font-size:14.5px;line-height:1.7">
+      <div class="nhan" style="margin-top:8px">Động từ</div>
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i><b>-en</b>: wide → widen, short → shorten, strong → strengthen<br>
         <i class="cham"></i><b>-ize / -ise</b>: modern → modernize, real → realize<br>
         <i class="cham"></i><b>-ify</b>: simple → simplify, beauty → beautify<br>
@@ -1617,7 +1641,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc"><h3>6. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① She is a very <span class="sai">success</span> <span class="dung2">successful</span> singer. <span class="ghi">→ trước danh từ: tính từ</span><br>
         ② The <span class="sai">develop</span> <span class="dung2">development</span> of technology is very fast. <span class="ghi">→ sau the: danh từ</span><br>
         ③ He drove <span class="sai">careless</span> <span class="dung2">carelessly</span> and had an accident. <span class="ghi">→ bổ nghĩa động từ: trạng từ</span><br>
@@ -1653,7 +1677,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc"><h3>1. V2, V3 dùng ở đâu?</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.6">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i><b>V2</b> (cột 2) → <b>quá khứ đơn</b>: I <u>went</u> to Da Lat last summer.<br>
         <i class="cham"></i><b>V3</b> (cột 3) → <b>thì hoàn thành</b> (have / has / had + V3) và <b>câu bị động</b> (be + V3)
       </div>
@@ -1669,7 +1693,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     <div class="ghi">📌 Bấm nút loa ở mỗi hàng để nghe cả 3 dạng.</div>
 
     <div class="muc hong"><h3>2. Nhóm A-A-A: ba dạng y hệt</h3></div>
-    <div class="ghi" style="margin-bottom:4px">Dễ nhất! Không đổi gì cả.</div>
+    <div class="ghi" style="margin-bottom:8px">Dễ nhất! Không đổi gì cả.</div>
     <table class="bang">
       <tr><th>V1 · nghĩa</th><th>V2</th><th>V3</th></tr>
       <tr><td><div class="vd" style="margin:0"><button class="loa" aria-label="Nghe"></button><div><span class="en">cut<span hidden>, cut, cut</span></span><span class="vi">cắt</span></div></div></td><td>cut</td><td>cut</td></tr>
@@ -1684,7 +1708,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     <div class="ghi">⚠️ <b>read</b> viết giống nhau nhưng V2, V3 đọc là /red/ (giống "red").</div>
 
     <div class="muc cam"><h3>3. Nhóm A-B-B: V2 = V3</h3></div>
-    <div class="ghi" style="margin-bottom:4px">Học một dạng là xong cả hai. Chia nhỏ theo vần cho dễ thuộc:</div>
+    <div class="ghi" style="margin-bottom:8px">Học một dạng là xong cả hai. Chia nhỏ theo vần cho dễ thuộc:</div>
     <table class="bang">
       <tr><th>V1 · nghĩa</th><th>V2</th><th>V3</th></tr>
       <tr><td colspan="3" style="background:#FFFBEA;font-weight:700;color:#E06A10">-ought / -aught</td></tr>
@@ -1724,7 +1748,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     <div class="ghi">📌 Nhóm vần <b>-ought / -aught</b> · <b>d → t</b> · <b>-ept / -elt / -et / -eft / -ost</b>. <b>get → got → got</b> (Anh-Mỹ V3 là <b>gotten</b>).</div>
 
     <div class="muc tim"><h3>4. Nhóm A-B-A: V3 = V1</h3></div>
-    <div class="ghi" style="margin-bottom:4px">Chỉ có vài từ, nhớ luôn:</div>
+    <div class="ghi" style="margin-bottom:8px">Chỉ có vài từ, nhớ luôn:</div>
     <table class="bang">
       <tr><th>V1 · nghĩa</th><th>V2</th><th>V3</th></tr>
       <tr><td><div class="vd" style="margin:0"><button class="loa" aria-label="Nghe"></button><div><span class="en">come<span hidden>, came, come</span></span><span class="vi">đến</span></div></div></td><td>came</td><td>come</td></tr>
@@ -1733,7 +1757,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     </table>
 
     <div class="muc la"><h3>5. Nhóm A-B-C: ba dạng khác nhau</h3></div>
-    <div class="ghi" style="margin-bottom:4px">Khó nhất, nhưng cũng có vần:</div>
+    <div class="ghi" style="margin-bottom:8px">Khó nhất, nhưng cũng có vần:</div>
     <table class="bang">
       <tr><th>V1 · nghĩa</th><th>V2</th><th>V3</th></tr>
       <tr><td colspan="3" style="background:#FFFBEA;font-weight:700;color:#E06A10">i → a → u</td></tr>
@@ -1771,7 +1795,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc hong"><h3>6. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① She <span class="sai">buyed</span> <span class="dung2">bought</span> a new bag. <span class="ghi">→ bất quy tắc, không thêm -ed</span><br>
         ② My mom has <span class="sai">went</span> <span class="dung2">gone</span> to the market. <span class="ghi">→ sau has: V3</span><br>
         ③ Did you <span class="sai">saw</span> <span class="dung2">see</span> him yesterday? <span class="ghi">→ đã có did: V nguyên</span><br>
@@ -1810,7 +1834,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc"><h3>1. Cụm động từ là gì?</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.6">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i>Động từ ghép thêm 1–2 chữ nhỏ (up, off, on, after…) thì <b>đổi hẳn nghĩa</b><br>
         <i class="cham"></i>look = nhìn · <b>look after</b> = chăm sóc · <b>look for</b> = tìm · <b>look up</b> = tra cứu<br>
         <i class="cham"></i>Không đoán được nghĩa từ từng chữ → phải <b>học thuộc cả cụm</b>
@@ -1894,7 +1918,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc"><h3>6. Tân ngữ đặt ở đâu?</h3></div>
     <div class="hop vang">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i>Cụm <b>tách được</b> (turn on / off, put on, take off, pick up, give up, look up…): danh từ đứng sau hoặc chen giữa đều được, nhưng <b>đại từ (it, them, him…) phải chen giữa</b>.<br>
         <i class="cham"></i>Cụm <b>không tách</b> (look after, look for, get on with, look forward to, run out of…): tân ngữ luôn đứng <b>sau cả cụm</b>.
       </div>
@@ -1908,7 +1932,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc hong"><h3>7. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① I'm looking forward to <span class="sai">see</span> <span class="dung2">seeing</span> you. <span class="ghi">→ "to" ở đây là giới từ: + V-ing</span><br>
         ② It's cold. Put <span class="sai">on it</span> <span class="dung2">it on</span>. <span class="ghi">→ đại từ chen giữa</span><br>
         ③ My uncle gave up <span class="sai">to smoke</span> <span class="dung2">smoking</span>. <span class="ghi">→ give up + V-ing</span><br>
@@ -1966,16 +1990,19 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
         <b class="c">&gt;</b><span class="cg">S + V + adj<i>-er</i> + <i>than</i> + O</span>
         <b class="h">★</b><span class="cg">S + V + <i>the</i> + adj<i>-est</i> (+ N)</span>
       </div>
-      <div class="nhan" style="margin-top:10px">Tính từ dài (từ 2 âm tiết trở lên)</div>
+      <div class="nhan" style="margin-top:8px">Tính từ dài (từ 2 âm tiết trở lên)</div>
       <div class="ct">
         <b class="c">&gt;</b><span class="cg">S + V + <i>more</i> + adj + <i>than</i> + O</span>
         <b class="h">★</b><span class="cg">S + V + <i>the most</i> + adj (+ N)</span>
       </div>
       <div class="ghi">Trạng từ đuôi -ly (carefully, quickly…) cũng dùng <b>more / the most</b>.</div>
+      <div class="ghi">⚠️ Riêng <b>early → earlier → the earliest</b> (không nói "more early").</div>
     </div>
     <div class="vd"><button class="loa" aria-label="Nghe"></button><div><span class="en">This test is easier than the last one.</span><span class="vi">Bài kiểm tra này dễ hơn bài trước.</span></div></div>
     <div class="vd"><button class="loa" aria-label="Nghe"></button><div><span class="en">She is the most hard-working student in my class.</span><span class="vi">Bạn ấy là học sinh chăm nhất lớp tớ.</span></div></div>
-    <table class="bang" style="margin-top:10px">
+    <div class="ghi">📌 "Hơn nhiều": <b>much / far / a lot</b> + so sánh hơn (không dùng very): much better, far cheaper.</div>
+    <div class="vd"><button class="loa" aria-label="Nghe"></button><div><span class="en">This phone is much cheaper than that one.</span><span class="vi">Cái điện thoại này rẻ hơn cái kia nhiều.</span></div></div>
+    <table class="bang" style="margin-top:8px">
       <tr><th>Tính từ ngắn</th><th>Cách thêm</th><th>Ví dụ</th></tr>
       <tr><td>đuôi -e</td><td class="x">+ r / st</td><td>large → larger → the largest</td></tr>
       <tr><td>phụ âm + y</td><td class="x">y → ier / iest</td><td>happy → happier → the happiest</td></tr>
@@ -1999,7 +2026,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     <div class="hop">
       <div class="nhan">"Càng… càng…"</div>
       <div class="cg">The + so sánh hơn + S + V, the + so sánh hơn + S + V</div>
-      <div class="nhan" style="margin-top:10px">"Ngày càng…"</div>
+      <div class="nhan" style="margin-top:8px">"Ngày càng…"</div>
       <div class="cg">adj-er <i>and</i> adj-er · <i>more and more</i> + adj dài</div>
     </div>
     <div class="vd"><button class="loa" aria-label="Nghe"></button><div><span class="en">The more you practise, the better you speak.</span><span class="vi">Càng luyện nhiều, cậu nói càng giỏi.</span></div></div>
@@ -2008,7 +2035,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc la"><h3>5. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① This phone is <span class="sai">more better</span> <span class="dung2">better</span> than that one. <span class="ghi">→ đã có -er / bất quy tắc thì không thêm more</span><br>
         ② He is as <span class="sai">taller</span> <span class="dung2">tall</span> as me. <span class="ghi">→ giữa as… as: nguyên dạng</span><br>
         ③ She is <span class="sai">the most good</span> <span class="dung2">the best</span> singer. <span class="ghi">→ good là bất quy tắc</span><br>
@@ -2019,7 +2046,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc"><h3>6. Viết lại câu</h3></div>
     <div class="hop vang">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i>No one in my class is taller than Nam.<br>→ <b>Nam is the tallest student in my class.</b><br>
         <i class="cham"></i>Lan is taller than Mai.<br>→ <b>Mai is not as tall as Lan.</b><br>
         <i class="cham"></i>This is the best film I have ever seen.<br>→ <b>I have never seen a better film than this.</b><br>
@@ -2064,7 +2091,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     </div>
     <div class="hop vang">
       <div class="nhan">4 bước đổi sang bị động</div>
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① Tân ngữ câu chủ động → lên làm <b>chủ ngữ</b><br>
         ② Thêm <b>be</b> đúng thì của câu gốc<br>
         ③ Động từ chính → <b>V3/ed</b><br>
@@ -2098,7 +2125,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     <div class="muc cam"><h3>3. Với động từ khuyết thiếu</h3></div>
     <div class="hop cam">
       <div class="cg">S + <i>can / could / must / should / may / might</i> + <i>be</i> + V3/ed</div>
-      <div class="cg" style="margin-top:6px">S + <i>have to / has to</i> + <i>be</i> + V3/ed</div>
+      <div class="cg" style="margin-top:8px">S + <i>have to / has to</i> + <i>be</i> + V3/ed</div>
       <div class="ghi">Sau động từ khuyết thiếu luôn là <b>be</b> nguyên mẫu (không is / are / was).</div>
     </div>
     <div class="vd"><button class="loa" aria-label="Nghe"></button><div><span class="en">This problem can be solved in two ways.</span><span class="vi">Bài toán này có thể được giải theo hai cách.</span></div></div>
@@ -2117,7 +2144,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc la"><h3>5. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① The house was <span class="sai">build</span> <span class="dung2">built</span> in 2010. <span class="ghi">→ bị động luôn dùng V3</span><br>
         ② The letter has <span class="sai">sent</span> <span class="dung2">been sent</span>. <span class="ghi">→ hoàn thành bị động phải có been</span><br>
         ③ It was made by <span class="sai">he</span> <span class="dung2">him</span>. <span class="ghi">→ sau by là tân ngữ</span><br>
@@ -2128,7 +2155,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc"><h3>6. Viết lại câu</h3></div>
     <div class="hop vang">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i>They are building a bridge over the river.<br>→ <b>A bridge is being built over the river.</b><br>
         <i class="cham"></i>Someone has taken my pen.<br>→ <b>My pen has been taken.</b><br>
         <i class="cham"></i>People speak English all over the world.<br>→ <b>English is spoken all over the world.</b><br>
@@ -2150,7 +2177,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
   </div>
 </section>
 
-<section id="b20" class="man" aria-label="Câu điều kiện loại 1, 2">
+<section id="b20" class="man" aria-label="Câu điều kiện loại 0, 1, 2">
   <div class="trang">
     <div class="dau"><button class="ve" data-di="mucluc">‹ Mục lục</button><span class="so">Bài 20</span></div>
     <svg class="dan" style="right:14px;top:58px;width:56px" viewBox="0 0 56 50" aria-hidden="true">
@@ -2194,7 +2221,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     </div>
     <div class="vd"><button class="loa" aria-label="Nghe"></button><div><span class="en">If I were you, I would apologise to her.</span><span class="vi">Nếu tớ là cậu, tớ sẽ xin lỗi bạn ấy.</span></div></div>
     <div class="vd"><button class="loa" aria-label="Nghe"></button><div><span class="en">If I had a lot of money, I would buy a house for my parents.</span><span class="vi">Nếu có nhiều tiền, tớ sẽ mua nhà cho bố mẹ. (thật ra không có)</span></div></div>
-    <table class="bang" style="margin-top:10px">
+    <table class="bang" style="margin-top:8px">
       <tr><th>Loại</th><th>Vế If</th><th>Vế chính</th></tr>
       <tr><td>0</td><td>hiện tại đơn</td><td>hiện tại đơn</td></tr>
       <tr><td>1</td><td>hiện tại đơn</td><td class="x">will + V</td></tr>
@@ -2212,7 +2239,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc la"><h3>5. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① If it <span class="sai">will rain</span> <span class="dung2">rains</span>, we will stay home. <span class="ghi">→ vế If loại 1 không dùng will</span><br>
         ② If I <span class="sai">am</span> <span class="dung2">were</span> a bird, I would fly. <span class="ghi">→ loại 2: be → were</span><br>
         ③ If I <span class="sai">would have</span> <span class="dung2">had</span> time, I would help you. <span class="ghi">→ vế If loại 2 không dùng would</span><br>
@@ -2223,11 +2250,11 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     <div class="muc"><h3>6. Viết lại câu</h3></div>
     <div class="hop vang">
       <div class="nhan">Loại 1: "or / otherwise" → If… not / Unless</div>
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i>Hurry up, or you will be late.<br>→ <b>If you don't hurry up, you will be late.</b><br>→ <b>Unless you hurry up, you will be late.</b>
       </div>
-      <div class="nhan" style="margin-top:10px">Loại 2: sự thật hiện tại → điều ngược lại</div>
-      <div style="font-size:14.5px;line-height:1.7">
+      <div class="nhan" style="margin-top:8px">Loại 2: sự thật hiện tại → điều ngược lại</div>
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i>I don't have a bike, so I walk to school.<br>→ <b>If I had a bike, I wouldn't walk to school.</b><br>
         <i class="cham"></i>She is busy, so she can't come.<br>→ <b>If she weren't busy, she could come.</b>
       </div>
@@ -2281,8 +2308,17 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
       <div class="ghi">Mong điều gì đó thay đổi / xảy ra sắp tới, hay dùng khi phàn nàn.</div>
     </div>
     <div class="vd"><button class="loa" aria-label="Nghe"></button><div><span class="en">I wish it would stop raining.</span><span class="vi">Ước gì trời tạnh mưa.</span></div></div>
-    <div class="vd"><button class="loa" aria-label="Nghe"></button><div><span class="en">I wish you would come to my birthday party.</span><span class="vi">Tớ mong cậu sẽ đến dự sinh nhật tớ.</span></div></div>
+    <div class="vd"><button class="loa" aria-label="Nghe"></button><div><span class="en">I wish you would stop talking in class.</span><span class="vi">Ước gì cậu thôi nói chuyện trong giờ học. (phàn nàn: cậu cứ nói mãi)</span></div></div>
     <div class="ghi">⚠️ Cùng chủ ngữ thì không nói "I wish I would…" → dùng <b>I wish I could…</b></div>
+    <div class="hop vang">
+      <div class="nhan">⚠️ HOPE hay WISH?</div>
+      <div class="cg"><i>hope</i> + S + will / can / V</div>
+      <div class="ghi">Mong điều <b>có thể xảy ra</b> → thì bình thường, không lùi thì.</div>
+      <div class="cg"><i>wish</i> + S + V2 · had V3 · would + V</div>
+      <div class="ghi">Ước điều <b>trái với thực tế</b> → lùi thì.</div>
+    </div>
+    <div class="vd"><button class="loa" aria-label="Nghe"></button><div><span class="en">I hope you can come to my birthday party.</span><span class="vi">Tớ mong cậu đến dự sinh nhật tớ được. (cậu có thể đến)</span></div></div>
+    <div class="vd"><button class="loa" aria-label="Nghe"></button><div><span class="en">I wish you were here.</span><span class="vi">Ước gì cậu ở đây. (thật ra cậu không ở đây)</span></div></div>
 
     <div class="muc tim"><h3>4. Tóm tắt 3 loại</h3></div>
     <table class="bang">
@@ -2291,24 +2327,25 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
       <tr><td>Quá khứ</td><td class="x">had + V3/ed</td><td>I wish I had known the answer.</td></tr>
       <tr><td>Tương lai</td><td class="x">would / could + V</td><td>I wish he would call me.</td></tr>
     </table>
-    <div class="hop vang" style="margin-top:10px">
+    <div class="hop vang" style="margin-top:8px">
       <div class="nhan">If only = I wish (nghĩa mạnh hơn: "giá mà…")</div>
       <div class="vd" style="margin-left:0"><button class="loa" aria-label="Nghe"></button><div><span class="en">If only I had more time!</span><span class="vi">Giá mà tớ có thêm thời gian!</span></div></div>
     </div>
 
     <div class="muc la"><h3>5. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① I wish I <span class="sai">am</span> <span class="dung2">were</span> good at maths. <span class="ghi">→ ước hiện tại: lùi thì, be → were</span><br>
         ② I wish I <span class="sai">didn't go</span> <span class="dung2">hadn't gone</span> out last night. <span class="ghi">→ có "last night" = ước quá khứ</span><br>
         ③ My brother <span class="sai">wish</span> <span class="dung2">wishes</span> he had a dog. <span class="ghi">→ chủ ngữ số ít: wishes</span><br>
-        ④ I wish I <span class="sai">can</span> <span class="dung2">could</span> fly. <span class="ghi">→ can lùi thành could</span>
+        ④ I wish I <span class="sai">can</span> <span class="dung2">could</span> fly. <span class="ghi">→ can lùi thành could</span><br>
+        ⑤ I <span class="sai">wish</span> <span class="dung2">hope</span> you will pass the exam. <span class="ghi">→ điều có thể xảy ra: hope + will</span>
       </div>
     </div>
 
     <div class="muc"><h3>6. Viết lại câu</h3></div>
     <div class="hop vang">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i>I don't know her phone number.<br>→ <b>I wish I knew her phone number.</b><br>
         <i class="cham"></i>I'm sorry I can't go to the party.<br>→ <b>I wish I could go to the party.</b><br>
         <i class="cham"></i>It's a pity you didn't come yesterday.<br>→ <b>I wish you had come yesterday.</b><br>
@@ -2344,7 +2381,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc"><h3>1. Ba bước đổi câu</h3></div>
     <div class="hop vang">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① Đổi <b>đại từ, tính từ sở hữu</b> cho đúng người<br>
         ② <b>Lùi thì</b> (khi động từ tường thuật ở quá khứ: said, told, asked)<br>
         ③ Đổi <b>trạng từ thời gian, nơi chốn</b>
@@ -2364,8 +2401,9 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
       <tr><td>will</td><td class="x">would</td></tr>
       <tr><td>can</td><td class="x">could</td></tr>
       <tr><td>may</td><td class="x">might</td></tr>
-      <tr><td>must</td><td class="x">had to</td></tr>
+      <tr><td>must</td><td class="x">had to (hoặc giữ must)</td></tr>
       <tr><td>am / is / are going to</td><td class="x">was / were going to</td></tr>
+      <tr><td>could / would / should / might</td><td class="x">giữ nguyên</td></tr>
     </table>
     <div class="ghi">📌 <b>Không lùi thì</b> khi động từ tường thuật ở hiện tại (says, tells) hoặc khi nói một sự thật hiển nhiên.</div>
 
@@ -2382,9 +2420,9 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
       <tr><td>here</td><td class="x">there</td></tr>
       <tr><td>this / these</td><td class="x">that / those</td></tr>
     </table>
-    <div class="hop" style="margin-top:10px">
+    <div class="hop" style="margin-top:8px">
       <div class="nhan">Đại từ đổi theo người nói / người nghe</div>
-      <div style="font-size:14.5px;line-height:1.6">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i>I → he / she · me → him / her · my → his / her<br>
         <i class="cham"></i>we → they · us → them · our → their<br>
         <i class="cham"></i>you → I / we / he / she… (tuỳ người nghe là ai)
@@ -2395,7 +2433,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     <div class="hop">
       <div class="nhan">Câu hỏi Yes / No</div>
       <div class="cg">S + asked (+ O) + <i>if / whether</i> + S + V (lùi thì)</div>
-      <div class="nhan" style="margin-top:10px">Câu hỏi Wh- (what, where, when, why, how…)</div>
+      <div class="nhan" style="margin-top:8px">Câu hỏi Wh- (what, where, when, why, how…)</div>
       <div class="cg">S + asked (+ O) + <i>Wh-</i> + S + V (lùi thì)</div>
       <div class="ghi">⚠️ Câu gián tiếp <b>không đảo ngữ</b>, bỏ do / does / did, bỏ dấu hỏi chấm.</div>
     </div>
@@ -2403,15 +2441,20 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     <div class="vd"><button class="loa" aria-label="Nghe"></button><div><span class="en">He asked me if I liked pizza.</span><span class="vi">Cậu ấy hỏi tớ có thích pizza không.</span></div></div>
     <div class="vd"><button class="loa" aria-label="Nghe"></button><div><span class="en">"Where do you live?" the teacher asked Nam.</span><span class="vi">Cô hỏi Nam: "Em sống ở đâu?"</span></div></div>
     <div class="vd"><button class="loa" aria-label="Nghe"></button><div><span class="en">The teacher asked Nam where he lived.</span><span class="vi">Cô hỏi Nam sống ở đâu.</span></div></div>
-    <div class="hop vang" style="margin-top:10px">
-      <div class="nhan">Thêm: câu mệnh lệnh, yêu cầu</div>
+    <div class="hop vang" style="margin-top:8px">
+      <div class="nhan">Thêm: câu mệnh lệnh, yêu cầu, lời khuyên, lời hứa</div>
       <div class="cg">S + told / asked + O + (not) <i>to V</i></div>
       <div class="vd" style="margin-left:0"><button class="loa" aria-label="Nghe"></button><div><span class="en">Mom told me not to play games late.</span><span class="vi">Mẹ dặn tớ đừng chơi game khuya. ("Don't play games late.")</span></div></div>
+      <div class="cg">S + advised / reminded + O + (not) <i>to V</i></div>
+      <div class="cg">S + promised / offered + (not) <i>to V</i></div>
+      <div class="ghi">promise, offer: <b>không có O</b> đứng giữa.</div>
     </div>
+    <div class="vd"><button class="loa" aria-label="Nghe"></button><div><span class="en">The doctor advised me to eat more vegetables.</span><span class="vi">Bác sĩ khuyên tớ ăn nhiều rau hơn. ("You should eat more vegetables.")</span></div></div>
+    <div class="vd"><button class="loa" aria-label="Nghe"></button><div><span class="en">Nam promised to help me with my homework.</span><span class="vi">Nam hứa sẽ giúp tớ làm bài tập. ("I will help you with your homework.")</span></div></div>
 
     <div class="muc la"><h3>5. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① She asked me where <span class="sai">did I live</span> <span class="dung2">I lived</span>. <span class="ghi">→ không đảo, bỏ did</span><br>
         ② He <span class="sai">said me</span> <span class="dung2">told me</span> that he was hungry. <span class="ghi">→ said to sb / told sb</span><br>
         ③ He asked me if I <span class="sai">am</span> <span class="dung2">was</span> free. <span class="ghi">→ asked ở quá khứ: lùi thì</span><br>
@@ -2471,7 +2514,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc hong"><h3>2. Nối hai câu</h3></div>
     <div class="hop hong">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① Tìm từ <b>chung</b> của hai câu<br>
         ② Thay từ đó ở câu sau bằng who / which / whose…<br>
         ③ Đặt mệnh đề quan hệ <b>ngay sau</b> danh từ nó nói về
@@ -2485,13 +2528,13 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     <div class="muc cam"><h3>3. Khi nào dùng that?</h3></div>
     <div class="hop cam">
       <div class="nhan">Hay dùng that (đề thi chọn that)</div>
-      <div style="font-size:14.5px;line-height:1.6">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i>Sau danh từ chỉ <b>cả người lẫn vật</b>: the boy and his dog that…<br>
         <i class="cham"></i>Sau <b>so sánh nhất</b>, the first, the last, the only<br>
         <i class="cham"></i>Sau all, everything, something, nothing, anything…
       </div>
-      <div class="nhan" style="margin-top:10px">KHÔNG dùng that</div>
-      <div style="font-size:14.5px;line-height:1.6">
+      <div class="nhan" style="margin-top:8px">KHÔNG dùng that</div>
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i>Sau <b>dấu phẩy</b><br>
         <i class="cham"></i>Ngay sau <b>giới từ</b>: in which, with whom (không "in that")
       </div>
@@ -2500,11 +2543,11 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc tim"><h3>4. Khi nào có dấu phẩy?</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.6">
+      <div style="font-size:14.5px;line-height:24px">
         Có dấu phẩy khi danh từ phía trước <b>đã rõ là ai / cái gì</b>, mệnh đề chỉ thêm thông tin:<br>
         <i class="cham"></i>Tên riêng: Ha Long Bay, Mr Nam…<br>
-        <i class="cham"></i>this / that / these / those + N (thường)<br>
-        <i class="cham"></i>Người / vật duy nhất: my father, my mother, the Sun…
+        <i class="cham"></i>Người / vật duy nhất: the Sun, the Earth…<br>
+        <i class="cham"></i>Sở hữu + người duy nhất: my father, my mother, her husband…
       </div>
       <div class="ghi">📌 Bỏ mệnh đề có dấu phẩy đi, câu vẫn đủ nghĩa.</div>
     </div>
@@ -2512,13 +2555,13 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     <div class="vd"><button class="loa" aria-label="Nghe"></button><div><span class="en">My father, who is a nurse, works at night.</span><span class="vi">Bố tớ, một y tá, làm việc ban đêm.</span></div></div>
     <div class="hop vang">
       <div class="nhan">Mẹo: được bỏ who / whom / which / that</div>
-      <div style="font-size:14.5px;line-height:1.6">Khi nó làm <b>tân ngữ</b> (sau nó là S + V) và mệnh đề <b>không có dấu phẩy</b>.</div>
+      <div style="font-size:14.5px;line-height:24px">Khi nó làm <b>tân ngữ</b> (sau nó là S + V) và mệnh đề <b>không có dấu phẩy</b>.</div>
       <div class="vd" style="margin-left:0"><button class="loa" aria-label="Nghe"></button><div><span class="en">The cake I made yesterday was delicious.</span><span class="vi">Cái bánh tớ làm hôm qua rất ngon. (bỏ which / that)</span></div></div>
     </div>
 
     <div class="muc la"><h3>5. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① The man whom I met <span class="sai">him</span> is a pilot. <span class="ghi">→ whom đã thay cho him, không lặp lại</span><br>
         ② My mother<span class="sai">, that</span> <span class="dung2">, who</span> is 40, is a teacher. <span class="ghi">→ sau dấu phẩy không dùng that</span><br>
         ③ I know a boy whose <span class="sai">the</span> father is a pilot. <span class="ghi">→ whose + N, không có the</span><br>
@@ -2599,7 +2642,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc la"><h3>4. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① Mai is a teacher, isn't <span class="sai">Mai</span> <span class="dung2">she</span>? <span class="ghi">→ đuôi dùng đại từ</span><br>
         ② He never goes out, <span class="sai">doesn't he</span> <span class="dung2">does he</span>? <span class="ghi">→ never = phủ định</span><br>
         ③ I'm late, <span class="sai">am not I</span> <span class="dung2">aren't I</span>? <span class="ghi">→ I am → aren't I</span><br>
@@ -2610,7 +2653,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc tim"><h3>5. Ngữ điệu</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.6">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i><b>Lên giọng</b> ở đuôi: chưa chắc, muốn hỏi thật<br>
         <i class="cham"></i><b>Xuống giọng</b> ở đuôi: gần như chắc chắn, chỉ muốn người nghe đồng ý
       </div>
@@ -2665,11 +2708,11 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     </div>
     <div class="vd"><button class="loa" aria-label="Nghe"></button><div><span class="en">She decided to join the English club.</span><span class="vi">Bạn ấy quyết định tham gia câu lạc bộ tiếng Anh.</span></div></div>
     <div class="vd"><button class="loa" aria-label="Nghe"></button><div><span class="en">We can't afford to buy a new car.</span><span class="vi">Nhà tớ không đủ tiền mua ô tô mới.</span></div></div>
-    <div class="hop vang" style="margin-top:10px">
+    <div class="hop vang" style="margin-top:8px">
       <div class="nhan">Động từ + người + to V</div>
       <div class="cg">ask / tell / want / invite / advise / allow / encourage + O + <i>to V</i></div>
       <div class="vd" style="margin-left:0"><button class="loa" aria-label="Nghe"></button><div><span class="en">My teacher advised me to read more books.</span><span class="vi">Cô khuyên tớ đọc nhiều sách hơn.</span></div></div>
-      <div class="nhan" style="margin-top:10px">⚠️ Riêng make / let + O + V (không to)</div>
+      <div class="nhan" style="margin-top:8px">⚠️ Riêng make / let + O + V (không to)</div>
       <div class="vd" style="margin-left:0"><button class="loa" aria-label="Nghe"></button><div><span class="en">My parents let me go out on Saturday.</span><span class="vi">Bố mẹ cho tớ đi chơi vào thứ Bảy.</span></div></div>
     </div>
 
@@ -2699,7 +2742,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc tim"><h3>4. Sau giới từ → V-ing</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.6">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i>be interested <b>in</b> · be good <b>at</b> · be fond <b>of</b> · be afraid <b>of</b><br>
         <i class="cham"></i>thank sb <b>for</b> · instead <b>of</b> · <b>without</b> · <b>before</b> / <b>after</b><br>
         <i class="cham"></i>look forward <b>to</b> · be used <b>to</b> · get used <b>to</b>
@@ -2712,7 +2755,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc la"><h3>5. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① I enjoy <span class="sai">to play</span> <span class="dung2">playing</span> chess. <span class="ghi">→ enjoy + V-ing</span><br>
         ② I look forward to <span class="sai">see</span> <span class="dung2">seeing</span> you. <span class="ghi">→ to ở đây là giới từ</span><br>
         ③ He suggested <span class="sai">to go</span> <span class="dung2">going</span> camping. <span class="ghi">→ suggest + V-ing</span><br>
@@ -2749,7 +2792,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc"><h3>1. Nghe ÂM, đừng nhìn CHỮ</h3></div>
     <div class="hop vang">
-      <div style="font-size:14.5px;line-height:1.6">
+      <div style="font-size:14.5px;line-height:24px">
         Cách đọc đuôi phụ thuộc vào <b>âm cuối</b> của từ gốc (xem phiên âm), không phải chữ cái cuối.<br>
         <i class="cham"></i><b>laugh</b> kết thúc bằng chữ <b>h</b> nhưng âm cuối là <b>/f/</b> → laughs /lɑːfs/<br>
         <i class="cham"></i><b>stomach</b> kết thúc bằng <b>ch</b> nhưng âm cuối là <b>/k/</b> → stomachs /ˈstʌməks/
@@ -2761,11 +2804,11 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     <table class="bang">
       <tr><th>Đọc</th><th>Khi âm cuối là</th><th>Ví dụ (bấm nghe)</th></tr>
       <tr><td class="x">/s/</td><td>/p/ /t/ /k/ /f/ /θ/</td><td><span class="chip">stops</span><span class="chip">cats</span><span class="chip">books</span><span class="chip">laughs</span><span class="chip">months</span></td></tr>
-      <tr><td class="x">/ɪz/</td><td>/s/ /z/ /ʃ/ /tʃ/ /dʒ/ (đuôi -s, -ss, -x, -z, -sh, -ch, -ge, -ce)</td><td><span class="chip">buses</span><span class="chip">boxes</span><span class="chip">washes</span><span class="chip">watches</span><span class="chip">changes</span></td></tr>
+      <tr><td class="x">/ɪz/</td><td>/s/ /z/ /ʃ/ /tʃ/ /dʒ/ /ʒ/ (đuôi -s, -ss, -x, -z, -sh, -ch, -ge, -ce)</td><td><span class="chip">buses</span><span class="chip">boxes</span><span class="chip">washes</span><span class="chip">watches</span><span class="chip">changes</span></td></tr>
       <tr><td class="x">/z/</td><td>các âm còn lại (nguyên âm, /b/ /d/ /g/ /l/ /m/ /n/ /v/ /ð/…)</td><td><span class="chip">pens</span><span class="chip">bags</span><span class="chip">plays</span><span class="chip">friends</span><span class="chip">clothes</span></td></tr>
     </table>
-    <div class="hop" style="margin-top:10px">
-      <div style="font-size:14.5px;line-height:1.6">
+    <div class="hop" style="margin-top:8px">
+      <div style="font-size:14.5px;line-height:24px">
         🧠 Mẹo nhớ /s/: <b>"Thời Phong Kiến Phương Tây"</b> → th /θ/ · p · k · f · t<br>
         🧠 /ɪz/: đuôi nghe "xì xì, sh, ch, j" → thêm hẳn một âm "iz"
       </div>
@@ -2779,8 +2822,8 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
       <tr><td class="x">/t/</td><td>/p/ /k/ /f/ /s/ /ʃ/ /tʃ/ /θ/</td><td><span class="chip">stopped</span><span class="chip">looked</span><span class="chip">laughed</span><span class="chip">missed</span><span class="chip">washed</span><span class="chip">watched</span></td></tr>
       <tr><td class="x">/d/</td><td>các âm còn lại</td><td><span class="chip">played</span><span class="chip">cleaned</span><span class="chip">lived</span><span class="chip">opened</span><span class="chip">changed</span></td></tr>
     </table>
-    <div class="hop" style="margin-top:10px">
-      <div style="font-size:14.5px;line-height:1.6">
+    <div class="hop" style="margin-top:8px">
+      <div style="font-size:14.5px;line-height:24px">
         🧠 Mẹo nhớ /ɪd/: <b>"Tiền Đô"</b> → t · d<br>
         🧠 Mẹo nhớ /t/: <b>"Khi Sang Sông Phải Chờ Thu Phí"</b> → k · s · sh /ʃ/ · p · ch /tʃ/ · th /θ/ · f
       </div>
@@ -2791,26 +2834,26 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     <div class="hop hong">
       <div class="nhan">Những từ này (hầu hết là tính từ) đọc /ɪd/ dù không tận cùng bằng t, d</div>
       <table class="bang">
-        <tr><th>Từ</th><th>Phiên âm</th><th>Nghĩa</th></tr>
-        <tr><td><span class="chip">naked</span></td><td>/ˈneɪkɪd/</td><td>trần truồng</td></tr>
-        <tr><td><span class="chip">wicked</span></td><td>/ˈwɪkɪd/</td><td>độc ác</td></tr>
-        <tr><td><span class="chip">crooked</span></td><td>/ˈkrʊkɪd/</td><td>cong queo</td></tr>
-        <tr><td><span class="chip">ragged</span></td><td>/ˈræɡɪd/</td><td>rách rưới</td></tr>
-        <tr><td><span class="chip">rugged</span></td><td>/ˈrʌɡɪd/</td><td>gồ ghề</td></tr>
-        <tr><td><span class="chip">wretched</span></td><td>/ˈretʃɪd/</td><td>khốn khổ</td></tr>
-        <tr><td><span class="chip">sacred</span></td><td>/ˈseɪkrɪd/</td><td>thiêng liêng</td></tr>
-        <tr><td><span class="chip">hatred</span></td><td>/ˈheɪtrɪd/</td><td>lòng căm ghét (danh từ)</td></tr>
-        <tr><td><span class="chip">beloved</span></td><td>/bɪˈlʌvɪd/</td><td>yêu dấu (đứng trước danh từ)</td></tr>
-        <tr><td><span class="chip">learned</span></td><td>/ˈlɜːnɪd/</td><td>uyên bác (tính từ)</td></tr>
-        <tr><td><span class="chip">aged</span></td><td>/ˈeɪdʒɪd/</td><td>cao tuổi (an aged man)</td></tr>
-        <tr><td><span class="chip">blessed</span></td><td>/ˈblesɪd/</td><td>thiêng liêng, may mắn (tính từ)</td></tr>
+        <tr><th>Bấm nghe cả cụm</th><th>Phiên âm · nghĩa</th></tr>
+        <tr><td><span class="chip">a <b>naked</b> baby</span></td><td>/ˈneɪkɪd/<br>trần truồng</td></tr>
+        <tr><td><span class="chip">a <b>wicked</b> witch</span></td><td>/ˈwɪkɪd/<br>độc ác</td></tr>
+        <tr><td><span class="chip"><b>crooked</b> teeth</span></td><td>/ˈkrʊkɪd/<br>cong queo</td></tr>
+        <tr><td><span class="chip"><b>ragged</b> clothes</span></td><td>/ˈræɡɪd/<br>rách rưới</td></tr>
+        <tr><td><span class="chip">a <b>rugged</b> coast</span></td><td>/ˈrʌɡɪd/<br>gồ ghề</td></tr>
+        <tr><td><span class="chip">a <b>wretched</b> life</span></td><td>/ˈretʃɪd/<br>khốn khổ</td></tr>
+        <tr><td><span class="chip">a <b>sacred</b> place</span></td><td>/ˈseɪkrɪd/<br>thiêng liêng</td></tr>
+        <tr><td><span class="chip">full of <b>hatred</b></span></td><td>/ˈheɪtrɪd/<br>lòng căm ghét (danh từ)</td></tr>
+        <tr><td><span class="chip">my <b>beloved</b> son</span></td><td>/bɪˈlʌvɪd/<br>yêu dấu (đứng trước danh từ)</td></tr>
+        <tr><td><span class="chip">a <b>learned</b> man</span></td><td>/ˈlɜːnɪd/<br>uyên bác (tính từ)</td></tr>
+        <tr><td><span class="chip">an <b>aged</b> man</span></td><td>/ˈeɪdʒɪd/<br>cao tuổi</td></tr>
+        <tr><td><span class="chip">a <b>blessed</b> relief</span></td><td>/ˈblesɪd/<br>thiêng liêng, may mắn (tính từ)</td></tr>
       </table>
       <div class="ghi">⚠️ Khi là ĐỘNG TỪ (hoặc mang nghĩa khác) thì đọc theo luật thường: learned /lɜːnd/ (đã học), aged 15 /eɪdʒd/ (15 tuổi), blessed /blest/ (đã ban phước).</div>
     </div>
 
     <div class="muc la"><h3>5. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.75">
+      <div style="font-size:14.5px;line-height:24px">
         ① stomach<u>s</u> → <span class="dung2">/s/</span> <span class="ghi">(ch đọc /k/, không phải /ɪz/)</span><br>
         ② laugh<u>ed</u>, cough<u>ed</u> → <span class="dung2">/t/</span> <span class="ghi">(gh đọc /f/)</span><br>
         ③ clothe<u>s</u> → <span class="dung2">/z/</span> nhưng month<u>s</u> → <span class="dung2">/s/</span> <span class="ghi">(/ð/ hữu thanh, /θ/ vô thanh)</span><br>
@@ -2823,7 +2866,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     <div class="muc"><h3>6. Dạng đề: chọn từ gạch chân khác</h3></div>
     <div class="hop cam">
       <div class="nhan">Cách làm: ghi nhanh cách đọc cạnh từng từ, thấy từ "lạc loài" là xong</div>
-      <div style="font-size:14.5px;line-height:1.75">
+      <div style="font-size:14.5px;line-height:24px">
         <b>Ví dụ 1.</b> A. stopp<u>ed</u> &nbsp;B. watch<u>ed</u> &nbsp;C. play<u>ed</u> &nbsp;D. laugh<u>ed</u><br>
         <span class="ghi">→ /t/ · /t/ · <b>/d/</b> · /t/ ⇒ chọn <b>C</b></span><br>
         <b>Ví dụ 2.</b> A. book<u>s</u> &nbsp;B. pen<u>s</u> &nbsp;C. cat<u>s</u> &nbsp;D. map<u>s</u><br>
@@ -2861,7 +2904,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc"><h3>1. Đọc ký hiệu thế nào?</h3></div>
     <div class="hop vang">
-      <div style="font-size:14.5px;line-height:1.6">
+      <div style="font-size:14.5px;line-height:24px">
         Âm tiết được nhấn sẽ <u><b>gạch chân, in đậm</b></u>. Trong phiên âm, dấu <b>ˈ</b> đứng <b>trước</b> âm tiết nhấn chính (dấu <b>ˌ</b> ở dưới là nhấn phụ, bỏ qua khi làm bài).
       </div>
       <span class="chip">be<u><b>gin</b></u></span> /bɪˈɡɪn/ → nhấn âm 2
@@ -2877,7 +2920,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
         <span class="chip"><u><b>stu</b></u>dent</span> /ˈstjuːdnt/ <span class="chip"><u><b>moun</b></u>tain</span> /ˈmaʊntən/ <span class="chip"><u><b>hap</b></u>py</span> /ˈhæpi/ <span class="chip"><u><b>clev</b></u>er</span> /ˈklevə/
         <div class="ghi">⚠️ Ngoại lệ nhấn âm 2: ma<b>chine</b> /məˈʃiːn/, mis<b>take</b> /mɪˈsteɪk/, ho<b>tel</b> /həʊˈtel/, po<b>lice</b> /pəˈliːs/, gui<b>tar</b> /ɡɪˈtɑː/, can<b>teen</b> /kænˈtiːn/, po<b>lite</b> /pəˈlaɪt/. Từ bắt đầu bằng <b>a-</b> đọc /ə/ cũng thường nhấn âm 2: a<b>lone</b> /əˈləʊn/, a<b>broad</b> /əˈbrɔːd/, a<b>sleep</b> /əˈsliːp/</div></li>
       <li><span class="so2">3</span>Một từ vừa là danh từ vừa là động từ: <b>danh từ nhấn 1, động từ nhấn 2</b>
-        <table class="bang" style="margin-top:6px">
+        <table class="bang" style="margin-top:8px">
           <tr><th>Từ</th><th>Danh từ</th><th>Động từ</th></tr>
           <tr><td>record</td><td><u><b>rec</b></u>ord /ˈrekɔːd/</td><td>re<u><b>cord</b></u> /rɪˈkɔːd/</td></tr>
           <tr><td>present</td><td><u><b>pres</b></u>ent /ˈpreznt/</td><td>pre<u><b>sent</b></u> /prɪˈzent/</td></tr>
@@ -2907,7 +2950,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     <div class="muc tim"><h3>4. Hậu tố đẩy trọng âm</h3></div>
     <div class="hop">
       <div class="nhan">Nhấn vào âm tiết NGAY TRƯỚC đuôi</div>
-      <div style="font-size:14px;line-height:1.5;margin-bottom:4px"><b>-tion, -sion, -ic, -ical, -ity, -ian, -ious, -ial</b></div>
+      <div style="font-size:14px;line-height:24px"><b>-tion, -sion, -ic, -ical, -ity, -ian, -ious, -ial</b></div>
       <span class="chip">infor<u><b>ma</b></u>tion</span> /ˌɪnfəˈmeɪʃn/
       <span class="chip">de<u><b>ci</b></u>sion</span> /dɪˈsɪʒn/
       <span class="chip">scien<u><b>tif</b></u>ic</span> /ˌsaɪənˈtɪfɪk/
@@ -2916,8 +2959,8 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
       <span class="chip">mu<u><b>si</b></u>cian</span> /mjuˈzɪʃn/
       <span class="chip">de<u><b>li</b></u>cious</span> /dɪˈlɪʃəs/
       <div class="ghi">⚠️ Ngoại lệ: <b>tel</b>evision /ˈtelɪvɪʒn/, <b>pol</b>itics /ˈpɒlətɪks/, <b>Ar</b>abic /ˈærəbɪk/, <b>lu</b>natic /ˈluːnətɪk/ (nhấn âm 1)</div>
-      <div class="nhan" style="margin-top:10px">Thường nhấn âm thứ 3 đếm từ cuối lên</div>
-      <div style="font-size:14px;line-height:1.5;margin-bottom:4px"><b>-graphy, -logy, -cy</b> và động từ <b>-ate</b> (từ 3 âm tiết trở lên)</div>
+      <div class="nhan" style="margin-top:8px">Thường nhấn âm thứ 3 đếm từ cuối lên</div>
+      <div style="font-size:14px;line-height:24px"><b>-graphy, -logy, -cy</b> và động từ <b>-ate</b> (từ 3 âm tiết trở lên)</div>
       <span class="chip">pho<u><b>tog</b></u>raphy</span> /fəˈtɒɡrəfi/
       <span class="chip">bi<u><b>ol</b></u>ogy</span> /baɪˈɒlədʒi/
       <span class="chip">de<u><b>moc</b></u>racy</span> /dɪˈmɒkrəsi/
@@ -2927,7 +2970,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc la"><h3>5. Hậu tố không đổi trọng âm</h3></div>
     <div class="hop">
-      <div style="font-size:14px;line-height:1.5;margin-bottom:4px">Đuôi <b>-ment, -ness, -ful, -less, -er, -or, -ly, -ship, -able</b> và tiền tố <b>un-, im-, dis-, re-</b>: từ gốc nhấn đâu, từ mới nhấn đó.</div>
+      <div style="font-size:14px;line-height:24px">Đuôi <b>-ment, -ness, -ful, -less, -er, -or, -ly, -ship, -able</b> và tiền tố <b>un-, im-, dis-, re-</b>: từ gốc nhấn đâu, từ mới nhấn đó.</div>
       <table class="bang">
         <tr><th>Từ gốc</th><th>Từ mới</th></tr>
         <tr><td>a<u><b>gree</b></u> /əˈɡriː/</td><td>a<u><b>gree</b></u>ment /əˈɡriːmənt/</td></tr>
@@ -2937,12 +2980,12 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
         <tr><td>em<u><b>ploy</b></u> /ɪmˈplɔɪ/</td><td>em<u><b>ploy</b></u>er /ɪmˈplɔɪə/</td></tr>
         <tr><td><u><b>pos</b></u>sible /ˈpɒsəbl/</td><td>im<u><b>pos</b></u>sible /ɪmˈpɒsəbl/</td></tr>
       </table>
-      <div class="ghi">📌 Gặp đuôi ở mục 3, 4 thì trọng âm "nhảy": <b>pho</b>tograph /ˈfəʊtəɡrɑːf/ → pho<b>tog</b>raphy /fəˈtɒɡrəfi/ → photo<b>graph</b>ic /ˌfəʊtəˈɡræfɪk/. ⚠️ Riêng pho<b>tog</b>rapher /fəˈtɒɡrəfə/ nhấn âm 2 (nhớ riêng).</div>
+      <div class="ghi">📌 Gặp đuôi ở mục 3, 4 thì trọng âm "nhảy": <b>pho</b>tograph /ˈfəʊtəɡrɑːf/ → pho<b>tog</b>raphy /fəˈtɒɡrəfi/ → photo<b>graph</b>ic /ˌfəʊtəˈɡræfɪk/. ⚠️ pho<b>tog</b>rapher /fəˈtɒɡrəfə/ nhấn <b>giống photography</b> (âm thứ 3 đếm từ cuối lên), không giống photograph: nhớ theo cặp pho<b>tog</b>raphy · pho<b>tog</b>rapher.</div>
     </div>
 
     <div class="muc"><h3>6. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.75">
+      <div style="font-size:14.5px;line-height:24px">
         ① Từ "nuốt" âm tiết, đọc sai là đếm sai: <span class="chip"><u><b>in</b></u>teresting</span> /ˈɪntrəstɪŋ/ <span class="chip"><u><b>com</b></u>fortable</span> /ˈkʌmftəbl/ <span class="chip"><u><b>veg</b></u>etable</span> /ˈvedʒtəbl/<br>
         ② <span class="chip"><u><b>in</b></u>terview</span> /ˈɪntəvjuː/ nhấn âm 1, nhưng <span class="chip">interview<u><b>ee</b></u></span> /ˌɪntəvjuːˈiː/ nhấn cuối (đuôi -ee)<br>
         ③ <span class="chip">Ja<u><b>pan</b></u></span> /dʒəˈpæn/ nhấn 2, nhưng <span class="chip">Japa<u><b>nese</b></u></span> nhấn 3<br>
@@ -2953,7 +2996,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     <div class="muc hong"><h3>7. Dạng đề: chọn từ trọng âm khác</h3></div>
     <div class="hop cam">
       <div class="nhan">Cách làm: đánh số âm nhấn (1, 2, 3…) cạnh từng từ</div>
-      <div style="font-size:14.5px;line-height:1.75">
+      <div style="font-size:14.5px;line-height:24px">
         <b>Ví dụ 1.</b> A. happy &nbsp;B. student &nbsp;C. begin &nbsp;D. teacher<br>
         <span class="ghi">→ 1 · 1 · <b>2</b> · 1 ⇒ chọn <b>C</b> (động từ nhấn 2)</span><br>
         <b>Ví dụ 2.</b> A. information &nbsp;B. education &nbsp;C. population &nbsp;D. communicate<br>
@@ -2997,7 +3040,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
       <tr><td>Từ thay thế</td><td>The word "it / they" in paragraph 2 refers to…</td><td>Đọc câu ngay TRƯỚC, thử thay từng đáp án vào chỗ "it", câu nào hợp nghĩa thì chọn.</td></tr>
       <tr><td>Đồng nghĩa / trái nghĩa</td><td>The word "X" is closest / opposite in meaning to…</td><td>Đoán nghĩa theo câu chứa từ đó, thay đáp án vào xem có giữ nghĩa không.</td></tr>
       <tr><td>Suy luận</td><td>It can be inferred that… · The writer suggests that…</td><td>Bài không ghi thẳng. Chọn ý suy ra CHẮC CHẮN từ bài, đừng suy quá xa.</td></tr>
-      <tr><td>True / False / Not given</td><td>Đúng, sai hay không có thông tin?</td><td><b>True</b>: bài nói đúng vậy · <b>False</b>: bài nói ngược lại · <b>Not given</b>: bài không nhắc tới.</td></tr>
+      <tr><td>True / False</td><td>Câu này đúng hay sai so với bài?</td><td><b>True</b>: bài nói đúng vậy · <b>False</b>: bài nói ngược lại, hoặc lệch một chi tiết.</td></tr>
     </table>
 
     <div class="muc hong"><h3>2. Làm bài theo 4 bước</h3></div>
@@ -3017,16 +3060,16 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
     <div class="hop cam">
       <div class="nhan">Ý ngược lại sắp tới</div>
       <span class="chip">however</span><span class="chip">but</span><span class="chip">although</span><span class="chip">on the other hand</span>
-      <div class="nhan" style="margin-top:10px">Ví dụ, giải thích</div>
+      <div class="nhan" style="margin-top:8px">Ví dụ, giải thích</div>
       <span class="chip">for example</span><span class="chip">such as</span><span class="chip">because</span>
-      <div class="nhan" style="margin-top:10px">Kết luận, ý chính</div>
+      <div class="nhan" style="margin-top:8px">Kết luận, ý chính</div>
       <span class="chip">in conclusion</span><span class="chip">in short</span><span class="chip">therefore</span>
       <div class="ghi">📌 Câu đứng sau "however", "therefore" thường chứa ý quan trọng, hay được hỏi.</div>
     </div>
 
     <div class="muc tim"><h3>4. Quản lý thời gian</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         <i class="cham"></i>Một câu nghĩ quá 1–2 phút → đánh dấu, làm câu khác, quay lại sau.<br>
         <i class="cham"></i>Làm câu chi tiết trước (dễ ăn điểm), câu ý chính và suy luận để sau, lúc đó đã hiểu bài hơn.<br>
         <i class="cham"></i>Đừng dịch từng chữ cả bài: mất thời gian mà vẫn rối.<br>
@@ -3036,18 +3079,18 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc la"><h3>5. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.75">
+      <div style="font-size:14.5px;line-height:24px">
         ① Đáp án chép <b>đúng chữ</b> trong bài nhưng <b>sai ý</b> (đổi người, đổi số, đổi thời gian).<br>
         ② Đáp án có từ tuyệt đối <b>always, never, all, only</b> → hay sai nếu bài không nói chắc như vậy.<br>
         ③ Chọn theo <b>hiểu biết của mình</b> thay vì theo bài. Bài nói gì thì chọn nấy.<br>
-        ④ Nhầm <b>False</b> với <b>Not given</b>: bài nói ngược lại mới là False; bài không nhắc thì là Not given.
+        ④ Câu True / False chỉ cần <b>lệch một chi tiết</b> (người, số, việc làm) so với bài là <b>False</b>, dù các chữ còn lại giống hệt.
       </div>
     </div>
 
     <div class="muc"><h3>6. Luyện đọc</h3></div>
     <div class="hop">
-      <div class="vd" style="margin-left:0"><button class="loa" aria-label="Nghe"></button><div><b>(1)</b> <span class="en" style="font-weight:400;color:#2C3E66;line-height:1.6">Last year, students at Hoa Sen Secondary School started a small garden behind their library. At first, many people did not believe in the plan because the land was dry and full of <u>rubbish</u>. The students cleaned <b>it</b> every Saturday morning and planted vegetables such as morning glory and lettuce. Their science teacher, Mr. Nam, showed them how to make compost from fruit peels and dead leaves.</span></div></div>
-      <div class="vd" style="margin-left:0;margin-top:10px"><button class="loa" aria-label="Nghe"></button><div><b>(2)</b> <span class="en" style="font-weight:400;color:#2C3E66;line-height:1.6">After three months, the garden was green and full of vegetables. The students sold them to teachers and used the money to buy new books for the library. Now younger students visit the garden during science lessons to learn about plants. Many parents say their children eat more vegetables at home than before.</span></div></div>
+      <div class="vd" style="margin-left:0"><button class="loa" aria-label="Nghe"></button><div><b>(1)</b> <span class="en" style="font-weight:400;color:#2C3E66;line-height:24px">Last year, students at Hoa Sen Secondary School started a small garden behind their library. At first, many people did not believe in the plan because the land was dry and full of <u>rubbish</u>. The students cleaned <b>it</b> every Saturday morning and planted vegetables such as morning glory and lettuce. Their science teacher, Mr. Nam, showed them how to make compost from fruit peels and dead leaves.</span></div></div>
+      <div class="vd" style="margin-left:0;margin-top:8px"><button class="loa" aria-label="Nghe"></button><div><b>(2)</b> <span class="en" style="font-weight:400;color:#2C3E66;line-height:24px">After three months, the garden was green and full of vegetables. The students sold them to teachers and used the money to buy new books for the library. Now younger students visit the garden during science lessons to learn about plants. Many parents say their children eat more vegetables at home than before.</span></div></div>
       <div class="ghi">morning glory = rau muống · lettuce = xà lách · compost = phân ủ</div>
     </div>
 
@@ -3056,10 +3099,10 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
       <div class="hoi">1. What is the passage mainly about?<br>A. How to make compost &nbsp;B. A garden made by students &nbsp;C. Mr. Nam's lessons &nbsp;D. The school library → <span class="o">B</span></div>
       <div class="hoi">2. The word "<b>it</b>" in paragraph 1 refers to ___.<br>A. the plan &nbsp;B. the land &nbsp;C. the library &nbsp;D. the school → <span class="o">B</span></div>
       <div class="hoi">3. The word "<u>rubbish</u>" is closest in meaning to ___.<br>A. stones &nbsp;B. water &nbsp;C. waste &nbsp;D. grass → <span class="o">C</span></div>
-      <div class="hoi">4. True, False hay Not given?<br>
+      <div class="hoi">4. True hay False?<br>
         a. The students cleaned the land on Saturday mornings. → <span class="o">True</span><br>
         b. At first, everyone believed in the plan. → <span class="o">False (many people did not believe)</span><br>
-        c. The library now has more than 1,000 books. → <span class="o">Not given</span></div>
+        c. The students gave the vegetables to their teachers for free. → <span class="o">False (they sold them)</span></div>
       <div class="hoi">5. What can be inferred from paragraph 2?<br>A. The garden is no longer used. &nbsp;B. The garden has helped the school in more than one way. &nbsp;C. Parents work in the garden. &nbsp;D. Teachers do not like vegetables. → <span class="o">B</span></div>
       <div class="goiy">Bấm vào chỗ trống để xem đáp án.</div>
     </div>
@@ -3082,7 +3125,7 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc"><h3>1. Làm bài 3 bước</h3></div>
     <div class="hop vang">
-      <div style="font-size:14.5px;line-height:1.7">
+      <div style="font-size:14.5px;line-height:24px">
         ① Nhìn <b>từ cho sẵn</b> ở đầu câu mới → đoán ngay cấu trúc cần dùng.<br>
         ② Giữ đúng <b>thì</b> và đúng <b>nghĩa</b> (khẳng định hay phủ định).<br>
         ③ Viết xong <b>đọc lại cả 2 câu</b>: nghĩa có y nhau không?
@@ -3225,8 +3268,9 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
     <div class="muc tim"><h3>9. Bẫy hay gặp trong đề thi</h3></div>
     <div class="hop">
-      <div style="font-size:14.5px;line-height:1.75">
-        ① The tea is too hot for me to drink <span class="sai">it</span>. <span class="ghi">→ too / enough: bỏ tân ngữ cuối câu</span><br>
+      <div style="font-size:14.5px;line-height:24px">
+        ① The tea is too hot for me to drink <span class="sai">it</span>. <span class="ghi">→ too / enough: chỉ bỏ tân ngữ khi nó <b>trùng chủ ngữ đầu câu</b> (it = the tea)</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Nhưng: She is too tired to do <span class="dung2">her homework</span>. <span class="ghi">→ her homework khác chủ ngữ she: giữ nguyên</span><br>
         ② Despite <span class="sai">it rained</span> <span class="dung2">the rain</span>, … <span class="ghi">→ despite + N, không + mệnh đề</span><br>
         ③ Mai suggested <span class="sai">to go</span> <span class="dung2">going</span> out. <span class="ghi">→ suggest + V-ing</span><br>
         ④ It was <span class="sai">such boring film</span> <span class="dung2">such a boring film</span>. <span class="ghi">→ danh từ đếm được số ít cần a / an</span><br>
@@ -3251,15 +3295,35 @@ table.bang{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
 
 <script>
 // ----- mục lục -----
-const MUC=[["Phần 1 · Các thì", [["Hiện tại đơn", "b01"], ["Hiện tại tiếp diễn", "b02"], ["Hiện tại hoàn thành", "b03"], ["Quá khứ đơn", "b04"], ["Quá khứ tiếp diễn", "b05"], ["Quá khứ hoàn thành", "b06"], ["Tương lai đơn", "b07"], ["Tương lai gần (be going to)", "b08"], ["Sự hòa hợp giữa các thì", "b09"]]], ["Phần 2 · Loại từ", [["Danh từ đếm được / không đếm được", "b10"], ["Đại từ", "b11"], ["Tính từ & trạng từ", "b12"], ["Giới từ", "b13"], ["Mạo từ a / an / the", "b14"], ["Cấu tạo từ (đuôi -tion, -ful, -less…)", "b15"], ["Động từ bất quy tắc", "b16"], ["Cụm động từ hay thi", "b17"]]], ["Phần 3 · Cấu trúc câu", [["So sánh", "b18"], ["Câu bị động", "b19"], ["Câu điều kiện loại 1, 2", "b20"], ["Câu ước (wish)", "b21"], ["Câu gián tiếp", "b22"], ["Mệnh đề quan hệ", "b23"], ["Câu hỏi đuôi", "b24"], ["V-ing hay to V", "b25"]]], ["Phần 4 · Phát âm & mẹo thi", [["Phát âm -s / -es / -ed", "b26"], ["Trọng âm", "b27"], ["Mẹo làm bài đọc hiểu", "b28"], ["Mẹo viết lại câu", "b29"]]]];
+const MUC=[["Phần 1 · Các thì", [["Hiện tại đơn", "b01"], ["Hiện tại tiếp diễn", "b02"], ["Hiện tại hoàn thành", "b03"], ["Quá khứ đơn", "b04"], ["Quá khứ tiếp diễn", "b05"], ["Quá khứ hoàn thành", "b06"], ["Tương lai đơn", "b07"], ["Tương lai gần (be going to)", "b08"], ["Sự hòa hợp giữa các thì", "b09"]]], ["Phần 2 · Loại từ", [["Danh từ đếm được / không đếm được", "b10"], ["Đại từ", "b11"], ["Tính từ & trạng từ", "b12"], ["Giới từ", "b13"], ["Mạo từ a / an / the", "b14"], ["Cấu tạo từ (đuôi -tion, -ful, -less…)", "b15"], ["Động từ bất quy tắc", "b16"], ["Cụm động từ hay thi", "b17"]]], ["Phần 3 · Cấu trúc câu", [["So sánh", "b18"], ["Câu bị động", "b19"], ["Câu điều kiện loại 0, 1, 2", "b20"], ["Câu ước (wish)", "b21"], ["Câu gián tiếp", "b22"], ["Mệnh đề quan hệ", "b23"], ["Câu hỏi đuôi", "b24"], ["V-ing hay to V", "b25"]]], ["Phần 4 · Phát âm & mẹo thi", [["Phát âm -s / -es / -ed", "b26"], ["Trọng âm", "b27"], ["Mẹo làm bài đọc hiểu", "b28"], ["Mẹo viết lại câu", "b29"]]]];
 let n=0;const ds=document.getElementById('ds');
 MUC.forEach(([ten,bai])=>{const h=document.createElement('div');h.className='phan';h.textContent=ten;ds.appendChild(h);
   bai.forEach(([t,id])=>{n++;const b=document.createElement('button');b.className='bai'+(id?' moi':' khoa');
     b.innerHTML='<span class="dot"></span>'+n+'. '+t+'<span class="tr">'+(id?'Mở':'Sắp có')+'</span>';
-    if(id)b.dataset.di=id;ds.appendChild(b);});});
+    if(id){b.dataset.di=id;b.dataset.bai=n;}ds.appendChild(b);});});
+
+// ----- nhớ tiến độ (chỉ lưu trên máy người dùng) -----
+const KHO='so-tay-anh-10';
+function docKho(){try{return JSON.parse(localStorage.getItem(KHO))||{}}catch(e){return {}}}
+function ghiKho(o){try{localStorage.setItem(KHO,JSON.stringify(o))}catch(e){}}
+function veTienDo(){const k=docKho(),xong=k.xong||{};let c=0;const tong=document.querySelectorAll('.bai[data-di]').length;
+  document.querySelectorAll('.bai[data-di]').forEach(b=>{const x=!!xong[b.dataset.di];if(x)c++;b.classList.toggle('xong',x);
+    b.querySelector('.tr').textContent=x?'✓ Đã học':'Mở';});
+  document.getElementById('sodahoc').textContent='Đã học '+c+'/'+tong;
+  document.getElementById('thanhhoc').style.width=(tong?100*c/tong:0)+'%';
+  const ht=document.getElementById('hoctiep'),cuoi=k.cuoi&&document.getElementById(k.cuoi);
+  if(cuoi){ht.classList.add('co');ht.dataset.di=k.cuoi;ht.textContent='Học tiếp: '+cuoi.getAttribute('aria-label')+' ›';}}
+function moBai(id){if(!/^b\d\d$/.test(id))return;const k=docKho();k.cuoi=id;ghiKho(k);veTienDo();}
+function xongBai(id){const k=docKho();k.xong=k.xong||{};if(k.xong[id])return;k.xong[id]=1;ghiKho(k);veTienDo();}
+const canhCuoi=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){const s=e.target.closest('.man');if(s&&s.classList.contains('hien'))xongBai(s.id);}}),{threshold:.5}):null;
+document.querySelectorAll('section.man[id^="b"] .cuoi').forEach(c=>canhCuoi&&canhCuoi.observe(c));
+addEventListener('scroll',()=>{if(innerHeight+scrollY<document.documentElement.scrollHeight-120)return;
+  const s=document.querySelector('section.man.hien');if(s&&/^b\d\d$/.test(s.id))xongBai(s.id);},{passive:true});
+veTienDo();
 
 // ----- chuyển màn -----
-function di(id){document.querySelectorAll('.man').forEach(m=>m.classList.toggle('hien',m.id===id));window.scrollTo(0,0);
+function di(id){document.querySelectorAll('.man').forEach(m=>m.classList.toggle('hien',m.id===id));window.scrollTo(0,0);moBai(id);setTimeout(()=>napAm(id));
   history.replaceState(null,'','#'+id);}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-di]');if(t){di(t.dataset.di);return;}
   if(e.target.closest('#bia'))di('mucluc');});
@@ -3271,13 +3335,87 @@ const LOA='<svg viewBox="0 0 24 24"><path fill="#2D8FD5" d="M3 9v6h4l5 5V4L7 9H3
 let giong=null;
 function chonGiong(){const v=speechSynthesis.getVoices();giong=v.find(x=>/en[-_]US/i.test(x.lang)&&/Samantha|Google|Aria|Jenny/i.test(x.name))||v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;}
 if('speechSynthesis' in window){chonGiong();speechSynthesis.onvoiceschanged=chonGiong;}
-function noi(txt,nut){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
+// Giọng thu sẵn (Kokoro, af_heart, 0,9×): mỗi bài 1 file am/NN.mp3, AM[chữ] = [bài, giây đầu, giây cuối].
+// Không có trong AM thì dùng giọng đọc của máy (dự phòng).
+const AM={"I go to school by bike every day.":[1,0.0,1.819],"Water boils at 100 degrees Celsius.":[1,2.169,4.715],"The bus leaves at 6:30 tomorrow morning.":[1,5.065,7.843],"She loves K-pop but hates math.":[1,8.193,10.07],"always":[1,10.42,11.134],"usually":[1,11.484,12.208],"often":[1,12.558,13.241],"sometimes":[1,13.591,14.414],"rarely":[1,14.764,15.434],"seldom":[1,15.784,16.45],"never":[1,16.8,17.395],"every day":[1,17.745,18.583],"every week":[1,18.933,19.588],"once a week":[1,19.938,20.823],"twice a month":[1,21.173,22.093],"three times a year":[1,22.443,23.516],"Be quiet! My brother is sleeping.":[2,0.0,1.764],"I am studying hard for the entrance exam these days.":[2,2.114,5.137],"We are visiting our grandparents this Sunday.":[2,5.487,7.805],"He is always borrowing my pens and never gives them back!":[2,8.155,11.48],"now":[2,11.83,12.32],"right now":[2,12.67,13.366],"at the moment":[2,13.716,14.57],"at present":[2,14.92,15.781],"these days":[2,16.131,17.012],"today":[2,17.362,17.994],"Look!":[2,18.344,18.918],"Listen!":[2,19.268,19.961],"Be quiet!":[2,20.311,21.123],"Watch out!":[2,21.473,22.281],"Hurry up!":[2,22.631,23.341],"Listen! Someone is knocking at the door.":[2,23.691,25.909],"know":[2,26.259,26.742],"understand":[2,27.092,27.972],"believe":[2,28.322,29.015],"remember":[2,29.365,30.066],"like":[2,30.416,30.96],"love":[2,31.31,31.898],"hate":[2,32.248,32.793],"want":[2,33.143,33.738],"need":[2,34.088,34.674],"prefer":[2,35.024,35.704],"belong":[2,36.054,36.734],"seem":[2,37.084,37.685],"I don't understand this question now.":[2,38.035,39.848],"I have a new phone, and I am having breakfast now.":[2,40.198,43.025],"I usually walk to school, but today I am taking the bus.":[2,43.375,46.733],"I have studied English for six years.":[3,0.0,2.024],"Have you ever eaten durian?":[3,2.374,3.882],"Mom has just cooked dinner.":[3,4.232,5.737],"I have lost my phone, so I can't call you.":[3,6.087,8.391],"just":[3,8.741,9.329],"already":[3,9.679,10.423],"yet":[3,10.773,11.324],"ever":[3,11.675,12.268],"recently":[3,12.619,13.412],"lately":[3,13.762,14.466],"so far":[3,14.816,15.55],"up to now":[3,15.9,16.674],"until now":[3,17.024,17.831],"before":[3,18.181,18.852],"many times":[3,19.202,20.124],"for":[3,20.474,20.973],"since":[3,21.323,21.939],"I haven't finished my homework yet.":[3,22.289,24.138],"We have known each other since grade 6.":[3,24.488,26.507],"I started playing the guitar two years ago. I have played the guitar for two years.":[3,26.857,31.379],"The last time I saw her was in 2023. I haven't seen her since 2023.":[3,31.729,37.188],"This is the first time I have eaten sushi. I have never eaten sushi before.":[3,37.538,41.966],"Lan has gone to Hà Nội.":[3,42.316,43.708],"Lan has been to Hà Nội twice.":[3,44.058,45.83],"I watched the Vietnam match on TV last night.":[4,0.0,2.685],"He got up, brushed his teeth and ran to school.":[4,3.035,5.498],"My dad used to play football every afternoon.":[4,5.848,8.384],"yesterday":[4,8.734,9.558],"last night":[4,9.908,10.746],"last week":[4,11.096,11.972],"last year":[4,12.322,13.122],"two days ago":[4,13.472,14.447],"in 2020":[4,14.797,15.899],"the day before yesterday":[4,16.249,17.716],"when I was a child":[4,18.066,19.147],"At 9 p.m. last night, I was doing my homework.":[5,0.0,2.957],"I was taking a shower when my phone rang.":[5,3.307,5.457],"While my mom was cooking, my dad was watching the news.":[5,5.807,8.87],"at 8 p.m. yesterday":[5,9.22,10.698],"at this time yesterday":[5,11.048,12.415],"at this time last week":[5,12.765,14.197],"at that moment":[5,14.547,15.435],"when":[5,15.785,16.32],"while":[5,16.67,17.21],"While I was walking home, it started to rain.":[5,17.56,20.104],"When he arrived, we were having dinner.":[5,20.454,22.443],"When he arrived, we had dinner.":[5,22.793,24.439],"When I got to the station, the train had left.":[6,0.0,2.583],"By the end of last year, I had read twenty books.":[6,2.933,5.778],"He was sad because he had lost his wallet.":[6,6.128,8.548],"after":[6,8.898,9.571],"by the time":[6,9.921,10.771],"by then":[6,11.121,11.805],"as soon as":[6,12.155,12.967],"until":[6,13.317,13.996],"by + mốc quá khứ":[6,14.346,14.899],"By the time we got to the cinema, the film had started.":[6,15.249,18.263],"When I arrived, the train had left.":[6,18.613,20.533],"When I arrived, the train left.":[6,20.883,22.699],"It's so hot in here. I'll open the window.":[7,0.0,2.472],"I think Vietnam will win the match.":[7,2.822,4.73],"I promise I will study harder next term.":[7,5.08,7.471],"I will be sixteen next year.":[7,7.821,9.397],"tomorrow":[7,9.747,10.381],"next week":[7,10.731,11.616],"next year":[7,11.966,12.584],"soon":[7,12.934,13.528],"in 2030":[7,13.878,14.899],"in two days":[7,15.249,16.208],"someday":[7,16.558,17.277],"I think":[7,17.627,18.29],"I'm sure":[7,18.64,19.345],"I hope":[7,19.695,20.349],"I promise":[7,20.699,21.521],"probably":[7,21.871,22.634],"perhaps":[7,22.984,23.722],"Will you help me with this exercise?":[7,24.072,25.972],"Shall we play badminton after school?":[7,26.322,28.143],"If it rains tomorrow, we will stay at home.":[7,28.493,30.801],"I am going to visit my grandparents this Tết.":[8,0.0,2.433],"Look at those dark clouds! It is going to rain.":[8,2.783,5.509],"tonight":[8,5.859,6.518],"this weekend":[8,6.868,7.764],"next month":[8,8.114,9.03],"this summer":[8,9.38,10.129],"Be careful!":[8,10.479,11.298],"The phone is ringing. I'll answer it.":[8,11.648,13.656],"I have bought a new racket. I'm going to join the badminton club.":[8,14.006,17.585],"I will call you when I get home.":[9,0.0,1.54],"After I have finished my homework, I will go out.":[9,1.89,4.385],"As soon as the exam ends, we will go for milk tea.":[9,4.735,7.693],"Please wait here until I come back.":[9,8.043,10.0],"I was doing my homework when the power went out.":[9,10.35,12.672],"While Mom was cooking, Dad was watching the news.":[9,13.022,15.81],"When the bell rang, the students ran out of the classroom.":[9,16.16,19.23],"After she had finished her homework, she went to bed.":[9,19.58,22.184],"I have known Lan since we were in grade 6.":[9,22.534,24.845],"The phone rang while I was having dinner.":[9,25.195,27.336],"I was having dinner when the phone rang.":[9,27.686,29.594],"an apple":[10,0.0,0.743],"a student":[10,1.093,1.92],"three chairs":[10,2.27,3.187],"water":[10,3.537,4.16],"rice":[10,4.51,5.122],"milk":[10,5.472,6.058],"sugar":[10,6.408,7.027],"bread":[10,7.377,7.855],"money":[10,8.205,8.831],"music":[10,9.181,9.856],"time":[10,10.206,10.789],"advice":[10,11.139,11.837],"information":[10,12.187,13.073],"news":[10,13.423,14.086],"homework":[10,14.436,15.132],"furniture":[10,15.482,16.217],"luggage":[10,16.567,17.311],"equipment":[10,17.661,18.399],"knowledge":[10,18.749,19.395],"weather":[10,19.745,20.328],"traffic":[10,20.678,21.377],"a glass of water":[10,21.727,22.821],"a bottle of milk":[10,23.171,24.235],"a cup of tea":[10,24.585,25.554],"a bowl of rice":[10,25.904,26.931],"a loaf of bread":[10,27.281,28.312],"a slice of bread":[10,28.662,29.744],"a kilo of sugar":[10,30.094,31.182],"a bar of chocolate":[10,31.532,32.684],"a piece of advice":[10,33.034,34.146],"a piece of information":[10,34.496,35.784],"Can I have two bowls of pho, please?":[10,36.134,38.093],"Let me give you a piece of advice.":[10,38.443,40.138],"I have a few close friends, so I'm never lonely.":[10,40.488,43.253],"He has few friends, so he often feels lonely.":[10,43.603,46.405],"There is little milk left. We need to buy some more.":[10,46.755,49.438],"I":[11,0.0,0.325],"you":[11,0.675,1.169],"he":[11,1.519,2.031],"she":[11,2.381,2.887],"it":[11,3.237,3.655],"we":[11,4.005,4.491],"they":[11,4.841,5.093],"Our teacher always helps us with grammar.":[11,5.443,7.592],"This birthday cake is for her.":[11,7.942,9.605],"This is my bike. That one is yours.":[11,9.955,12.096],"Your phone is new, but mine is very old.":[11,12.446,14.995],"Be careful! Don't cut yourself.":[11,15.345,17.156],"I did all my homework myself.":[11,17.506,19.113],"My grandma lives by herself in the countryside.":[11,19.463,22.222],"enjoy yourself":[11,22.572,23.6],"help yourself":[11,23.95,24.911],"teach herself":[11,25.261,26.21],"look after himself":[11,26.56,27.796],"look":[12,0.0,0.528],"feel":[12,0.878,1.445],"taste":[12,1.795,2.424],"smell":[12,2.774,3.375],"sound":[12,3.725,4.36],"become":[12,4.71,5.386],"get":[12,5.736,6.272],"stay":[12,6.622,7.175],"keep":[12,7.525,8.094],"My dad is a careful driver.":[12,8.444,10.237],"My dad always drives carefully.":[12,10.587,12.45],"Grandma's spring rolls taste delicious.":[12,12.8,15.086],"He looked at me angrily.":[12,15.436,16.77],"She tasted the soup carefully.":[12,17.12,18.743],"bored / boring":[12,19.093,20.138],"interested / interesting":[12,20.488,21.984],"tired / tiring":[12,22.334,23.408],"excited / exciting":[12,23.758,24.985],"surprised / surprising":[12,25.335,26.867],"embarrassed / embarrassing":[12,27.217,28.717],"confused / confusing":[12,29.067,30.533],"disappointed / disappointing":[12,30.883,32.643],"The film was so boring that I felt bored.":[12,32.993,35.253],"We were excited about the school trip.":[12,35.603,37.374],"She wore a beautiful long white silk dress.":[12,37.724,39.985],"My uncle has a new red Japanese car.":[12,40.335,42.695],"under":[13,0.0,0.626],"behind":[13,0.976,1.703],"next to":[13,2.053,2.899],"near":[13,3.249,3.761],"in front of":[13,4.111,4.876],"opposite":[13,5.226,5.979],"between … and …":[13,6.329,7.301],"The bookshop is between the bank and the bakery.":[13,7.651,10.225],"My class is on the third floor.":[13,10.575,12.331],"afraid of":[13,12.681,13.483],"proud of":[13,13.833,14.536],"fond of":[13,14.886,15.591],"tired of":[13,15.941,16.697],"full of":[13,17.047,17.721],"aware of":[13,18.071,18.775],"interested in":[13,19.125,20.094],"good at":[13,20.444,21.089],"bad at":[13,21.439,22.115],"surprised at":[13,22.465,23.424],"famous for":[13,23.774,24.603],"late for":[13,24.953,25.702],"responsible for":[13,26.052,27.22],"good for":[13,27.57,28.281],"pleased with":[13,28.631,29.443],"satisfied with":[13,29.793,30.842],"crowded with":[13,31.192,32.01],"worried about":[13,32.36,33.264],"excited about":[13,33.614,34.619],"similar to":[13,34.969,35.995],"kind to":[13,36.345,37.153],"different from":[13,37.503,38.326],"absent from":[13,38.676,39.57],"keen on":[13,39.92,40.599],"My parents are proud of my results.":[13,40.949,43.0],"Hoi An is famous for its lanterns.":[13,43.35,45.232],"listen to":[13,45.582,46.467],"look at":[13,46.817,47.46],"wait for":[13,47.81,48.514],"depend on":[13,48.864,49.686],"belong to":[13,50.036,50.925],"take part in":[13,51.275,52.151],"succeed in":[13,52.501,53.374],"believe in":[13,53.724,54.504],"agree with":[13,54.854,55.633],"laugh at":[13,55.983,56.721],"apologize to … for …":[13,57.071,58.482],"thank … for …":[13,58.832,59.638],"prevent … from":[13,59.988,60.857],"insist on":[13,61.207,62.099],"concentrate on":[13,62.449,63.463],"Our class will take part in the school festival.":[13,63.813,66.133],"This pencil case belongs to my sister.":[13,66.483,68.807],"an hour":[14,0.0,0.693],"an honest boy":[14,1.043,2.085],"an umbrella":[14,2.435,3.248],"an X-ray":[14,3.598,4.388],"an MP3 player":[14,4.738,6.081],"a university":[14,6.431,7.419],"a uniform":[14,7.769,8.585],"a European":[14,8.935,9.803],"a one-way ticket":[14,10.152,11.241],"I found a kitten. The kitten was very hungry.":[14,11.591,14.26],"The moon is very bright tonight.":[14,14.61,16.278],"We should help the poor.":[14,16.628,17.778],"The rich are not always happy.":[14,18.128,19.878],"Mom went to the school to meet my teacher.":[14,20.228,22.334],"Thank you for your kindness.":[15,0.0,1.417],"careful → carefully":[15,1.768,2.944],"easy → easily":[15,3.293,4.499],"clear → clearly":[15,4.849,5.93],"It's impolite to talk with your mouth full.":[15,6.28,8.406],"Leaving your little brother home alone is irresponsible.":[15,8.756,12.015],"We ate bun cha for lunch yesterday.":[16,0.0,2.071],"I have never eaten durian.":[16,2.421,3.942],"This bridge was built in 2010.":[16,4.292,6.176],"cut, cut, cut":[16,6.526,7.568],"put, put, put":[16,7.918,8.795],"let, let, let":[16,9.145,10.033],"hit, hit, hit":[16,10.383,11.341],"cost, cost, cost":[16,11.691,12.979],"hurt, hurt, hurt":[16,13.329,14.452],"shut, shut, shut":[16,14.802,15.815],"read, red, red":[16,16.165,17.527],"buy, bought, bought":[16,17.877,18.946],"bring, brought, brought":[16,19.296,20.568],"think, thought, thought":[16,20.918,21.979],"fight, fought, fought":[16,22.329,23.459],"catch, caught, caught":[16,23.809,24.863],"teach, taught, taught":[16,25.213,26.447],"build, built, built":[16,26.797,28.031],"send, sent, sent":[16,28.381,29.583],"spend, spent, spent":[16,29.933,31.197],"keep, kept, kept":[16,31.547,32.62],"sleep, slept, slept":[16,32.97,34.259],"feel, felt, felt":[16,34.609,35.807],"meet, met, met":[16,36.157,37.281],"leave, left, left":[16,37.631,38.902],"lose, lost, lost":[16,39.252,40.811],"have, had, had":[16,41.161,42.135],"make, made, made":[16,42.485,43.528],"say, said, said":[16,43.878,44.664],"pay, paid, paid":[16,45.014,46.223],"tell, told, told":[16,46.573,47.74],"sell, sold, sold":[16,48.09,49.304],"find, found, found":[16,49.654,50.908],"hold, held, held":[16,51.258,52.352],"stand, stood, stood":[16,52.702,53.957],"understand, understood, understood":[16,54.307,56.499],"sit, sat, sat":[16,56.849,57.928],"win, won, won":[16,58.278,59.397],"hear, heard, heard":[16,59.747,60.868],"get, got, got":[16,61.218,62.292],"come, came, come":[16,62.642,63.749],"become, became, become":[16,64.099,65.533],"run, ran, run":[16,65.883,67.063],"begin, began, begun":[16,67.413,68.813],"drink, drank, drunk":[16,69.163,70.477],"sing, sang, sung":[16,70.827,72.048],"swim, swam, swum":[16,72.398,73.756],"write, wrote, written":[16,74.106,75.294],"ride, rode, ridden":[16,75.644,76.953],"drive, drove, driven":[16,77.303,78.792],"eat, ate, eaten":[16,79.142,80.277],"take, took, taken":[16,80.627,81.868],"give, gave, given":[16,82.218,83.492],"forget, forgot, forgotten":[16,83.842,85.457],"speak, spoke, spoken":[16,85.807,87.227],"break, broke, broken":[16,87.577,88.981],"choose, chose, chosen":[16,89.331,90.753],"wake, woke, woken":[16,91.103,92.373],"fall, fell, fallen":[16,92.723,93.879],"see, saw, seen":[16,94.229,95.187],"know, knew, known":[16,95.537,96.459],"grow, grew, grown":[16,96.809,98.048],"throw, threw, thrown":[16,98.398,99.781],"fly, flew, flown":[16,100.131,101.404],"draw, drew, drawn":[16,101.754,102.899],"go, went, gone":[16,103.249,104.324],"do, did, done":[16,104.674,105.755],"be, was, were, been":[16,106.105,107.318],"wear, wore, worn":[16,107.668,108.624],"wake up":[17,0.0,0.675],"get up":[17,1.025,1.641],"turn on":[17,1.991,2.688],"turn off":[17,3.038,3.77],"turn up":[17,4.12,4.799],"turn down":[17,5.149,5.914],"put on":[17,6.264,6.929],"take off":[17,7.279,7.977],"try on":[17,8.327,9.023],"Please turn off the fan before you go out.":[17,9.373,11.529],"Take off your shoes before you come in.":[17,11.879,13.851],"look up":[17,14.201,14.907],"look for":[17,15.257,15.961],"find out":[17,16.311,17.114],"fill in":[17,17.464,18.154],"hand in":[17,18.504,19.247],"go over":[17,19.597,20.313],"go on":[17,20.663,21.312],"give up":[17,21.662,22.305],"put off":[17,22.655,23.384],"take up":[17,23.734,24.39],"Please hand in your test papers now.":[17,24.74,26.717],"Don't give up! You can do it.":[17,27.067,28.704],"look after":[17,29.054,29.883],"get on with":[17,30.233,31.045],"look forward to":[17,31.395,32.549],"look up to":[17,32.899,33.864],"take after":[17,34.214,35.035],"grow up":[17,35.385,36.047],"bring up":[17,36.397,37.048],"pick up":[17,37.398,38.054],"I take after my mother. We both have curly hair.":[17,38.404,41.257],"I'm looking forward to seeing you at Tet.":[17,41.607,43.628],"run out of":[17,43.978,44.752],"break down":[17,45.102,45.946],"call off":[17,46.296,47.005],"set up":[17,47.355,48.014],"put up with":[17,48.364,49.124],"cut down on":[17,49.474,50.362],"The match was called off because of the heavy rain.":[17,50.712,53.155],"My motorbike broke down on the way to school.":[17,53.505,55.786],"Turn off the light. Turn the light off. Turn it off.":[17,56.136,58.862],"Grandma looks after my little brother.":[17,59.212,61.113],"Nam is as tall as his father.":[18,0.0,1.746],"My bike is not as new as yours.":[18,2.096,3.947],"Lan is the same age as me.":[18,4.297,5.97],"This test is easier than the last one.":[18,6.32,8.501],"She is the most hard-working student in my class.":[18,8.851,11.426],"This phone is much cheaper than that one.":[18,11.776,13.806],"My English is better than it was last year.":[18,14.156,16.596],"The more you practise, the better you speak.":[18,16.946,19.293],"The weather is getting hotter and hotter.":[18,19.643,21.614],"Smartphones are becoming more and more expensive.":[18,21.964,24.707],"Nam cleans the classroom.":[19,0.0,1.506],"The classroom is cleaned by Nam.":[19,1.856,3.562],"A new library is being built in our school.":[19,3.912,6.274],"The exam results have been announced.":[19,6.624,8.446],"The school festival will be held next Sunday.":[19,8.796,11.351],"This problem can be solved in two ways.":[19,11.701,13.902],"Phones must be turned off during the exam.":[19,14.252,16.669],"people":[19,17.019,17.629],"someone":[19,17.979,18.63],"somebody":[19,18.98,19.706],"My bike was stolen last night.":[19,20.056,21.789],"Truyen Kieu was written by Nguyen Du.":[19,22.139,24.3],"The cake was made by her.":[19,24.65,26.072],"If you heat ice, it melts.":[20,0.0,1.592],"If you study hard, you can pass the entrance exam.":[20,1.942,5.104],"If you see Lan, tell her to call me.":[20,5.454,7.491],"If I were you, I would apologise to her.":[20,7.841,10.193],"If I had a lot of money, I would buy a house for my parents.":[20,10.543,13.786],"Unless you hurry, you will miss the bus.":[20,14.136,16.255],"If you don't hurry, you will miss the bus.":[20,16.605,18.766],"I wish I were taller.":[21,0.0,1.205],"She wishes she had a laptop.":[21,1.555,3.283],"I wish I could speak Korean.":[21,3.633,5.201],"I wish I had studied harder for the test.":[21,5.551,7.723],"He wishes he hadn't stayed up so late.":[21,8.073,10.269],"I wish it would stop raining.":[21,10.619,12.034],"I wish you would stop talking in class.":[21,12.384,14.343],"I hope you can come to my birthday party.":[21,14.693,16.852],"I wish you were here.":[21,17.202,18.265],"If only I had more time!":[21,18.615,20.154],"Lan said, \"I am tired today.\"":[22,0.0,1.931],"Lan said that she was tired that day.":[22,2.281,4.224],"\"Do you like pizza?\" he asked me.":[22,4.574,6.568],"He asked me if I liked pizza.":[22,6.918,8.562],"\"Where do you live?\" the teacher asked Nam.":[22,8.912,11.149],"The teacher asked Nam where he lived.":[22,11.499,13.402],"Mom told me not to play games late.":[22,13.752,15.759],"The doctor advised me to eat more vegetables.":[22,16.109,18.585],"Nam promised to help me with my homework.":[22,18.935,21.114],"The girl who sits next to me is very kind.":[23,0.0,2.617],"The man whom you met yesterday is my uncle.":[23,2.967,5.411],"This is the book which I bought last week.":[23,5.761,7.997],"I have a friend whose father is a doctor.":[23,8.347,10.437],"This is the school where my mother used to teach.":[23,10.787,13.441],"I still remember the day when we first met.":[23,13.791,16.058],"The boy is my brother. He is playing football.":[23,16.408,18.959],"The boy who is playing football is my brother.":[23,19.309,21.644],"That is the girl. Her bike was stolen.":[23,21.994,24.264],"That is the girl whose bike was stolen.":[23,24.614,26.633],"This is the best film that I have ever seen.":[23,26.983,29.438],"Ha Long Bay, which is in Quang Ninh, is very beautiful.":[23,29.788,33.202],"My father, who is a nurse, works at night.":[23,33.552,35.908],"The cake I made yesterday was delicious.":[23,36.258,38.512],"Lan is your classmate, isn't she?":[24,0.0,1.754],"You didn't do your homework, did you?":[24,2.104,3.7],"I am right, aren't I?":[24,4.05,5.258],"Let's go to the cinema, shall we?":[24,5.608,7.426],"Close the door, will you?":[24,7.776,9.001],"hardly":[24,9.351,10.028],"nothing":[24,10.378,11.047],"nobody":[24,11.397,12.156],"no one":[24,12.506,13.207],"He never eats breakfast, does he?":[24,13.557,15.324],"Nothing happened, did it?":[24,15.674,17.104],"Everyone is here, aren't they?":[24,17.454,18.851],"This is your bag, isn't it?":[24,19.201,20.747],"There is a test tomorrow, isn't there?":[24,21.097,22.921],"enjoy":[25,0.0,0.675],"avoid":[25,1.025,1.652],"finish":[25,2.002,2.673],"mind":[25,3.023,3.628],"practise":[25,3.978,4.761],"suggest":[25,5.111,5.909],"miss":[25,6.259,6.83],"imagine":[25,7.18,7.934],"consider":[25,8.284,9.008],"deny":[25,9.358,10.028],"admit":[25,10.378,11.039],"can't stand":[25,11.389,12.25],"can't help":[25,12.6,13.393],"I enjoy listening to music before bed.":[25,13.743,16.027],"Would you mind opening the window?":[25,16.377,18.102],"She suggested going to the library.":[25,18.452,20.56],"decide":[25,20.91,21.653],"hope":[25,22.003,22.532],"plan":[25,22.882,23.477],"agree":[25,23.827,24.455],"refuse":[25,24.805,25.605],"promise":[25,25.955,26.632],"expect":[25,26.982,27.728],"learn":[25,28.078,28.672],"manage":[25,29.022,29.762],"offer":[25,30.112,30.743],"afford":[25,31.093,31.762],"would like":[25,32.112,32.844],"fail":[25,33.194,33.761],"She decided to join the English club.":[25,34.111,36.127],"We can't afford to buy a new car.":[25,36.477,38.157],"My teacher advised me to read more books.":[25,38.507,40.91],"My parents let me go out on Saturday.":[25,41.26,43.41],"On the way home, he stopped to buy some bread.":[25,43.76,46.252],"Please stop talking in class.":[25,46.602,48.244],"Remember to lock the door.":[25,48.594,50.071],"I remember locking the door.":[25,50.421,52.0],"Don't forget to bring your umbrella.":[25,52.35,54.147],"I will never forget meeting my favourite singer.":[25,54.497,56.936],"I tried to open the window, but it was stuck.":[25,57.286,59.597],"Try adding some sugar to the soup.":[25,59.947,61.91],"I'm interested in learning Korean.":[25,62.26,64.294],"We are looking forward to seeing you.":[25,64.644,66.364],"She left without saying goodbye.":[25,66.714,68.464],"stops":[26,0.0,0.679],"cats":[26,1.029,1.622],"books":[26,1.972,2.536],"laughs":[26,2.886,3.499],"months":[26,3.849,4.502],"buses":[26,4.852,5.586],"boxes":[26,5.936,6.728],"washes":[26,7.078,7.854],"watches":[26,8.204,8.962],"changes":[26,9.312,10.063],"pens":[26,10.414,11.044],"bags":[26,11.394,12.071],"plays":[26,12.421,13.08],"friends":[26,13.43,14.133],"clothes":[26,14.483,15.187],"wanted":[26,15.537,16.233],"needed":[26,16.583,17.181],"decided":[26,17.531,18.351],"visited":[26,18.701,19.5],"stopped":[26,19.85,20.503],"looked":[26,20.853,21.452],"laughed":[26,21.802,22.398],"missed":[26,22.748,23.338],"washed":[26,23.688,24.338],"watched":[26,24.688,25.317],"played":[26,25.667,26.256],"cleaned":[26,26.606,27.244],"lived":[26,27.594,28.169],"opened":[26,28.519,29.164],"changed":[26,29.514,30.251],"a naked baby":[26,30.601,31.69],"a wicked witch":[26,32.04,32.978],"crooked teeth":[26,33.328,34.21],"ragged clothes":[26,34.56,35.597],"a rugged coast":[26,35.947,36.974],"a wretched life":[26,37.324,38.348],"a sacred place":[26,38.698,39.816],"full of hatred":[26,40.166,41.153],"my beloved son":[26,41.503,42.529],"a learned man":[26,42.879,43.816],"an aged man":[26,44.166,45.136],"a blessed relief":[26,45.486,46.505],"begin":[27,0.0,0.685],"invite":[27,1.035,1.719],"relax":[27,2.069,2.779],"student":[27,3.129,3.841],"mountain":[27,4.191,4.902],"happy":[27,5.252,5.901],"clever":[27,6.251,6.875],"blackboard":[27,7.225,8.024],"classroom":[27,8.374,9.137],"overcome":[27,9.487,10.278],"refugee":[27,10.628,11.471],"trainee":[27,11.821,12.504],"volunteer":[27,12.854,13.653],"engineer":[27,14.003,14.717],"Japanese":[27,15.067,15.877],"Chinese":[27,16.227,16.955],"unique":[27,17.305,18.002],"technique":[27,18.352,19.063],"remain":[27,19.413,20.086],"entertain":[27,20.436,21.209],"bamboo":[27,21.559,22.288],"cartoon":[27,22.638,23.381],"decision":[27,23.731,24.473],"scientific":[27,24.823,25.714],"political":[27,26.064,26.838],"ability":[27,27.188,27.919],"musician":[27,28.269,29.072],"delicious":[27,29.422,30.211],"photography":[27,30.561,31.461],"biology":[27,31.811,32.514],"democracy":[27,32.864,33.776],"decorate":[27,34.126,34.854],"communicate":[27,35.204,36.063],"interesting":[27,36.413,37.224],"comfortable":[27,37.574,38.397],"vegetable":[27,38.747,39.496],"interview":[27,39.846,40.627],"interviewee":[27,40.977,41.771],"Japan":[27,42.121,42.82],"coffee":[27,43.17,43.852],"committee":[27,44.202,44.874],"She bought a new bike.":[28,0.0,1.251],"however":[28,1.601,2.243],"but":[28,2.593,3.106],"although":[28,3.456,4.074],"on the other hand":[28,4.424,5.341],"for example":[28,5.691,6.602],"such as":[28,6.952,7.651],"because":[28,8.001,8.731],"in conclusion":[28,9.081,10.124],"in short":[28,10.474,11.198],"therefore":[28,11.548,12.282],"Last year, students at Hoa Sen Secondary School started a small garden behind their library. At first, many people did not believe in the plan because the land was dry and full of rubbish. The students cleaned it every Saturday morning and planted vegetables such as morning glory and lettuce. Their science teacher, Mr. Nam, showed them how to make compost from fruit peels and dead leaves.":[28,12.632,37.678],"After three months, the garden was green and full of vegetables. The students sold them to teachers and used the money to buy new books for the library. Now younger students visit the garden during science lessons to learn about plants. Many parents say their children eat more vegetables at home than before.":[28,38.028,57.208],"The tea is so hot that I can't drink it.":[29,0.0,2.185],"The tea is too hot for me to drink.":[29,2.535,4.336],"The film was so boring that we fell asleep.":[29,4.686,7.07],"It was such a boring film that we fell asleep.":[29,7.42,10.022],"Nam is too short to play basketball.":[29,10.372,12.545],"Nam is not tall enough to play basketball.":[29,12.895,15.252],"It takes me 20 minutes to walk to school.":[29,15.602,17.825],"I spend 20 minutes walking to school.":[29,18.175,20.311],"The last time I saw her was two years ago.":[29,20.661,23.033],"I haven't seen her for two years.":[29,23.383,25.064],"He started learning English three years ago.":[29,25.414,27.675],"He has learned English for three years.":[29,28.025,29.998],"This is the first time I have eaten sushi.":[29,30.348,32.474],"I have never eaten sushi before.":[29,32.824,34.647],"I prefer reading books to watching TV.":[29,34.997,37.275],"I would rather read books than watch TV.":[29,37.625,39.789],"I no longer play games every night.":[29,40.139,42.142],"I used to play games every night.":[29,42.492,44.394],"Although it rained heavily, we still went to school.":[29,44.744,47.296],"Despite the heavy rain, we still went to school.":[29,47.646,50.144],"Because it was cold, we stayed at home.":[29,50.494,52.652],"Because of the cold weather, we stayed at home.":[29,53.002,55.377],"\"Let's go to the cinema,\" said Mai.":[29,55.727,57.786],"Mai suggested going to the cinema.":[29,58.136,60.072],"She sings well. She also dances well.":[29,60.422,62.884],"She not only sings well but also dances well.":[29,63.234,66.111],"Nam is the tallest student in my class.":[29,66.461,68.619],"No one in my class is taller than Nam.":[29,68.969,71.201],"This is the most interesting book I have ever read.":[29,71.551,74.431],"I have never read a more interesting book than this.":[29,74.781,77.219],"My bike is cheaper than yours.":[29,77.569,79.303],"My bike is not as expensive as yours.":[29,79.653,82.044],"My dad repaired the fan yesterday.":[29,82.394,84.357],"The fan was repaired by my dad yesterday.":[29,84.707,87.153],"Study harder or you will fail the exam.":[29,87.503,89.941],"If you don't study harder, you will fail the exam.":[29,90.291,93.13],"I don't have a bike, so I can't ride to school.":[29,93.48,95.874],"If I had a bike, I could ride to school.":[29,96.224,98.403],"I don't have a laptop.":[29,98.753,100.057],"I wish I had a laptop.":[29,100.407,101.836]};
+const FILE={};let dangPhat=null,henDung=0;
+function tep(so){const k=String(so).padStart(2,'0');if(!FILE[k]){const a=new Audio('am/'+k+'.mp3');a.preload='auto';FILE[k]=a;}return FILE[k];}
+function napAm(id){const m=/^b(\d\d)$/.exec(id);if(m&&Object.values(AM).some(v=>v[0]==+m[1]))tep(+m[1]);}
+function chuan(t){return t.replace(/\s+/g,' ').trim();}
+function dungAm(){clearInterval(henDung);if(dangPhat){dangPhat.a.pause();dangPhat.nut&&dangPhat.nut.classList.remove('dang');dangPhat=null;}}
+function phat(v,nut){dungAm();if('speechSynthesis' in window)speechSynthesis.cancel();
+  const a=tep(v[0]),dau=Math.max(0,v[1]-.03),cuoi=v[2]+.08;dangPhat={a,nut};nut&&nut.classList.add('dang');
+  let daTua=false;a.muted=true;                       // câm tới khi tua đúng chỗ (khỏi lọt tiếng câu khác)
+  const p=a.play();p&&p.catch(()=>{dungAm();noiMay(v.txt,nut);});
+  henDung=setInterval(()=>{if(!dangPhat||dangPhat.a!==a){clearInterval(henDung);return;}
+    if(!daTua){if(a.readyState>=1){a.currentTime=dau;daTua=true;}return;}
+    if(a.muted&&!a.seeking&&Math.abs(a.currentTime-dau)<.5)a.muted=false;
+    if(a.currentTime>=cuoi||a.ended)dungAm();},20);}
+function noi(txt,nut){txt=chuan(txt);const v=AM[txt];if(v){v.txt=txt;phat(v,nut);return;}noiMay(txt,nut);}
+function noiMay(txt,nut){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(txt);u.lang='en-US';u.rate=.9;if(giong)u.voice=giong;
   if(nut){nut.classList.add('dang');u.onend=u.onerror=()=>nut.classList.remove('dang');}
   speechSynthesis.speak(u);}
 document.querySelectorAll('.loa').forEach(b=>{b.innerHTML=LOA;b.addEventListener('click',()=>noi(b.parentNode.querySelector('.en').textContent,b));});
 document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>noi(c.textContent,null)));
 document.querySelectorAll('.hoi .o').forEach(o=>o.addEventListener('click',()=>o.classList.toggle('mo')));
+
+// ----- căn dòng: đặt chân chữ từng khối lên đúng vạch kẻ ô li -----
+// Đi lần lượt từ trên xuống trong trang đang hiện; khối nào chân chữ dòng đầu lệch vạch thì
+// xê dịch ≤4px tới vạch gần nhất (position:relative, không đổi bố cục); riêng tiêu đề lớn được đẩy xuống vạch đậm.
+// Chạy lại khi phông tải xong, khi đổi trang, khi xoay / đổi cỡ màn hình.
+const KE=8,KE_DAM=32,BO_QUA='.dau,.cuoi,button,.chip,td,th,svg,[hidden],h3';
+function nhoGoc(e,k){const d='ke'+k[0].toUpperCase()+k.slice(1);if(!(d in e.dataset))e.dataset[d]=e.style[k]||'';}
+function traGoc(tr){tr.querySelectorAll('[data-ke-dem],[data-ke-le]').forEach(e=>{
+  for(const k of ['paddingTop','marginTop','position','top']){const d='ke'+k[0].toUpperCase()+k.slice(1);
+    if(d in e.dataset){e.style[k]=e.dataset[d];delete e.dataset[d];}}
+  delete e.dataset.keDem;delete e.dataset.keLe;});}
+function chuDau(e){ // nút chữ đầu tiên nằm trên dòng đầu của khối e (bỏ qua khối con)
+  for(const c of e.childNodes){
+    if(c.nodeType===3){if(c.data.trim())return c;continue;}
+    if(c.nodeType!==1||c.matches('svg,[hidden],br'))continue;
+    const s=getComputedStyle(c);if(s.display==='none'||s.position==='absolute')continue;
+    if(s.display==='inline'){const t=chuDau(c);if(t)return t;continue;}
+    if(s.display.startsWith('inline'))continue; // khối nhỏ cùng dòng (chip, số tròn…)
+    return null;}
+  return null;}
+function chuSau(e,tru){ // nút chữ đầu tiên ở bất kỳ tầng nào trong e (dùng cho bảng), bỏ chữ trong chip / nút / tru
+  const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),bo='[hidden],svg,button,.chip,.so2'+(tru?','+tru:'');let t;
+  while(t=w.nextNode())if(t.data.trim()&&!t.parentElement.closest(bo))return t;return null;}
+function chan(t){const p=document.createElement('span');p.style.cssText='display:inline-block;width:0;height:0';
+  t.parentNode.insertBefore(p,t);const y=p.getBoundingClientRect().bottom;p.remove();return y;}
+function trong(e){if(e.tagName==='TABLE')return false;const s=getComputedStyle(e);return s.borderTopWidth==='0px'&&s.backgroundImage==='none'&&/rgba\(.*,\s*0\)|transparent/.test(s.backgroundColor);}
+function dich(e,lech,don){ // lech: chân chữ đang ở dưới vạch bao nhiêu px (0..don)
+  const xuong=(don-lech)%don;if(xuong<.3)return;
+  if(don>KE&&xuong<=don/2){ // tiêu đề: đẩy xuống vạch đậm (đổi bố cục)
+    if(trong(e)){nhoGoc(e,'paddingTop');e.dataset.keDem=1;e.style.paddingTop=(parseFloat(getComputedStyle(e).paddingTop)+xuong)+'px';}
+    else{let t=e.previousElementSibling;while(t&&getComputedStyle(t).position==='absolute')t=t.previousElementSibling;
+      const kc=t?e.getBoundingClientRect().top-t.getBoundingClientRect().bottom:parseFloat(getComputedStyle(e).marginTop);
+      nhoGoc(e,'marginTop');e.dataset.keDem=1;e.style.marginTop=(kc+xuong)+'px';}
+  }else{ // còn lại: xê dịch ≤4px tới vạch gần nhất (position:relative, không đổi bố cục → không lệch dây chuyền)
+    const d=xuong<=don/2?xuong:xuong-don,s=getComputedStyle(e);nhoGoc(e,'position');nhoGoc(e,'top');e.dataset.keLe=1;
+    if(s.position==='static')e.style.position='relative';e.style.top=((parseFloat(s.top)||0)+d)+'px';}}
+function canDong(){
+  const tr=document.querySelector('.man.hien .trang');if(!tr)return;traGoc(tr);
+  const goc=()=>tr.getBoundingClientRect().top+(parseFloat(getComputedStyle(tr).backgroundPositionY.split(',')[2])||0);
+  const daDay=new Set();
+  for(const e of tr.querySelectorAll('*')){
+    if(e.closest(BO_QUA))continue;
+    let t=null,ai=e;
+    if(e.matches('table.bang')){t=chuSau(e,'th')||chuSau(e);} // hàng tiêu đề có nền che lưới → căn theo chữ ô thường
+    else if(e.matches('.muc')){if(!e.querySelector('h3'))continue;}
+    else{const d=getComputedStyle(e).display;if(!/^(block|list-item|flow-root)$/.test(d))continue;
+      t=chuDau(e);if(!t)continue;
+      const p=e.parentElement,pd=getComputedStyle(p).display; // ô trong lưới / hàng flex: dịch cả hàng
+      if(/flex|grid/.test(pd)&&!daDay.has(p)&&!p.closest(BO_QUA)){ai=p;daDay.add(p);}}
+    const don=e.matches('h2.tde')?KE_DAM:KE,h=e.matches('.muc')?e.querySelector('h3'):null;
+    for(let lan=0;lan<3;lan++){ // đo lại sau khi dịch (toạ độ lẻ 1/64px làm lệch 1px khi vẽ)
+      const y=t?chan(t):h?h.getBoundingClientRect().top:null;if(y==null)break;
+      const lech=((Math.round(y-goc())%don)+don)%don;if(!lech)break;dich(ai,lech,don);}}}
+let henCan=0;function canSau(){clearTimeout(henCan);henCan=setTimeout(canDong,60);}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(canDong);
+window.addEventListener('load',canSau);window.addEventListener('resize',canSau);window.addEventListener('orientationchange',canSau);
+{const qs=new MutationObserver(canSau);document.querySelectorAll('.man').forEach(m=>qs.observe(m,{attributeFilter:['class']}));} // đổi trang
 </script>
 </body>
 </html>

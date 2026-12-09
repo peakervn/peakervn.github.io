@@ -40,7 +40,8 @@ html,body{margin:0;background:#000;color:#cfd6e4;height:100%;overflow:hidden;fon
 // meo_noel.js — a Christmas cat drawn only with characters.
 // The scene is painted with shapes on tiny layers (one pixel = one character cell),
 // then every cell becomes a glyph: dense glyphs for bright cells, slashes on the cat's edge.
-const COLS = 150, ROWS = 96, CW = 6, CH = 11;
+const COLS = [75, 100, 150].includes(+new URLSearchParams(location.search).get('cot')) ? +new URLSearchParams(location.search).get('cot') : 150;
+const ROWS = COLS * 96 / 150, CW = 900 / COLS, CH = 1056 / ROWS;   // 150 cols on screen; fewer, bigger glyphs for print
 const W = COLS * CW, H = ROWS * CH;          // 900 x 1056
 const N = COLS * ROWS, END = 14.0;
 const RAMP = " .:-=+*#%@";                    // dark -> bright
@@ -63,7 +64,7 @@ const lerp = (a, b, k) => a + (b - a) * k;
 // ---------------------------------------------------------------- glyph atlas
 const atlas = mk(CW * CHARS.length, CH);
 { const x = atlas.getContext('2d'); x.fillStyle = '#fff';
-  x.font = 'bold 10.5px Menlo, Consolas, "DejaVu Sans Mono", monospace';
+  x.font = `bold ${(CH * .955).toFixed(1)}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
   x.textAlign = 'center'; x.textBaseline = 'middle';
   for (let i = 1; i < CHARS.length; i++) x.fillText(CHARS[i], i * CW + CW / 2, CH / 2 + .5); }
 
